@@ -10,8 +10,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/identity-core-tap",
-          "rev": "v0.1.8",
-          "commit": "c6a1d1dc28bfd627533d3adbb3af819910d62d19"
+          "rev": "v0.2.0",
+          "commit": "3a6a695c4ef2b7f3149bd46684c6210b99d0836f"
         }
       },
       {
@@ -20,8 +20,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/administrivia-tap",
-          "rev": "v0.2.4",
-          "commit": "a7326e9d12f98e53995cf62245a1237d22b996da"
+          "rev": "v0.3.0",
+          "commit": "e2faf488ff1d1acf90b0934e49461a8170193d8d"
         }
       },
       {
@@ -30,8 +30,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/dcom-tap",
-          "rev": "v0.1.2",
-          "commit": "f901a410b8389e2fe8a608719697f62c3cfb1f01"
+          "rev": "v0.2.0",
+          "commit": "d5bf8dba6d86cfaef5165b33fbec38b4a1a2bad4"
         }
       },
       {
@@ -40,8 +40,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.11.0",
-          "commit": "e80e953802aac9974a4d33bf9c140dd9f1bb9dfe"
+          "rev": "v0.12.0",
+          "commit": "75f606c236c73f97147e1789120bee8c31f652c2"
         },
         "note": "Installed before aws_core: aws_core 0.8.2 requires computing-core-tap 0.10.8 or later, and each entry is installed on its own."
       },
@@ -51,8 +51,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/aws-core-tap",
-          "rev": "v0.9.1",
-          "commit": "ae8cb12bfb5cfbff064f3cece56396cbbb15ca26"
+          "rev": "v0.10.0",
+          "commit": "8f95a0e21d2fc0ae95e0f6a09934064fee96d6a5"
         }
       },
       {
@@ -61,8 +61,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-core-tap",
-          "rev": "v0.1.3",
-          "commit": "06dd42cb4a6a2933e7df6d94ba5150e5a28749e6"
+          "rev": "v0.2.0",
+          "commit": "877f50940d31a39aa736ab1e52cfe76811962368"
         }
       },
       {
@@ -71,8 +71,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.8.15",
-          "commit": "d45aa0b90fcd34cc16e70030bc9740b6dd7702f7"
+          "rev": "v0.9.0",
+          "commit": "aed0e369300c99d3cacb22f7bd498ee5e9e15de6"
         }
       },
       {
@@ -81,8 +81,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/sigstore-core-tap",
-          "rev": "v0.5.4",
-          "commit": "95687752825c3380b11c331cd2381b534c4119d0"
+          "rev": "v0.6.0",
+          "commit": "f0d3e8a171cd754b0c2ea81cd1330be38888d210"
         },
         "note": "Installed before github_core: github_core 0.14 requires sigstore-core-tap, and each entry is installed on its own, so it must already be present."
       },
@@ -92,8 +92,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.14.3",
-          "commit": "e815fc790586cde118c868ea65a4a634c892d022"
+          "rev": "v0.15.0",
+          "commit": "81cde46cf4c3393d0efadbd430c67f399828b5a2"
         },
         "note": "Installed after git_core and compliance_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.13.0 requires git-core-tap, tap-plugin-compliance-core and tap-plugin-identity-core)."
       },
@@ -103,8 +103,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-ksi-tap",
-          "rev": "v0.4.5",
-          "commit": "e607de7c1d21ed400d1a7536ebd3b510bfc89e59"
+          "rev": "v0.5.1",
+          "commit": "0831fa89fa95b7784bf530c35901403a95f6cd64"
         }
       },
       {
@@ -113,8 +113,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.1.8",
-          "commit": "416e3bd6d7653313c988c7ca3ef0e0aba61aa3a8"
+          "rev": "v0.2.0",
+          "commit": "25bb7536923a97513f3896b828f006a16d76edd1"
         },
         "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector (first shipped in v0.8.7), and the classification mapping bundle's hourly Schedule targets that collector."
       },
@@ -124,8 +124,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/stackarmor-vdr-tap",
-          "rev": "v0.5.2",
-          "commit": "c8bfa69734eeaa5d73bcac450d3ec58c693b4f73"
+          "rev": "v0.6.0",
+          "commit": "44c4c4cbae8b94cd7229f366f71ce4580e94ea77"
         },
         "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr, whose finding reach its runners import; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
       },
@@ -135,8 +135,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/vuln-mosaic-tap",
-          "rev": "v0.7.3",
-          "commit": "7ff6d9abfdfdaf1c6306c89b0de984df97038010"
+          "rev": "v0.8.0",
+          "commit": "c76f1671bb3bd490b5c127b091c261a0957a8d80"
         }
       },
       {
@@ -145,10 +145,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/rampart-20x-tap",
-          "rev": "v0.1.0",
-          "commit": "28942f27671d47c7e91790177bb1263a825736ce"
+          "rev": "v0.2.0",
+          "commit": "6c6373870447f10eed43d456634dc3d73202ea6d"
         },
-        "note": "Pinned by its release tag v0.1.0 (commit 28942f2), the first release of rampart-20x-tap (2026-11-05)."
+        "note": "Pinned by its release tag v0.2.0 (commit 6c63738), its TAP 0.6.0 reset release (2026-11-29)."
       },
       {
         "slug": "rampart_20x_playground",

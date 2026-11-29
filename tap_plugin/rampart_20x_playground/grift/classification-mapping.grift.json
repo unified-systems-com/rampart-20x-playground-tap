@@ -1,13 +1,13 @@
 {
   "metadata": {
     "grift_version": "1",
-    "spine_version": 1,
+    "spine_version": 2,
     "type_versions": {
-      "SCHEDULED_TARGET": 1,
+      "SCHEDULED_TARGET": 2,
       "USES_SEARCH": 1,
-      "batch": 1,
+      "batch": 2,
       "panel": 1,
-      "schedule": 1,
+      "schedule": 3,
       "search": 1
     }
   },

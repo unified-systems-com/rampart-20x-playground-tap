@@ -1,12 +1,12 @@
 {
   "metadata": {
     "grift_version": "1",
-    "spine_version": 1,
+    "spine_version": 2,
     "type_versions": {
       "PROFILES_PROGRAM__stackarmor_vdr": 1,
       "USES_ARCHETYPE__stackarmor_vdr": 1,
       "USES_SEARCH": 1,
-      "batch": 1,
+      "batch": 2,
       "panel": 1,
       "search": 1,
       "stackarmor_vdr__asset_profile": 1
