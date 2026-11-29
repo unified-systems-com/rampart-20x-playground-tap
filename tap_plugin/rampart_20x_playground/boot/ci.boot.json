@@ -29,8 +29,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.12.0",
-          "commit": "75f606c236c73f97147e1789120bee8c31f652c2"
+          "rev": "v0.13.0",
+          "commit": "273aeb91d879758692980d1fb8e8f7ccd1e69ff8"
         }
       },
       {
@@ -39,8 +39,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/aws-core-tap",
-          "rev": "v0.10.0",
-          "commit": "8f95a0e21d2fc0ae95e0f6a09934064fee96d6a5"
+          "rev": "v0.10.1",
+          "commit": "a61b1a51752e51f4de6c1ebf301e5794c725678c"
         }
       },
       {
@@ -79,8 +79,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.0",
-          "commit": "81cde46cf4c3393d0efadbd430c67f399828b5a2"
+          "rev": "v0.15.1",
+          "commit": "362f3584cdbb751eb3729d4c5d7d9ea6fb5328af"
         },
         "note": "Installed after git_core and compliance_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.13.0 requires git-core-tap, tap-plugin-compliance-core and tap-plugin-identity-core)."
       },

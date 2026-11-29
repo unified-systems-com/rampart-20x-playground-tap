@@ -43,7 +43,9 @@
             "program_name": "tap-web",
             "version": "0.2.1",
             "path": "/app",
-            "name": "tap-web"
+            "name": "tap-web",
+            "entry": "",
+            "runs_on": "{\"key\":{\"entry\":\"\",\"path\":\"\",\"program_name\":\"gunicorn\",\"runs_on\":\"{\\\"key\\\":{\\\"container_arn\\\":\\\"arn:aws-us-gov:ecs:us-gov-west-1:100000000001:container/git-serious/web-a/6f1c2d3e-4a5b-4c6d-8e7f-0a1b2c3d4e5f\\\"},\\\"type\\\":\\\"aws_core__aws_ecs_container\\\"}\"},\"type\":\"computing_core__program\"}"
           }
         },
         {
@@ -62,7 +64,10 @@
           },
           "node": {
             "program_name": "gunicorn",
-            "name": "gunicorn"
+            "name": "gunicorn",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"container_arn\":\"arn:aws-us-gov:ecs:us-gov-west-1:100000000001:container/git-serious/web-a/6f1c2d3e-4a5b-4c6d-8e7f-0a1b2c3d4e5f\"},\"type\":\"aws_core__aws_ecs_container\"}"
           }
         },
         {
@@ -80,7 +85,10 @@
           },
           "node": {
             "program_name": "gunicorn",
-            "name": "gunicorn (web task b)"
+            "name": "gunicorn (web task b)",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"container_arn\":\"arn:aws-us-gov:ecs:us-gov-west-1:100000000001:container/git-serious/web-b/7a2d3e4f-5b6c-4d7e-9f80-1b2c3d4e5f60\"},\"type\":\"aws_core__aws_ecs_container\"}"
           }
         },
         {
@@ -100,7 +108,9 @@
             "program_name": "tap-web",
             "version": "0.2.1",
             "path": "/app",
-            "name": "tap-web (web task b)"
+            "name": "tap-web (web task b)",
+            "entry": "",
+            "runs_on": "{\"key\":{\"entry\":\"\",\"path\":\"\",\"program_name\":\"gunicorn\",\"runs_on\":\"{\\\"key\\\":{\\\"container_arn\\\":\\\"arn:aws-us-gov:ecs:us-gov-west-1:100000000001:container/git-serious/web-b/7a2d3e4f-5b6c-4d7e-9f80-1b2c3d4e5f60\\\"},\\\"type\\\":\\\"aws_core__aws_ecs_container\\\"}\"},\"type\":\"computing_core__program\"}"
           }
         },
         {
@@ -118,7 +128,10 @@
           },
           "node": {
             "program_name": "postgres",
-            "name": "PostgreSQL database instance"
+            "name": "PostgreSQL database instance",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"db_instance_arn\":\"arn:aws-us-gov:rds:us-gov-west-1:100000000001:db:git-serious\"},\"type\":\"aws_core__aws_rds_instance\"}"
           }
         },
         {
@@ -196,7 +209,10 @@
           },
           "node": {
             "program_name": "teleport proxy",
-            "name": "teleport proxy"
+            "name": "teleport proxy",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"instance_id\":\"i-0mockteleport0001\"},\"type\":\"aws_core__aws_ec2_instance\"}"
           }
         },
         {
@@ -213,7 +229,10 @@
           },
           "node": {
             "program_name": "teleport auth",
-            "name": "teleport auth"
+            "name": "teleport auth",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"instance_id\":\"i-0mockteleport0001\"},\"type\":\"aws_core__aws_ec2_instance\"}"
           }
         },
         {
@@ -230,7 +249,10 @@
           },
           "node": {
             "program_name": "teleport ssh",
-            "name": "teleport ssh"
+            "name": "teleport ssh",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"instance_id\":\"i-0mockteleport0001\"},\"type\":\"aws_core__aws_ec2_instance\"}"
           }
         }
       ],

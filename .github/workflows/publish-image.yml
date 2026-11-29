@@ -42,6 +42,6 @@ jobs:
     with:
       record: tap_plugin/rampart_20x_playground/boot/codespace.boot.json
       profile: codespace
-      # tap v0.6.1, by digest (tap-web:sha-62c4606, the image publish-images built for the v0.6.1 commit)
-      tap-web: ghcr.io/unified-systems-com/tap-web@sha256:0d6ba33636fc370fe9ede08cf1c4745d17771385efd62fb04266c2e7a61215e0
+      # tap v0.6.2, by digest (tap-web:0.6.2 = sha-c89df06; v0.6.0 and v0.6.1 never published tagged images, tap#1422)
+      tap-web: ghcr.io/unified-systems-com/tap-web@sha256:f4c4813c162253714eb469c30db9d0be137b14d7bfb591a7b662f57bf28d3b32
       image: ghcr.io/unified-systems-com/rampart-20x-playground-web
