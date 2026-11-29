@@ -71,7 +71,7 @@ def test_only_three_panels_carry_prose() -> None:
 def test_needs_the_release_with_the_summary_and_the_demo_fires_the_collector_once() -> None:
     manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
     dep = next(d for d in manifest["depends_on"] if d["slug"] == "fedramp_20x_vdr")
-    assert dep["min_version"] == "0.1.5" and "vdr_max_page" in manifest["grift"]
+    assert dep["min_version"] == "0.2.0" and "vdr_max_page" in manifest["grift"]
     for record in ("ci", "demo"):
         data = json.loads((PACKAGE_ROOT / "boot" / f"{record}.boot.json").read_text(encoding="utf-8"))
         rev = next(p for p in data["install"]["plugins"] if p["slug"] == "fedramp_20x_vdr")["source"]["rev"]
@@ -105,7 +105,21 @@ def test_the_page_is_named_vdr_max_nests_under_the_section_and_a_schedule_runs_t
     assert schedule["node"]["cron_expression"] == "0 * * * *" and schedule["node"]["enabled"] is True
     targets = [e["edge"] for e in _batch()["edges"] if e["edge"]["edge_type"] == "SCHEDULED_TARGET"]
     assert [t["from_entity_id"] for t in targets] == [schedule["entity"]["entity_id"]]
-    assert targets[0]["to_entity_id"] == "ef175d1e-f754-5818-8e0a-22c69cfe81b9"
+    # fedramp_20x_vdr's seeded not-configurable configuration for vdr_max (req-tap-cares-runconfig-selection-1).
+    assert targets[0]["to_entity_id"] == "01a222e8-7608-72a1-98b1-9ce12412daaf"
+    # When fedramp_20x_vdr is installed, that id must be the configuration of its vdr_max collector.
+    from importlib import resources
+
+    try:
+        seed = resources.files("tap_plugin.fedramp_20x_vdr").joinpath("grift/run-configuration.grift.json")
+    except ModuleNotFoundError:
+        pass
+    else:
+        (vdr_batch,) = json.loads(seed.read_text(encoding="utf-8"))["batches"]
+        configures = [e["edge"] for e in vdr_batch["edges"] if e["edge"]["from_entity_id"] == targets[0]["to_entity_id"]]
+        assert [(e["edge_type"], e["to_key"]) for e in configures] == [
+            ("CONFIGURES", {"entity_type": "collector", "key": {"collector_registry": "fedramp_20x_vdr:vdr_max"}})
+        ]
     manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
     order = list(manifest["grift"])
     assert order.index("vdr_max_nav") > max(order.index("vdr_implementations"), order.index("vdr_max_page"))

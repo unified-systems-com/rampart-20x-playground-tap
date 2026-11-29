@@ -25,8 +25,10 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    # Pinned to tap v0.4.9 (86f9d918). The release-sbom and nightly callers keep their own pins.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@86f9d918ad5ac2cce52225d3c5a4dd0596aab68e
+    # Pinned to tap v0.6.1 (62c46069), the manifest floor: aws_core's reset release needs >=0.6.1, whose
+    # crypto-BOM inventory is scoped to core (tap#1414). The baselines still target COMPAT_FLOOR 0.6.0.
+    # release-sbom, nightly and publish-image move with it.
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@62c4606957377f05692d46e86e4c96badd1c303c
     with:
       plugin_slug: rampart_20x_playground
       # aws_core takes longer to boot than the shared workflow's 25-minute default allows

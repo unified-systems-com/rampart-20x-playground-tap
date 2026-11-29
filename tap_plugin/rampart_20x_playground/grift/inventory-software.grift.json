@@ -1,7 +1,7 @@
 {
   "metadata": {
     "grift_version": "1",
-    "spine_version": 1,
+    "spine_version": 2,
     "type_versions": {
       "CARRIES_CRYPTO_PROVIDER__computing_core": 1,
       "DERIVES_FROM_SOURCE_PACKAGE__computing_core": 1,
@@ -11,7 +11,7 @@
       "REQUIRES_PACKAGE__computing_core": 1,
       "RUNS_OPERATING_SYSTEM__computing_core": 1,
       "RUNS_PACKAGE__computing_core": 1,
-      "batch": 1,
+      "batch": 2,
       "computing_core__crypto_provider": 1,
       "computing_core__host": 1,
       "computing_core__library": 1,
