@@ -73,7 +73,7 @@ sha256 = "6d3d68a3d157fa40bc115c7f8b029b76376ce6080ec6e0c137c94a4e83cee888"
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "36af8d02b11480a6777b4907eae8529b0ccd499431b8d597d51d0d1d08da40c7"
+sha256 = "c8f4a0374a03e61ae805ecb506e2bf51a89cdb1e0d61508fad4a9234d42943e9"
 
 [[boot.records]]
 name = "ci"
