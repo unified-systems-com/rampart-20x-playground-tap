@@ -139,8 +139,13 @@ class TestClassificationMapping:
             seed = resources.files("tap_plugin.fedramp_20x_vdr").joinpath("grift/run-configuration.grift.json")
         except ModuleNotFoundError:
             pytest.skip("fedramp_20x_vdr is not installed")
-        nodes = json.loads(seed.read_text(encoding="utf-8"))["batches"][0]["nodes"]
-        assert CONFIGURATION_ID in [n["entity"]["entity_id"] for n in nodes]
+        (batch,) = json.loads(seed.read_text(encoding="utf-8"))["batches"]
+        assert CONFIGURATION_ID in [n["entity"]["entity_id"] for n in batch["nodes"]]
+        # The configuration must be coverage_snapshot's, not merely some configuration vdr seeds.
+        configures = [e["edge"] for e in batch["edges"] if e["edge"]["from_entity_id"] == CONFIGURATION_ID]
+        assert [(e["edge_type"], e["to_key"]) for e in configures] == [
+            ("CONFIGURES", {"entity_type": "collector", "key": {"collector_registry": "fedramp_20x_vdr:coverage_snapshot"}})
+        ]
 
     def test_the_unmapped_table_omits_the_all_page_size_and_keeps_25_a_page(self) -> None:
         """`page-data-classification-11`."""
