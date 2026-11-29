@@ -63,7 +63,10 @@
           "node": {
             "program_name": "Memo Example 1",
             "version": "1.0.0",
-            "name": "Memo Example 1"
+            "name": "Memo Example 1",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"dimension:tap.computing.host_type\":\"assert\",\"stable_id\":\"memo-example-1-container\"},\"type\":\"computing_core__host\"}"
           }
         },
         {
@@ -168,7 +171,10 @@
           "node": {
             "program_name": "Memo Example 2",
             "version": "1.0.0",
-            "name": "Memo Example 2"
+            "name": "Memo Example 2",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"dimension:tap.computing.host_type\":\"assert\",\"stable_id\":\"memo-example-2-container\"},\"type\":\"computing_core__host\"}"
           }
         },
         {
@@ -273,7 +279,10 @@
           "node": {
             "program_name": "Memo Example 3",
             "version": "1.0.0",
-            "name": "Memo Example 3"
+            "name": "Memo Example 3",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"dimension:tap.computing.host_type\":\"assert\",\"stable_id\":\"memo-example-3-container\"},\"type\":\"computing_core__host\"}"
           }
         },
         {
@@ -378,7 +387,10 @@
           "node": {
             "program_name": "Memo Example 4",
             "version": "1.0.0",
-            "name": "Memo Example 4"
+            "name": "Memo Example 4",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"dimension:tap.computing.host_type\":\"assert\",\"stable_id\":\"memo-example-4-container\"},\"type\":\"computing_core__host\"}"
           }
         },
         {
@@ -483,7 +495,10 @@
           "node": {
             "program_name": "Memo Example 5",
             "version": "1.0.0",
-            "name": "Memo Example 5"
+            "name": "Memo Example 5",
+            "path": "",
+            "entry": "",
+            "runs_on": "{\"key\":{\"dimension:tap.computing.host_type\":\"assert\",\"stable_id\":\"memo-example-5-container\"},\"type\":\"computing_core__host\"}"
           }
         },
         {
