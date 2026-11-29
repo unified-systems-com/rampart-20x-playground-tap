@@ -90,8 +90,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.2.0",
-          "commit": "25bb7536923a97513f3896b828f006a16d76edd1"
+          "rev": "v0.3.0",
+          "commit": "25f480e32cdce7dcbabc2b52e37413d96c87548f"
         },
         "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector (first shipped in v0.8.7), and the classification mapping bundle's hourly Schedule targets that collector."
       },
