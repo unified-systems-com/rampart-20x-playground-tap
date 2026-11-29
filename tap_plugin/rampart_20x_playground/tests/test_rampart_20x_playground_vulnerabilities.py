@@ -584,8 +584,8 @@ class TestVulnerabilityPages:
         assert "vuln_mosaic" not in (PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8").replace("-", "_")
         demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
         (entry,) = [p for p in demo["install"]["plugins"] if p["slug"] == "vuln_mosaic"]
-        assert entry["source"]["rev"] == "v0.8.0"
-        assert entry["source"]["commit"] == "c76f1671bb3bd490b5c127b091c261a0957a8d80"
+        assert entry["source"]["rev"] == "v0.8.1"
+        assert entry["source"]["commit"] == "f2fee26ddefd5d9e2831189fe3c7fab1376c9e6f"
         steps = [(s["plugin"], s.get("bundle")) for s in demo["population"]["steps"] if "plugin" in s]
         assert ("vuln_mosaic", None) in steps
         assert steps.index(("vuln_mosaic", None)) < steps.index(("rampart_20x_playground", None))

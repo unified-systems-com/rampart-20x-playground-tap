@@ -13,7 +13,7 @@ depends_on = [
     { slug = "identity_core", min_version = "0.2.0", note = "The mock inventory seeds identity_core__human and the HELD_BY_HUMAN edge from a local account or GitHub account to the person who holds it. The teams bundle seeds four identity_core__team nodes, thirteen more identity_core__human nodes and the BELONGS_TO_TEAM__identity_core and LEADS_TEAM__identity_core edges, first shipped in v0.1.5, and four ANSWERS_FOR_DIMENSION__identity_core edges from each team to the team.responsible dimension node, first shipped in v0.1.6; the team.responsible stamp on entities in the other bundles is the entity id of one of those teams." },
     { slug = "dcom", min_version = "0.2.0", note = "Every mock inventory entity carries the dcom dimension value design; the dimension nodes come from the dcom plugin." },
     { slug = "compliance_core", min_version = "0.9.0", note = "The Overview's Coverage panel is a compliance_core report panel (v0.8.10). The security-alerts bundle seeds compliance_core__compliance_finding (one per alert) and the CARRIES_COMPLIANCE_FINDING edge that places each finding on its repository; the mock inventory seeds one compliance_core__compliance_boundary (git-serious) and the SCOPED_TO_COMPLIANCE_BOUNDARY edge from the account to it. The Overview's task bubble uses the module Search runners findings-reached-count and findings-reached-list (compliance_core, searches/reach.py; Gryphon cannot sum two routes). The Data classification page uses the module Search runner dimension-coverage (compliance_core, searches/dimension_coverage.py; Gryphon cannot group a labelless aggregate by entity type and dimension value), which needs a compliance_core release after v0.8.4. The classification mapping and inventory coverage Searches use the module Search runners dimension-mapping-summary, dimension-mapping-entities and dimension-mapping-totals and search-snapshot-series (compliance_core, searches/dimension_mapping.py), with grouped mode and exclude_groups; the coverage_snapshot collector of fedramp_20x_vdr subclasses compliance_core's SearchSnapshotCollector. The totals and series runners and grouped mode ship by v0.8.9. The Overview's coverage widget uses the module Search runner dimension-mapping-totals-set (v0.8.11)." },
-    { slug = "fedramp_20x_vdr", min_version = "0.2.0", note = "The classification mapping and VDR MAX bundles seed Schedules whose SCHEDULED_TARGET edges name the not-configurable run configurations fedramp_20x_vdr seeds for its coverage_snapshot (01a222e8-7608-72a1-98b1-9ce290fb5872) and vdr_max (01a222e8-7608-72a1-98b1-9ce12412daaf) collectors; the schedule-grift-targets guard needs those configurations seeded. v0.2.0 is the first release that seeds them. From v0.1.4 the collector records both summary Searches (classification mapping and responsibility coverage) as compliance_search_snapshot nodes." },
+    { slug = "fedramp_20x_vdr", min_version = "0.3.0", note = "The classification mapping and VDR MAX bundles seed Schedules whose SCHEDULED_TARGET edges name the not-configurable run configurations fedramp_20x_vdr seeds for its coverage_snapshot (01a222e8-7608-72a1-98b1-9ce290fb5872) and vdr_max (01a222e8-7608-72a1-98b1-9ce12412daaf) collectors; the schedule-grift-targets guard needs those configurations seeded. v0.2.0 is the first release that seeds them. From v0.1.4 the collector records both summary Searches (classification mapping and responsibility coverage) as compliance_search_snapshot nodes." },
 ]
 
 # Pure configuration: no crypto, no native deps (spec-fips.md, req-tap-plugin-manifest-v0-fips).
@@ -68,14 +68,14 @@ vdr_max_nav = "grift/vdr-max-nav.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "44bd3becb4bdff8604ca9fe947631c08a2062d3cbdc034ecf799b329914506da"
+sha256 = "d97924b5540874eaf5863e1f2a536f8395fc4af5cc1d852c154710ab161183bc"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "e8d8e35d64d76e2cfc48139c48c0b60e7d78d2f345f45409fabfd380ba724ac4"
+sha256 = "36af8d02b11480a6777b4907eae8529b0ccd499431b8d597d51d0d1d08da40c7"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "e049855f690152c111b25e40188528ba540b6f3ac0e91f6442f8d9b5ba74f8d1"
+sha256 = "e78ab84cfd8d6c0ef1b6bfc834b5235cc96d5059f027197ce0bab377268d737a"

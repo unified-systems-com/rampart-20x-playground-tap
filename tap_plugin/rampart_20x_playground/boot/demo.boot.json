@@ -113,8 +113,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.2.0",
-          "commit": "25bb7536923a97513f3896b828f006a16d76edd1"
+          "rev": "v0.3.0",
+          "commit": "25f480e32cdce7dcbabc2b52e37413d96c87548f"
         },
         "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector (first shipped in v0.8.7), and the classification mapping bundle's hourly Schedule targets that collector."
       },
@@ -124,8 +124,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/stackarmor-vdr-tap",
-          "rev": "v0.6.0",
-          "commit": "44c4c4cbae8b94cd7229f366f71ce4580e94ea77"
+          "rev": "v0.7.0",
+          "commit": "9b259db268102e04b03459174ddebf6d3edef4c2"
         },
         "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr, whose finding reach its runners import; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
       },
@@ -135,8 +135,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/vuln-mosaic-tap",
-          "rev": "v0.8.0",
-          "commit": "c76f1671bb3bd490b5c127b091c261a0957a8d80"
+          "rev": "v0.8.1",
+          "commit": "f2fee26ddefd5d9e2831189fe3c7fab1376c9e6f"
         }
       },
       {
@@ -251,5 +251,34 @@
     "branding": {
       "name": "20x Playground"
     }
-  }
+  },
+  "configurations": [
+    {
+      "entity_id": "01a22858-762f-7149-aab4-9e27434921ba",
+      "collector": "stackarmor_vdr:stackarmor_eval",
+      "name": "StackArmor VDR evaluations",
+      "description": "The memo's governed parameters, every value stated.",
+      "settings": {
+        "impact_weights": {
+          "none": 0,
+          "low": 0.22,
+          "high": 0.56
+        },
+        "requirement_weights": {
+          "low": 0.5,
+          "medium": 1.0,
+          "high": 1.5
+        },
+        "u1": 0.28,
+        "u2": 0.56,
+        "theta3": 0.933,
+        "epss_irv": 0.2,
+        "epss_non_irv": 0.55,
+        "multi_agency": 1,
+        "fedramp_class": "d"
+      },
+      "enabled": true,
+      "note": "stackarmor_vdr's stackarmor_eval method writer is configurable, so no plugin seed creates it (req-tap-cares-runconfig-seed-guard-2): this entry does, with every governed value stated (the StackArmor memo's parameters, as sent by the regscale session 2026-11-29). No secret: the method reads only the grid."
+    }
+  ]
 }
