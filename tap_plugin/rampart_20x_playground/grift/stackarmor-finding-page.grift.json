@@ -115,7 +115,7 @@
           },
           "node": {
             "name": "playground — stackarmor finding walk-through",
-            "description": "stackarmor-finding for the finding, component and owner in the page's query string.",
+            "description": "stackarmor-finding for the finding and the stackarmor-pain row (its row_key) in the page's query string.",
             "search_type": "module",
             "root": "node",
             "definition": {
@@ -127,6 +127,10 @@
                 "finding_id": {
                   "type": "string",
                   "description": "The finding."
+                },
+                "row_key": {
+                  "type": "string",
+                  "description": "The stackarmor-pain row's row_key."
                 },
                 "component_id": {
                   "type": "string",

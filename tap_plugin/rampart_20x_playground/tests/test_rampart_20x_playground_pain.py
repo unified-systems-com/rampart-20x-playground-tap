@@ -28,7 +28,7 @@ RUNNER_INPUTS = {
     "fedramp_class", "scheme", "evaluation_scheme", "entity_id", "max_results",
 }
 FINDING_FIELDS = {
-    "finding_id", "vuln_id", "component", "component_id", "container_id", "container", "owner_kind", "owner_id", "owner",
+    "finding_id", "row_key", "vuln_id", "component", "component_id", "container_id", "container", "owner_kind", "owner_id", "owner",
     "scheme", "profile_source", "impact_source", "c", "i", "a", "subsequent", "cr", "ir", "ar", "u", "s", "word", "m",
     "multi_agency_source", "pain", "lev", "irv", "column", "fedramp_class", "deadline_hours", "cve", "component_type",
     "owner_type", "container_type",
@@ -276,7 +276,7 @@ class TestBootRecords:
         slugs = [p["slug"] for p in demo["install"]["plugins"]]
         assert slugs.index("fedramp_20x_vdr") < slugs.index("stackarmor_vdr")
         entry = next(p for p in demo["install"]["plugins"] if p["slug"] == "stackarmor_vdr")["source"]
-        assert entry["type"] == "git" and entry["rev"] == "v0.7.1" and "credential" not in entry
+        assert entry["type"] == "git" and entry["rev"] == "v0.8.1" and "credential" not in entry
         assert re.fullmatch(r"[0-9a-f]{40}", entry["commit"])
         vdr = next(p for p in demo["install"]["plugins"] if p["slug"] == "fedramp_20x_vdr")["source"]["rev"]
         assert tuple(int(x) for x in vdr[1:].split(".")) >= (0, 1, 2)

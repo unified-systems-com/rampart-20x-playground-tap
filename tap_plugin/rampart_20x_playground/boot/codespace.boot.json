@@ -69,8 +69,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/aws-core-tap",
-          "rev": "v0.10.1",
-          "commit": "a61b1a51752e51f4de6c1ebf301e5794c725678c"
+          "rev": "v0.10.2",
+          "commit": "6776bbfa9175ae42f8031ccfcf4718fcda6eaddc"
         }
       },
       {
@@ -131,8 +131,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.3.0",
-          "commit": "25f480e32cdce7dcbabc2b52e37413d96c87548f"
+          "rev": "v0.4.0",
+          "commit": "a66f08025de09eee250ae59c27fc2b1711dff253"
         },
         "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector (first shipped in v0.8.7), and the classification mapping bundle's hourly Schedule targets that collector."
       },
@@ -142,8 +142,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/stackarmor-vdr-tap",
-          "rev": "v0.7.1",
-          "commit": "60d096613a73463d77ace0d00fbddbfbb9f68cb5"
+          "rev": "v0.8.1",
+          "commit": "17de8b2cdce0248e11efc307f464eb0cc3716a3e"
         },
         "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr, whose finding reach its runners import; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
       },
