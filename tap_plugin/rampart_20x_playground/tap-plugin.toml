@@ -68,14 +68,14 @@ vdr_max_nav = "grift/vdr-max-nav.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "aa7f4c11e0d45ef8ddb2d0d70354c1e166cc1288c92aac4bad03cd4239c0a20c"
+sha256 = "1843e0b691b2136813dd1353c340e82a5a561d1fd3a606f2cfb8b0d01e0b4bbc"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "e4b85fb5c56b4b44366aff97ede4d541bdc0689d7d5283a542c30e0aa9c2d369"
+sha256 = "936e566de305a519565683c556aa9e5cfefb0dfee3ad29cc6d025f85b8eab90d"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "1ad88c8a0cdef72f64ad54b7272ffca8613749914189f9c31ae584364e9d5874"
+sha256 = "e97d7825f45343705620de1a48fe9b881e9dbfe62565c046026baccf90f2907b"
