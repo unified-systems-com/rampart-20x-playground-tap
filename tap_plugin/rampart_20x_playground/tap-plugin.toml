@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.7.0"
+plugin_version = "0.8.0"
 requires_tap = ">=0.6.1"  # the 0.6.0 reset (COMPAT_FLOOR), at 0.6.1 because aws_core's reset release requires it (tap#1414)
 slug = "rampart_20x_playground"
 name = "TAP Rampart 20x Playground"
@@ -68,7 +68,7 @@ vdr_max_nav = "grift/vdr-max-nav.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "1843e0b691b2136813dd1353c340e82a5a561d1fd3a606f2cfb8b0d01e0b4bbc"
+sha256 = "e3adf577bfaf82371566787dce7d65fca38a5f6a11471c7a896e0380c973e5ab"
 
 [[boot.records]]
 name = "codespace"
@@ -78,4 +78,4 @@ sha256 = "936e566de305a519565683c556aa9e5cfefb0dfee3ad29cc6d025f85b8eab90d"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "e97d7825f45343705620de1a48fe9b881e9dbfe62565c046026baccf90f2907b"
+sha256 = "964f6b52475f56c80ac2c489966d7726badc60edfdf869ca1c3056c5cfcc341a"
