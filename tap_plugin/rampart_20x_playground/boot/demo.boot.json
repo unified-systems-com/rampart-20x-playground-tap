@@ -186,6 +186,13 @@
       },
       {
         "type": "seed-plugin",
+        "plugin": "aws_core",
+        "bundle": "run_configuration",
+        "enabled": true,
+        "note": "aws_core's boto3 collector is NOT_CONFIGURABLE: core's seed guard (req-tap-cares-runconfig-seed-guard-2) refuses a profile that seeds aws_core without its one not_configurable run configuration."
+      },
+      {
+        "type": "seed-plugin",
         "plugin": "computing_core",
         "bundle": "dimension",
         "enabled": true,
