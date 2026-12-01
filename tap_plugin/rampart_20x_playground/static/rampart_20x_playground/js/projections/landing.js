@@ -153,8 +153,9 @@
  *  48. the operating system inside the container, overview nits round six: the container is drawn as container > operating system > [gunicorn, tap-web],
  *      the OS a box of its own (`_deriveInterior`, `_styleOs`; should become a multi-edge `via` path of a projectNested relationship, the
  *      `flatten` option of 11, and a per-node display override for the box's colours). The OS is the one the container's image runs (RUNS_IMAGE,
- *      then RUNS_OPERATING_SYSTEM), joined to its container by a derived containment (never written to the grid). The programs it holds are read
- *      from the grid: the OS box holds each program the OS has a RUNS_PROGRAM edge to (the application flow bundle writes them, ruled Q108).
+ *      then RUNS_OPERATING_SYSTEM), joined to its container by a derived containment (never written to the grid). The programs it holds are the
+ *      container's own RUNS_PROGRAM chain (the container runs gunicorn, gunicorn runs tap-web), joined to the OS by a derived containment
+ *      (CONTAINS_PROGRAM__playground, never written to the grid): a program's only runner on the grid is its immediate one (ruled Q154, Q37a).
  *  49. the libraries and the packages inside the container as two piles with their true counts (`_collapseInteriorPiles`, `INTERIOR_PILES`; should become
  *      the `pile` arrangement of 28 with a count chip in the nested layouts, a `via` path as in 48, and an `exclude_types` of the badge nodes
  *      that is per elevation). Each pile is tap_viz's own stack (applyStack): the face card, two cards behind it and a chip with the count of all of
@@ -290,6 +291,7 @@ const E = {
     requiresPackage: "REQUIRES_PACKAGE__computing_core",
     //: Derived by `_deriveInterior`, never in the grid (playground exception 48): for the nesting only.
     containsOs: "CONTAINS_OS__playground",
+    containsProgram: "CONTAINS_PROGRAM__playground",
     containsLibrary: "CONTAINS_LIBRARY__playground",
     containsPackage: "CONTAINS_PACKAGE__playground",
     containsKey: "CONTAINS_KEY__playground",
@@ -459,7 +461,7 @@ const INTERIOR_FONT_SCALE = INTERIOR_SCALE * Math.pow(TASK_SCALE, -FONT_ZOOM_EXP
 const LIFT_EDGE = [
     {name: "task-holds-container", gryphon: `(parent:${T.task})-[:${E.runsContainer}]->(child:${T.ecsContainer})`},
     {name: "container-holds-os", gryphon: `(parent:${T.ecsContainer})-[:${E.containsOs}]->(child:${T.os})`},
-    {name: "os-holds-program", gryphon: `(parent:${T.os})-[:${E.runsProgram}]->(child:${T.program})`},
+    {name: "os-holds-program", gryphon: `(parent:${T.os})-[:${E.containsProgram}]->(child:${T.program})`},
     {name: "os-holds-library", gryphon: `(parent:${T.os})-[:${E.containsLibrary}]->(child:${T.lib})`},
     {name: "os-holds-package", gryphon: `(parent:${T.os})-[:${E.containsPackage}]->(child:${T.pkg})`},
     {name: "os-holds-key", gryphon: `(parent:${T.os})-[:${E.containsKey}]->(child)`},
@@ -467,7 +469,7 @@ const LIFT_EDGE = [
     {name: "database-holds-program", gryphon: `(parent:${T.rds})-[:${E.runsProgram}]->(child:${T.program})`},
 ];
 //: Playground exceptions 11 and 48: the derived containment edges (never in the grid) the interior's nesting reads.
-const DERIVED_TYPES = [E.containsOs, E.containsLibrary, E.containsPackage, E.containsKey, E.containsPythonPackage];
+const DERIVED_TYPES = [E.containsOs, E.containsProgram, E.containsLibrary, E.containsPackage, E.containsKey, E.containsPythonPackage];
 //: Playground exception 49: the interior piles. The title of each pile by the derived edge that holds its members, the prefix of a pile's
 //: stack id (the elevation watcher finds the pile's cards and count chip by it), the offset (model units, interior scale) between its
 //: cards and how many layers it shows. The chip carries the true count.
@@ -614,7 +616,7 @@ export async function execute(context) {
             {name: "subnet-holds", gryphon: `(parent:${T.subnet})<-[:${E.residesInSubnet}]-(child)`},
             {name: "task-holds-container", gryphon: `(parent:${T.task})-[:${E.runsContainer}]->(child:${T.ecsContainer})`},
             {name: "container-holds-os", gryphon: `(parent:${T.ecsContainer})-[:${E.containsOs}]->(child:${T.os})`},
-            {name: "os-holds-program", gryphon: `(parent:${T.os})-[:${E.runsProgram}]->(child:${T.program})`},
+            {name: "os-holds-program", gryphon: `(parent:${T.os})-[:${E.containsProgram}]->(child:${T.program})`},
             {name: "os-holds-library", gryphon: `(parent:${T.os})-[:${E.containsLibrary}]->(child:${T.lib})`},
             {name: "os-holds-package", gryphon: `(parent:${T.os})-[:${E.containsPackage}]->(child:${T.pkg})`},
             {name: "os-holds-key", gryphon: `(parent:${T.os})-[:${E.containsKey}]->(child)`},
@@ -672,7 +674,8 @@ export async function execute(context) {
     cy.nodes("[?_is_stack_chip]").filter(_interiorStackPart).forEach((chip) => chip.style({width: chip.width() * TASK_SCALE, height: chip.height() * TASK_SCALE}));
     // Playground exception 60: the interior's own arrows (every arrowed edge that is not a flow line) are INTERIOR_ARROW_SCALE of the base head.
     _styleInteriorArrows(cy);
-    // Playground exception 48: the container's own RUNS_PROGRAM edges are not drawn; the OS box holds the programs by the OS's own RUNS_PROGRAM edges.
+    // Playground exception 48: the container's own RUNS_PROGRAM edges are not drawn; the OS box holds the programs by the derived containment
+    // (CONTAINS_PROGRAM__playground) from the container's RUNS_PROGRAM chain.
     cy.edges().filter((e) => _edgeType(e) === E.runsProgram && e.source().data("entity_type") === T.ecsContainer)
         .addClass(HIDDEN_CONTAINMENT_CLASS);
     // Playground exception 55: the requirement edges only fed the Python Packages closure; none is drawn.
@@ -1731,7 +1734,8 @@ function _resetElevation(cy) {
  * relationship that walks several edge types): for each ECS container, derived containment edges, read from the official edges and never
  * written to the grid, so the interior nests as container > operating system > programs, beside the library and package piles:
  *   - the container's operating system: the image it runs (RUNS_IMAGE) runs it (RUNS_OPERATING_SYSTEM);
- *   - the programs inside that operating system are not derived: the OS has a RUNS_PROGRAM edge to each (exception 48), and the nesting reads it;
+ *   - the programs inside that operating system: the container's RUNS_PROGRAM chain (the container runs gunicorn, gunicorn runs tap-web), held
+ *     by the OS through a derived containment (CONTAINS_PROGRAM__playground, exception 48); the grid holds only each program's immediate runner;
  *   - the libraries those programs load (LOADS_LIBRARY), the packages the image has installed (INSTALLS_PACKAGE) and the keys and certificates
  *     those programs use (USES_KEY, exception 50) are held by the operating system (exception 51).
  */
@@ -1764,6 +1768,8 @@ function _deriveInterior(cy) {
         systems.forEach((os) => add(container.id(), os, E.containsOs));
         // Playground exception 51: the piles are held by the operating system box, not the container.
         if (!systems.length) return;
+        // Playground exception 48: the programs the container's chain runs stand in its operating system's box.
+        programs.forEach((program) => add(systems[0], program, E.containsProgram));
         step(programs, E.loadsLibrary).forEach((lib) => add(systems[0], lib, E.containsLibrary));
         // Playground exception 55: the Python packages are the root packages the programs run (RUNS_PACKAGE) and everything those require
         // (REQUIRES_PACKAGE, transitively); the OS Packages pile holds the rest of the image's installed packages, so no package is in both.
@@ -1804,7 +1810,7 @@ function _collapseInteriorPiles(cy) {
 
 /**
  * Playground exception 51 (should become the `pile` arrangement with a `row: bottom` and a per-node size hint): for each operating system box, what
- * it holds by hand: its programs (the OS's own RUNS_PROGRAM edges, in column order) and its piles (the derived containment edges from the OS, in
+ * it holds by hand: its programs (the derived CONTAINS_PROGRAM__playground edges from the OS, in column order) and its piles (the derived containment edges from the OS, in
  * PILE_ORDER). The application program, the one another program runs (gunicorn runs tap-web), is marked large. The programs and the pile faces are
  * out of the nesting while it runs (`nodes`); `_osFloor` sizes the box and `_placeInterior` stands them in it.
  */
@@ -1813,7 +1819,7 @@ function _interiorHand(cy, piles) {
     const entries = [];
     let nodes = cy.collection();
     cy.nodes(`[entity_type = "${T.os}"]`).forEach((os) => {
-        const programs = cy.edges().filter((e) => _edgeType(e) === E.runsProgram && e.source().same(os)
+        const programs = cy.edges().filter((e) => _edgeType(e) === E.containsProgram && e.source().same(os)
             && e.target().data("entity_type") === T.program).map((e) => e.target());
         programs.sort((a, b) => (Number(a.data("_stage")) - Number(b.data("_stage"))) || String(a.data("label")).localeCompare(String(b.data("label"))));
         programs.forEach((n) => n.scratch("landingLarge", cy.edges().some((e) => _edgeType(e) === E.runsProgram && e.target().same(n)
