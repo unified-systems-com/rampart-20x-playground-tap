@@ -28,7 +28,7 @@ jobs:
     # Pinned to tap v0.6.1 (62c46069), the manifest floor: aws_core's reset release needs >=0.6.1, whose
     # crypto-BOM inventory is scoped to core (tap#1414). The baselines still target COMPAT_FLOOR 0.6.0.
     # release-sbom, nightly and publish-image move with it.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@62c4606957377f05692d46e86e4c96badd1c303c
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@4c715006f3a71a2442d68705e689978eed1760d7
     with:
       plugin_slug: rampart_20x_playground
       # aws_core takes longer to boot than the shared workflow's 25-minute default allows
