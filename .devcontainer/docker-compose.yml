@@ -64,6 +64,9 @@ services:
     environment:
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
+      # Required by tap's initializer (tap#1486): the Codespace's owner is the first admin, so no link is printed. An
+      # owner that does not resolve stops the start rather than falling back to a link.
+      TAP_FIRST_ADMIN_LINK: owner
       TAP_SERVE_PROFILE: development
       DEBUG: "false"
       # A fresh database has nothing to snapshot, and /app is not writable for the snapshot directory.
