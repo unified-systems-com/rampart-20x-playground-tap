@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.9.0"
-requires_tap = ">=0.6.4"  # the releases the records install (aws_core 0.10.4, github_core 0.15.3, compliance_core 0.9.1, fedramp_20x_ksi 0.5.3, fedramp_20x_vdr 0.5.0, stackarmor_vdr 0.9.0, vuln_mosaic 0.10.0, administrivia 0.4.0) all require tap 0.6.4, the run report (tap#1447); 0.6.0 also reset every migration chain (none here) and refuses GRIFT headers below the record floors (spine 2, batch 2). This plugin ships no migrations and no collectors.
+requires_tap = ">=0.6.4"  # the releases the records install (aws_core 0.10.4, github_core 0.15.3, compliance_core 0.9.1, fedramp_20x_ksi 0.5.5, fedramp_20x_vdr 0.5.0, stackarmor_vdr 0.9.0, vuln_mosaic 0.10.0, administrivia 0.4.0) all require tap 0.6.4, the run report (tap#1447); 0.6.0 also reset every migration chain (none here) and refuses GRIFT headers below the record floors (spine 2, batch 2). This plugin ships no migrations and no collectors.
 slug = "rampart_20x_playground"
 name = "TAP Rampart 20x Playground"
 description = "A data-only instance plugin: the keystone, mocked GovCloud inventory and findings, and the pages that show a deployment design, an inventory, vulnerabilities and VDR reports."
@@ -66,20 +66,27 @@ vdr_max_nav = "grift/vdr-max-nav.grift.json"
 # codespace records declare the refresh configuration this Schedule targets; demo only, like vuln_mosaic itself (the ci
 # record installs no vuln_mosaic and does not seed this bundle).
 vuln_mosaic_schedule = "grift/vuln-mosaic-schedule.grift.json"
+# The hourly VDR Exposures Schedule (minute 50). It targets the exposures collector's not-configurable configuration, which
+# fedramp_20x_vdr's run_configuration bundle seeds; demo and codespace only, like the vuln_mosaic schedule (the ci record runs
+# no collector and does not seed it).
+vdr_exposures_schedule = "grift/vdr-exposures-schedule.grift.json"
+# The hourly StackArmor evaluation Schedule (minute 10). It targets the stackarmor_eval configuration the demo and codespace
+# records declare; demo and codespace only (the ci record installs no stackarmor_vdr and does not seed it).
+stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
 
 # In-package boot records (req-boot-bootstrap-records-in-package). Digests are the canonical sha256 of
 # each record; refresh with the core tooling, never hand-edit.
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "fa4b0aa95d0db59eec7276fa88af7e0223a925ae7c3f6a76df2e121dbe14d092"
+sha256 = "ca4abe668c008bd9b3c64aa1495b124124aa13cd8075624870185c7bffac4cf7"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "6f42e7052d887cebfa2459c3398da0f7185b9860bf32fe8cb84bc2c152d0ac14"
+sha256 = "ad3219ce6ab15ce6ddaf9da6efb07fe0922e445fc870256c10b86c72f4cfe608"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "3f15fd18fd18b0152c5c8f49631916b6e1c8747daac09063bdd52f2243d89c43"
+sha256 = "7c8d47a64c149a166c73fac2213d749416d7125b956ab3f7e6c0f0fdc2b71511"

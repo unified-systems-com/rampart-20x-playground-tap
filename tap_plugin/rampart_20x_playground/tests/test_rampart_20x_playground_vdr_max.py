@@ -78,7 +78,8 @@ def test_needs_the_release_with_the_summary_and_the_demo_fires_the_collector_onc
         assert tuple(int(x) for x in rev[1:].split(".")) >= (0, 1, 5), record
     demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
     fires = [s for s in demo["population"]["steps"] if s["type"] == "fire-collector"]
-    assert [s["key"] for s in fires] == ["fedramp_20x_vdr:vdr_max"]
+    # Once, after the exposures it evaluates are derived (req-rampart-20x-playground-boot-8).
+    assert [s["key"] for s in fires] == ["fedramp_20x_vdr:vdr_exposures", "fedramp_20x_vdr:vdr_max", "stackarmor_vdr:stackarmor_eval"]
     ci = json.loads((PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8"))
     assert "vdr_max_page" in {s.get("bundle") for s in ci["population"]["steps"]}
 

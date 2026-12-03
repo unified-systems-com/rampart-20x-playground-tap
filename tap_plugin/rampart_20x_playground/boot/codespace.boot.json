@@ -122,8 +122,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-ksi-tap",
-          "rev": "v0.5.3",
-          "commit": "d85138ea412cc6c738931eb7e839553344b240fe"
+          "rev": "v0.5.5",
+          "commit": "79e18c0f7509ff402ab8e2f312b9083aa159e10a"
         }
       },
       {
@@ -253,10 +253,26 @@
       },
       {
         "type": "fire-collector",
+        "key": "fedramp_20x_vdr:vdr_exposures",
+        "configuration": "01a2282e-be66-76e7-a86e-938abc79e0cb",
+        "enabled": true,
+        "run_mode": "full",
+        "note": "Derives the open VDR exposures from the playground's seeded findings and their reach, once, before the VDR max and StackArmor evaluators read them; without it both find 0 open exposures. The configuration is the exposures collector's not-configurable one, which fedramp_20x_vdr's run_configuration bundle seeds (the bare fedramp_20x_vdr step above). The vdr_exposures_schedule bundle runs it hourly at minute 50."
+      },
+      {
+        "type": "fire-collector",
         "key": "fedramp_20x_vdr:vdr_max",
         "enabled": true,
         "run_mode": "full",
         "note": "Gives every open vulnerability-linked finding its all-null VDR max evaluation, once, after the playground's findings are seeded, so the VDR max page has evaluations to show. tap starts the queue workers before this boot (since v0.4.1), so the step finishes inside it."
+      },
+      {
+        "type": "fire-collector",
+        "key": "stackarmor_vdr:stackarmor_eval",
+        "configuration": "01a22858-762f-7149-aab4-9e27434921ba",
+        "enabled": true,
+        "run_mode": "full",
+        "note": "Scores every open VDR exposure with the stackArmor method, once, after the VDR max evaluations, with the configuration this record declares below. The stackarmor_eval_schedule bundle runs it hourly at minute 10."
       }
     ]
   },

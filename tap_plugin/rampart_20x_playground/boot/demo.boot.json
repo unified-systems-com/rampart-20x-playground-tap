@@ -1,7 +1,7 @@
 {
   "version": 1,
   "profile_kind": "dev_local",
-  "description": "rampart_20x_playground demo record: identity_core, administrivia, dcom, aws_core, computing_core, git_core, compliance_core, github_core, fedramp_20x_ksi, fedramp_20x_vdr, stackarmor_vdr, vuln_mosaic and rampart_20x, plus this plugin, each pinned by the peeled commit SHA beside its tag, the plugin itself by its release tag (rampart_20x by its v0.1.0 release). Every source is a public repository, so the record needs no install credential. Three hourly schedules run: the classification mapping snapshot (minute 0, reads the local grid only), the KSI catalog (minute 17, fetches from raw.githubusercontent.com) and the vuln_mosaic refresh (minute 41, fetches public CVE data from github.com, www.cisa.gov and epss.empiricalsecurity.com). The deployment inventory is mock data; the findings are a captured snapshot of real scans of TAP itself. Okta, Duo, Teleport and highbar are deliberately absent. Login is by the local passkey that spawn-session.sh replays into the stack (req-tap-auth-passkey-dev-bootstrap), not by anything in this record.",
+  "description": "rampart_20x_playground demo record: identity_core, administrivia, dcom, aws_core, computing_core, git_core, compliance_core, github_core, fedramp_20x_ksi, fedramp_20x_vdr, stackarmor_vdr, vuln_mosaic and rampart_20x, plus this plugin, each pinned by the peeled commit SHA beside its tag, the plugin itself by its release tag (rampart_20x by its v0.1.0 release). Every source is a public repository, so the record needs no install credential. Six hourly schedules run: the classification mapping snapshot and the VDR max evaluations (minute 0, both read the local grid only), the StackArmor evaluations (minute 10, reads the local grid only), the KSI catalog (minute 17, fetches from raw.githubusercontent.com), the vuln_mosaic refresh (minute 41, fetches public CVE data from github.com, www.cisa.gov and epss.empiricalsecurity.com) and the VDR Exposures run (minute 50, reads the local grid only). The deployment inventory is mock data; the findings are a captured snapshot of real scans of TAP itself. Okta, Duo, Teleport and highbar are deliberately absent. Login is by the local passkey that spawn-session.sh replays into the stack (req-tap-auth-passkey-dev-bootstrap), not by anything in this record.",
   "install": {
     "plugins": [
       {
@@ -104,8 +104,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-ksi-tap",
-          "rev": "v0.5.3",
-          "commit": "d85138ea412cc6c738931eb7e839553344b240fe"
+          "rev": "v0.5.5",
+          "commit": "79e18c0f7509ff402ab8e2f312b9083aa159e10a"
         }
       },
       {
@@ -158,9 +158,9 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/rampart-20x-playground-tap",
-          "rev": "v0.9.0"
+          "rev": "v0.9.1"
         },
-        "note": "Self entry: pinned to its own release tag v0.9.0. The tag is cut on the commit that carries this record, so a boot from the tag installs the plugin it was booted from (a record cannot carry the commit that introduces it; self is exempt from `commit` only when `rev` is its release tag)."
+        "note": "Self entry: pinned to its own release tag v0.9.1. The tag is cut on the commit that carries this record, so a boot from the tag installs the plugin it was booted from (a record cannot carry the commit that introduces it; self is exempt from `commit` only when `rev` is its release tag)."
       }
     ]
   },
@@ -234,10 +234,26 @@
       },
       {
         "type": "fire-collector",
+        "key": "fedramp_20x_vdr:vdr_exposures",
+        "configuration": "01a2282e-be66-76e7-a86e-938abc79e0cb",
+        "enabled": true,
+        "run_mode": "full",
+        "note": "Derives the open VDR exposures from the playground's seeded findings and their reach, once, before the VDR max and StackArmor evaluators read them; without it both find 0 open exposures. The configuration is the exposures collector's not-configurable one, which fedramp_20x_vdr's run_configuration bundle seeds (the bare fedramp_20x_vdr step above). The vdr_exposures_schedule bundle runs it hourly at minute 50."
+      },
+      {
+        "type": "fire-collector",
         "key": "fedramp_20x_vdr:vdr_max",
         "enabled": true,
         "run_mode": "full",
         "note": "Gives every open vulnerability-linked finding its all-null VDR max evaluation, once, after the playground's findings are seeded, so the VDR max page has evaluations to show."
+      },
+      {
+        "type": "fire-collector",
+        "key": "stackarmor_vdr:stackarmor_eval",
+        "configuration": "01a22858-762f-7149-aab4-9e27434921ba",
+        "enabled": true,
+        "run_mode": "full",
+        "note": "Scores every open VDR exposure with the stackArmor method, once, after the VDR max evaluations, with the configuration this record declares below. The stackarmor_eval_schedule bundle runs it hourly at minute 10."
       }
     ]
   },

@@ -85,7 +85,7 @@ You need git, Docker (Docker Desktop, or Docker Engine with the Compose v2 plugi
 mkdir -p ~/tap-sessions
 git clone https://github.com/unified-systems-com/tap ~/tap-sessions/main
 cd ~/tap-sessions/main
-scripts/spawn-session.sh playground --from 'git+https://github.com/unified-systems-com/rampart-20x-playground-tap@v0.9.0#demo'
+scripts/spawn-session.sh playground --from 'git+https://github.com/unified-systems-com/rampart-20x-playground-tap@v0.9.1#demo'
 ```
 
 The script fetches this repository's demo record at the tagged release, checks it against its published digest, pulls the TAP images, installs the plugins the record pins from their public repositories, seeds the data and starts the hourly jobs. The first run takes several minutes. When it finishes it prints the URL and the sign-in details; the instance opens on `/playground`. The hourly jobs fetch the KSI catalogue and public vulnerability data, so the instance needs outbound network access. To remove it: `scripts/despawn-session.sh playground`.
@@ -105,9 +105,11 @@ This repository is a data-only instance plugin, `rampart_20x_playground`. It shi
 | `fedramp_20x_ksi` | The Key Security Indicator catalogue (KSI pages are later work) |
 | `vuln_mosaic` | Public vulnerability data: CVSS, KEV, EPSS |
 
-Pages are panels that read Searches, which are graph queries or small Python runners. Nothing the pages show is stored as a verdict: PAIN levels, clocks and coverage are computed from the graph when a page loads. Three hourly jobs record coverage snapshots, refresh the KSI catalogue and refresh public vulnerability data.
+Pages are panels that read Searches, which are graph queries or small Python runners. Nothing the pages show is stored as a verdict: PAIN levels, clocks and coverage are computed from the graph when a page loads. Hourly jobs record coverage snapshots, refresh the KSI catalogue, refresh public vulnerability data, derive the VDR exposures and evaluate them (VDR MAX and StackArmor).
 
 From v0.9.0 the playground runs on TAP 0.6.4 (`requires_tap = ">=0.6.4"`): every plugin its records install is at its 0.6.4 release, which reports runs through TAP's run report. `aws_core` and `github_core` made their collectors configurable at that release; the playground runs neither collector, needs no credential, and no longer seeds `aws_core`'s run configuration bundle. `vuln_mosaic` stopped seeding its refresh configuration and schedule, so the demo and codespace records declare the refresh configuration (`cvss_overwrite_sources: []`, fill-only, as before) and this plugin's `vuln_mosaic_schedule` bundle runs it hourly at minute 41. Boot it on a fresh volume: a grid that ran the older releases still holds their configurations.
+
+From v0.9.1 the demo and codespace records fire VDR Exposures before the VDR MAX evaluations at boot, and the StackArmor evaluations after them, so both evaluators have open exposures to evaluate on a fresh stack; this plugin's `vdr_exposures_schedule` (minute 50) and `stackarmor_eval_schedule` (minute 10) bundles run the two hourly. `fedramp_20x_ksi` moves to v0.5.5, whose KSI catalog collector follows FedRAMP's `force_by_class` release of the consolidated rules (v0.5.3 refused it as schema drift).
 
 The plan is `specs/spec-rampart_20x_playground-v0.md`; the other files in `specs/` cover individual pages.
 

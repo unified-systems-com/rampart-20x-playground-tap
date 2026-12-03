@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "grift_version": "1",
+    "spine_version": 2,
+    "type_versions": {
+      "SCHEDULED_TARGET": 2,
+      "batch": 2,
+      "schedule": 3
+    }
+  },
+  "_reserved": {},
+  "batches": [
+    {
+      "batch_entity": {
+        "entity_id": "01a23c58-4455-748f-8a8a-4a6d0623b71f",
+        "entity_type": "batch",
+        "name": "rampart-20x-playground stackarmor eval schedule v0.1.0",
+        "dimensions": {}
+      },
+      "batch_node": {
+        "source": "tap_plugin.rampart_20x_playground.grift.stackarmor-eval-schedule",
+        "name": "rampart-20x-playground stackarmor eval schedule v0.1.0",
+        "description": "The hourly StackArmor evaluation run (req-rampart-20x-playground-boot-8). stackarmor_vdr's stackarmor_eval method writer is configurable, so no plugin seed creates its configuration or a schedule: the demo and codespace records declare the configuration in their `configurations` section under entity_id 01a22858-762f-7149-aab4-9e27434921ba, and this bundle seeds the Schedule whose SCHEDULED_TARGET names it (req-tap-cares-runconfig-seed-guard-3). A profile that seeds this bundle declares that configuration too; the ci record installs no stackarmor_vdr and does not seed it. Minute 10, after the VDR Exposures run at minute 50."
+      },
+      "nodes": [
+        {
+          "entity": {
+            "entity_id": "01a23c58-4457-7005-96f0-20a5457180b5",
+            "entity_type": "schedule",
+            "name": "playground — stackarmor evaluations",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — stackarmor evaluations",
+            "description": "Scores every open VDR exposure with the stackArmor method at :10 past each hour, so the StackArmor page reads evaluations of the current exposures. Reads the local grid only; no credential and no egress. Disable or re-time this freely; a Schedule is user-editable.",
+            "enabled": true,
+            "cron_expression": "10 * * * *",
+            "max_active_runs": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "entity": {
+            "entity_id": "01a23c58-445a-7973-833c-26c38c8e031e",
+            "entity_type": "edge",
+            "name": "playground — stackarmor evaluations SCHEDULED_TARGET StackArmor VDR evaluations configuration",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a23c58-4457-7005-96f0-20a5457180b5",
+            "to_entity_id": "01a22858-762f-7149-aab4-9e27434921ba",
+            "edge_type": "SCHEDULED_TARGET",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  ]
+}
