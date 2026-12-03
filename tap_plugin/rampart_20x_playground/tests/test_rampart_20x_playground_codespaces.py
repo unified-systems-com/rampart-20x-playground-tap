@@ -102,11 +102,20 @@ def test_the_same_plugins_as_the_demo_and_no_credential() -> None:
     mine, demo = _record(), _demo()
     # The self entry is the one place the records differ: the demo record ships inside the release it
     # installs, so it cannot carry that release's commit; this record is baked into the product image from
-    # this repository and does carry it (the Codespaces review, High: no mutable tag). Same repo and tag, plus the commit.
+    # this repository and does carry it (the Codespaces review, High: no mutable tag). Same repo, a release tag
+    # plus its commit. The tag is the demo's, or, between a release and the follow-up that pins it by commit
+    # (#158, #165), the release before it: the commit of a tag cannot exist in the tree that tag is cut from,
+    # so the release commit itself always carries the previous one.
     me = "rampart_20x_playground"
     mine_self = next(p for p in mine["install"]["plugins"] if p["slug"] == me)
     demo_self = next(p for p in demo["install"]["plugins"] if p["slug"] == me)
-    assert (mine_self["source"]["url"], mine_self["source"]["rev"]) == (demo_self["source"]["url"], demo_self["source"]["rev"])
+    assert mine_self["source"]["url"] == demo_self["source"]["url"]
+
+    def release(rev: str) -> tuple[int, ...]:
+        assert re.fullmatch(r"v\d+\.\d+\.\d+", rev), rev
+        return tuple(int(n) for n in rev[1:].split("."))
+
+    assert release(mine_self["source"]["rev"]) <= release(demo_self["source"]["rev"])
     assert re.fullmatch(r"[0-9a-f]{40}", mine_self["source"]["commit"])
     assert [p for p in mine["install"]["plugins"] if p["slug"] != me] == [p for p in demo["install"]["plugins"] if p["slug"] != me]
     # The population is the demo's except for how the one fire-collector step waits (see the next test).
