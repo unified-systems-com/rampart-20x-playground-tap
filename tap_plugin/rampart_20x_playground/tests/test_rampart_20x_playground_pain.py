@@ -290,6 +290,8 @@ class TestBootRecords:
         bundles = [s["bundle"] for s in ci["population"]["steps"] if s.get("plugin") == "rampart_20x_playground"]
         manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
         # the bundles that need the private plugin: pain, and the stackarmor examples and page; and the vuln_mosaic
-        # schedule, whose configuration only the demo and codespace records declare (vuln_mosaic is not installed here)
-        assert bundles == [b for b in manifest["grift"] if b not in ("pain", "stackarmor_examples", "stackarmor_page", "stackarmor_finding_page", "vdr_implementations", "vdr_max_nav", "vuln_mosaic_schedule")]
+        # schedule, whose configuration only the demo and codespace records declare (vuln_mosaic is not installed here);
+        # and the VDR Exposures and StackArmor evaluation schedules, which follow the vuln_mosaic schedule (demo and
+        # codespace only: this record runs no collector, and stackarmor_vdr is not installed here)
+        assert bundles == [b for b in manifest["grift"] if b not in ("pain", "stackarmor_examples", "stackarmor_page", "stackarmor_finding_page", "vdr_implementations", "vdr_max_nav", "vuln_mosaic_schedule", "vdr_exposures_schedule", "stackarmor_eval_schedule")]
         assert "stackarmor_vdr" not in {d["slug"] for d in manifest["depends_on"]}

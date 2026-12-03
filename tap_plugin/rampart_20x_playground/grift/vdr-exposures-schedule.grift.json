@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "grift_version": "1",
+    "spine_version": 2,
+    "type_versions": {
+      "SCHEDULED_TARGET": 2,
+      "batch": 2,
+      "schedule": 3
+    }
+  },
+  "_reserved": {},
+  "batches": [
+    {
+      "batch_entity": {
+        "entity_id": "01a23c58-444f-7186-9401-071fe81bf884",
+        "entity_type": "batch",
+        "name": "rampart-20x-playground vdr exposures schedule v0.1.0",
+        "dimensions": {}
+      },
+      "batch_node": {
+        "source": "tap_plugin.rampart_20x_playground.grift.vdr-exposures-schedule",
+        "name": "rampart-20x-playground vdr exposures schedule v0.1.0",
+        "description": "The hourly VDR Exposures run (req-rampart-20x-playground-boot-8). fedramp_20x_vdr's run_configuration bundle seeds the exposures collector's one not-configurable run configuration, 01a2282e-be66-76e7-a86e-938abc79e0cb, and seeds no schedule for it; this bundle seeds the Schedule whose SCHEDULED_TARGET names it (req-tap-cares-runconfig-seed-guard-3). A profile that seeds this bundle seeds fedramp_20x_vdr's run_configuration bundle too: the demo and codespace records seed every fedramp_20x_vdr bundle; the ci record does not seed this one. Minute 50, so the exposures are current before the VDR max evaluations at the top of the hour and the StackArmor evaluations at minute 10."
+      },
+      "nodes": [
+        {
+          "entity": {
+            "entity_id": "01a23c58-4451-7e69-8301-197bfdd9ee82",
+            "entity_type": "schedule",
+            "name": "playground — vdr exposures",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — vdr exposures",
+            "description": "Derives the open VDR exposures from the open findings that concern a vulnerability, and their reach, at :50 past each hour, so the VDR max and StackArmor evaluators have exposures to evaluate. Reads the local grid only; no credential and no egress. Disable or re-time this freely; a Schedule is user-editable.",
+            "enabled": true,
+            "cron_expression": "50 * * * *",
+            "max_active_runs": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "entity": {
+            "entity_id": "01a23c58-4453-7dad-9f93-b5e95d59a45e",
+            "entity_type": "edge",
+            "name": "playground — vdr exposures SCHEDULED_TARGET FedRAMP 20x VDR Exposures configuration",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a23c58-4451-7e69-8301-197bfdd9ee82",
+            "to_entity_id": "01a2282e-be66-76e7-a86e-938abc79e0cb",
+            "edge_type": "SCHEDULED_TARGET",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  ]
+}

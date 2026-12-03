@@ -154,12 +154,21 @@ plugin's own tests run in. `demo` is the stack George boots on screen.
 imports (none), and seeds only this plugin's bundles plus the dependency bundles its pages mount.
 `boot/demo.boot.json` installs `identity_core`, `administrivia`, `dcom`, `computing_core`, `aws_core`
 (after `computing_core`, which it requires), `github_core` (with `git_core` and `sigstore_core`, which it
-requires), `compliance_core`, `fedramp_20x_ksi` (v0.5.3), `fedramp_20x_vdr`, `stackarmor_vdr`,
+requires), `compliance_core`, `fedramp_20x_ksi` (v0.5.5), `fedramp_20x_vdr`, `stackarmor_vdr`,
 `vuln_mosaic` (v0.10.0), `rampart_20x` and this plugin, and seeds, in dependency order, `administrivia`,
 `dcom`, the `dimension` bundle of `aws_core`, `computing_core` and `fedramp_20x_ksi`, the `run_configuration`
 and `ksi_schedule` bundles of `fedramp_20x_ksi` (the KSI catalog collector, hourly at minute 17) and this
 plugin, whose `vuln_mosaic_schedule` bundle runs the vuln_mosaic refresh hourly at minute 41; those plugins'
-pages, regions and KSI seed stay out until a page mounts them. From this plugin's v0.9.0 every pin is a
+pages, regions and KSI seed stay out until a page mounts them. After the last seed step the demo and codespace
+records fire three collectors in order: `fedramp_20x_vdr:vdr_exposures` (configuration `01a2282e-…`, which
+`fedramp_20x_vdr`'s `run_configuration` bundle seeds), so the evaluators have open exposures to read;
+`fedramp_20x_vdr:vdr_max`; and `stackarmor_vdr:stackarmor_eval` (configuration `01a22858-…`, which the records
+declare). This plugin's `vdr_exposures_schedule` bundle runs VDR Exposures hourly at minute 50 and its
+`stackarmor_eval_schedule` bundle runs the StackArmor evaluations hourly at minute 10, each a Schedule whose
+`SCHEDULED_TARGET` names that configuration; like the vuln_mosaic schedule, the `ci` record fires nothing and
+seeds neither. From this plugin's v0.9.1 `fedramp_20x_ksi` is at v0.5.5, whose KSI catalog collector's pinned
+schema follows FedRAMP's `force_by_class` release of the consolidated rules (v0.5.3 failed it with
+`SCHEMA_DRIFT`). From this plugin's v0.9.0 every pin is a
 release that runs on tap 0.6.4 (the run report, tap#1447), and the manifest's `requires_tap` is `>=0.6.4`.
 `vuln_mosaic` 0.9.0 and later seed no run configuration and no schedule, so the demo and codespace records
 declare its refresh configuration in their `configurations` section (`cvss_overwrite_sources: []`, which
@@ -175,7 +184,7 @@ data, and no boot step type writes them, so a fresh stack starts on vuln_mosaic'
 wanted list until the operator sets them; the record cannot declare them. Every plugin is pinned by the **peeled commit SHA** beside its
 tag (`git ls-remote <url> 'refs/tags/<tag>*'`, the `^{}` line). `rampart_20x` has no tag, so it is pinned
 by the SHA of its `main` at the time the record is written, and the record says so in a `note`. This
-plugin's own entry pins its release tag (`v0.9.0`, the first on tap 0.6.4: every pin at its 0.6.4 release, and the vuln_mosaic refresh configuration and schedule declared here; `v0.8.2` the first whose demo seeds aws_core's run configuration and whose landing holds the Wolfi box's programs by the container's chain; `v0.8.1` was tagged without moving this self entry, so its demo record still installs `v0.8.0`; `v0.8.0` the first on the VDR super-node fix: fedramp_20x_vdr v0.4.0 and stackarmor_vdr v0.8.1, whose finding rows open by `row_key`, with aws_core v0.10.2; `v0.7.0` the first on the VDR re-grain: fedramp_20x_vdr v0.3.0, stackarmor_vdr v0.7.0 with its stackarmor_eval configuration, vuln_mosaic v0.8.1; `v0.6.0` the first whose programs name their runner on computing_core v0.13.0; `v0.5.0` the first on the TAP 0.6 reset, with every pin at its reset release and its schedules targeting run configurations; `v0.4.1` the first whose boot records pin only format "1" GRIFT producers; `v0.4.0` was the first that keys hosts on identity dimensions, on tap 0.4.9, `v0.3.0` the first that seeds on tap 0.4, `v0.2.0` the first carrying the pages):
+plugin's own entry pins its release tag (`v0.9.1`, the first that fires VDR Exposures and the StackArmor evaluations at boot and schedules both, on fedramp_20x_ksi v0.5.5; `v0.9.0` the first on tap 0.6.4: every pin at its 0.6.4 release, and the vuln_mosaic refresh configuration and schedule declared here; `v0.8.2` the first whose demo seeds aws_core's run configuration and whose landing holds the Wolfi box's programs by the container's chain; `v0.8.1` was tagged without moving this self entry, so its demo record still installs `v0.8.0`; `v0.8.0` the first on the VDR super-node fix: fedramp_20x_vdr v0.4.0 and stackarmor_vdr v0.8.1, whose finding rows open by `row_key`, with aws_core v0.10.2; `v0.7.0` the first on the VDR re-grain: fedramp_20x_vdr v0.3.0, stackarmor_vdr v0.7.0 with its stackarmor_eval configuration, vuln_mosaic v0.8.1; `v0.6.0` the first whose programs name their runner on computing_core v0.13.0; `v0.5.0` the first on the TAP 0.6 reset, with every pin at its reset release and its schedules targeting run configurations; `v0.4.1` the first whose boot records pin only format "1" GRIFT producers; `v0.4.0` was the first that keys hosts on identity dimensions, on tap 0.4.9, `v0.3.0` the first that seeds on tap 0.4, `v0.2.0` the first carrying the pages):
 a record cannot carry the commit that introduces it, and the validator exempts a self entry from `commit`
 only when `rev` is its own release tag. Until then a development spawn uses a copy of the record whose self
 entry names a branch. Login uses the local passkey that `spawn-session.sh` replays into the stack
@@ -192,7 +201,8 @@ Okta, Duo and Teleport are not in either record.
 | req-rampart-20x-playground-boot-4 | No Excluded Plugins | Proposed | Neither record installs `okta`, `duo`, `teleport` or `highbar`. | |
 | req-rampart-20x-playground-boot-5 | Installed In Dependency Order | Proposed | In `demo`, every entry comes after the sibling plugins its distribution requires (for example `compliance_core` and `git_core` before `github_core`). | Each entry is installed on its own, so an unmet sibling dependency aborts pre-boot. Proved by booting the record. |
 | req-rampart-20x-playground-boot-6 | Vuln Mosaic In The Demo | Proposed | `demo` installs `vuln_mosaic` at v0.10.0 pinned by its peeled commit, declares its `vuln_mosaic:refresh` configuration (`cvss_overwrite_sources: []`) and seeds this plugin's `vuln_mosaic_schedule` bundle, whose Schedule (hourly, minute 41) targets that configuration; the manifest's `depends_on` and the `ci` record do not name it. | Ruled 2026-10-21. Settings and wanted ids are operator files and are not declared by the record. v0.9.0 of this plugin: vuln_mosaic 0.9.0 and later seed no configuration and no schedule. |
-| req-rampart-20x-playground-boot-7 | KSI Catalog Hourly | Proposed | `demo` pins `fedramp_20x_ksi` at v0.5.3 and seeds its `ksi_schedule` bundle before this plugin, and the record's description names the three hourly schedules and their egress hosts without claiming more. | Ruled 2026-10-21. |
+| req-rampart-20x-playground-boot-7 | KSI Catalog Hourly | Proposed | `demo` pins `fedramp_20x_ksi` at v0.5.5 and seeds its `ksi_schedule` bundle before this plugin, and the record's description names its hourly schedules and their egress hosts without claiming more. | Ruled 2026-10-21. v0.9.1 of this plugin: v0.5.5 fixes the catalog's upstream drift (cares-config Q56). |
+| req-rampart-20x-playground-boot-8 | VDR Runs In The Demo | Proposed | After every seed step, `demo` and `codespace` fire `fedramp_20x_vdr:vdr_exposures` (configuration `01a2282e-be66-76e7-a86e-938abc79e0cb`, seeded by `fedramp_20x_vdr`'s `run_configuration` bundle), then `fedramp_20x_vdr:vdr_max`, then `stackarmor_vdr:stackarmor_eval` (configuration `01a22858-762f-7149-aab4-9e27434921ba`, declared by the record). This plugin's `vdr_exposures_schedule` bundle seeds an hourly Schedule at minute 50 and its `stackarmor_eval_schedule` bundle one at minute 10, each targeting that configuration by `SCHEDULED_TARGET`. The `ci` record fires nothing and seeds neither bundle. | Ruled 2026-12-03 (cares-config Q56, Q57a). Without the exposures fire the evaluators found 0 open exposures on a fresh boot. |
 
 ### Keystone
 ----

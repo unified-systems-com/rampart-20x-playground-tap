@@ -98,7 +98,7 @@ def _without_wait(steps: list[dict]) -> list[dict]:
 
 
 # (codespace self rev, demo self rev) while a release waits for its codespace follow-up; empty otherwise.
-RELEASE_WINDOW: set[tuple[str, str]] = set()
+RELEASE_WINDOW: set[tuple[str, str]] = {("v0.9.0", "v0.9.1")}
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-4")
