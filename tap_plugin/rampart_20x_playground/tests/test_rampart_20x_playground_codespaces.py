@@ -115,7 +115,12 @@ def test_the_same_plugins_as_the_demo_and_no_credential() -> None:
         assert re.fullmatch(r"v\d+\.\d+\.\d+", rev), rev
         return tuple(int(n) for n in rev[1:].split("."))
 
-    assert release(mine_self["source"]["rev"]) <= release(demo_self["source"]["rev"])
+    # Bounded to one release step: equal to the demo's, or below it within the same major and at most one minor
+    # back (v0.8.2 under v0.9.0, v0.9.0 under v0.9.1). An offline test cannot list tags, so "the release before"
+    # is approximated by that step; a self entry left several releases behind fails.
+    mine_rel, demo_rel = release(mine_self["source"]["rev"]), release(demo_self["source"]["rev"])
+    assert mine_rel <= demo_rel
+    assert mine_rel[0] == demo_rel[0] and demo_rel[1] - mine_rel[1] <= 1, (mine_rel, demo_rel)
     assert re.fullmatch(r"[0-9a-f]{40}", mine_self["source"]["commit"])
     assert [p for p in mine["install"]["plugins"] if p["slug"] != me] == [p for p in demo["install"]["plugins"] if p["slug"] != me]
     # The population is the demo's except for how the one fire-collector step waits (see the next test).
