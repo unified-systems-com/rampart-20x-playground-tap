@@ -45,6 +45,8 @@ services:
     environment:
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
+      # Required by tap's initializer (tap#1486): print the one-time first-admin link to the log at first start.
+      TAP_FIRST_ADMIN_LINK: print
       TAP_BASE_URL: http://localhost:${PORT:-8000}
       TAP_PASSKEY_ORIGIN: http://localhost:${PORT:-8000}
       CSRF_TRUSTED_ORIGINS: http://localhost:${PORT:-8000}
