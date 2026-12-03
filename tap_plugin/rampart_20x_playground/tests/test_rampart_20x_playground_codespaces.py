@@ -97,16 +97,25 @@ def _without_wait(steps: list[dict]) -> list[dict]:
     return [{k: v for k, v in s.items() if not (s["type"] == "fire-collector" and k in ("timeout_seconds", "note"))} for s in steps]
 
 
+# (codespace self rev, demo self rev) while a release waits for its codespace follow-up; empty otherwise.
+RELEASE_WINDOW: set[tuple[str, str]] = {("v0.8.2", "v0.9.0")}
+
+
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-4")
 def test_the_same_plugins_as_the_demo_and_no_credential() -> None:
     mine, demo = _record(), _demo()
     # The self entry is the one place the records differ: the demo record ships inside the release it
     # installs, so it cannot carry that release's commit; this record is baked into the product image from
-    # this repository and does carry it (the Codespaces review, High: no mutable tag). Same repo and tag, plus the commit.
+    # this repository and does carry it (the Codespaces review, High: no mutable tag). Same repo and tag, plus the
+    # commit, with one named exception: between a release and the follow-up that pins it by commit (#158, #165)
+    # the codespace entry carries the release before, because a tag's commit cannot exist in the tree it is cut
+    # from. RELEASE_WINDOW names that pair; the release-prep PR adds it and the follow-up empties it.
     me = "rampart_20x_playground"
     mine_self = next(p for p in mine["install"]["plugins"] if p["slug"] == me)
     demo_self = next(p for p in demo["install"]["plugins"] if p["slug"] == me)
-    assert (mine_self["source"]["url"], mine_self["source"]["rev"]) == (demo_self["source"]["url"], demo_self["source"]["rev"])
+    assert mine_self["source"]["url"] == demo_self["source"]["url"]
+    pair = (mine_self["source"]["rev"], demo_self["source"]["rev"])
+    assert pair[0] == pair[1] or pair in RELEASE_WINDOW, pair
     assert re.fullmatch(r"[0-9a-f]{40}", mine_self["source"]["commit"])
     assert [p for p in mine["install"]["plugins"] if p["slug"] != me] == [p for p in demo["install"]["plugins"] if p["slug"] != me]
     # The population is the demo's except for how the one fire-collector step waits (see the next test).
