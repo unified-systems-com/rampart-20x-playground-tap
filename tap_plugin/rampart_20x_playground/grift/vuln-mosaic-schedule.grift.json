@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "grift_version": "1",
+    "spine_version": 2,
+    "type_versions": {
+      "SCHEDULED_TARGET": 2,
+      "batch": 2,
+      "schedule": 3
+    }
+  },
+  "_reserved": {},
+  "batches": [
+    {
+      "batch_entity": {
+        "entity_id": "01a23a6c-42cd-70ff-b7b1-69312fae6e7e",
+        "entity_type": "batch",
+        "name": "rampart-20x-playground vuln_mosaic refresh schedule v0.1.0",
+        "dimensions": {}
+      },
+      "batch_node": {
+        "source": "tap_plugin.rampart_20x_playground.grift.vuln-mosaic-schedule",
+        "name": "rampart-20x-playground vuln_mosaic refresh schedule v0.1.0",
+        "description": "The hourly vuln_mosaic refresh the demo has run since 2026-10-21 (req-rampart-20x-playground-boot-6). vuln_mosaic 0.9.0 made its refresh collector configurable and stopped seeding a run configuration and a schedule, so a deployment declares both: the demo and codespace records declare the configuration in their `configurations` section under entity_id 01a23a6c-42ca-7ffe-9b3e-396ab3d7d64c, and this bundle seeds the Schedule whose SCHEDULED_TARGET names it (req-tap-cares-runconfig-seed-guard-3). A profile that seeds this bundle declares that configuration too; the ci record installs no vuln_mosaic and does not seed it. Cron and wording follow vuln_mosaic 0.8.1's own schedule (minute 41, off the top-of-hour tick)."
+      },
+      "nodes": [
+        {
+          "entity": {
+            "entity_id": "01a23a6c-42cf-727d-bb98-c310a660803a",
+            "entity_type": "schedule",
+            "name": "playground — vuln_mosaic refresh",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — vuln_mosaic refresh",
+            "description": "Refreshes the local copies of public vulnerability data (CVE records, CISA KEV, EPSS) at :41 past each hour, so the CVE page's panel reads current data. One fire is one git fetch of cvelistV5 plus one conditional download each for KEV and EPSS; no credential. A run with a failed or stale source concludes partial or failed and names it. Disable or re-time this freely; a Schedule is user-editable.",
+            "enabled": true,
+            "cron_expression": "41 * * * *",
+            "max_active_runs": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "entity": {
+            "entity_id": "01a23a6c-42d1-7ba9-8f6d-671390a1650d",
+            "entity_type": "edge",
+            "name": "playground — vuln_mosaic refresh SCHEDULED_TARGET Vuln Mosaic refresh configuration",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a23a6c-42cf-727d-bb98-c310a660803a",
+            "to_entity_id": "01a23a6c-42ca-7ffe-9b3e-396ab3d7d64c",
+            "edge_type": "SCHEDULED_TARGET",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  ]
+}

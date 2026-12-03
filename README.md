@@ -105,7 +105,11 @@ This repository is a data-only instance plugin, `rampart_20x_playground`. It shi
 | `fedramp_20x_ksi` | The Key Security Indicator catalogue (KSI pages are later work) |
 | `vuln_mosaic` | Public vulnerability data: CVSS, KEV, EPSS |
 
-Pages are panels that read Searches, which are graph queries or small Python runners. Nothing the pages show is stored as a verdict: PAIN levels, clocks and coverage are computed from the graph when a page loads. Three hourly jobs record coverage snapshots, refresh the KSI catalogue and refresh public vulnerability data. The plan is `specs/spec-rampart_20x_playground-v0.md`; the other files in `specs/` cover individual pages.
+Pages are panels that read Searches, which are graph queries or small Python runners. Nothing the pages show is stored as a verdict: PAIN levels, clocks and coverage are computed from the graph when a page loads. Three hourly jobs record coverage snapshots, refresh the KSI catalogue and refresh public vulnerability data.
+
+From v0.9.0 the playground runs on TAP 0.6.4 (`requires_tap = ">=0.6.4"`): every plugin its records install is at its 0.6.4 release, which reports runs through TAP's run report. `aws_core` and `github_core` made their collectors configurable at that release; the playground runs neither collector, needs no credential, and no longer seeds `aws_core`'s run configuration bundle. `vuln_mosaic` stopped seeding its refresh configuration and schedule, so the demo and codespace records declare the refresh configuration (`cvss_overwrite_sources: []`, fill-only, as before) and this plugin's `vuln_mosaic_schedule` bundle runs it hourly at minute 41. Boot it on a fresh volume: a grid that ran the older releases still holds their configurations.
+
+The plan is `specs/spec-rampart_20x_playground-v0.md`; the other files in `specs/` cover individual pages.
 
 ## Credits
 
