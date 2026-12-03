@@ -276,7 +276,7 @@ class TestBootRecords:
         slugs = [p["slug"] for p in demo["install"]["plugins"]]
         assert slugs.index("fedramp_20x_vdr") < slugs.index("stackarmor_vdr")
         entry = next(p for p in demo["install"]["plugins"] if p["slug"] == "stackarmor_vdr")["source"]
-        assert entry["type"] == "git" and entry["rev"] == "v0.8.1" and "credential" not in entry
+        assert entry["type"] == "git" and entry["rev"] == "v0.9.0" and "credential" not in entry
         assert re.fullmatch(r"[0-9a-f]{40}", entry["commit"])
         vdr = next(p for p in demo["install"]["plugins"] if p["slug"] == "fedramp_20x_vdr")["source"]["rev"]
         assert tuple(int(x) for x in vdr[1:].split(".")) >= (0, 1, 2)
@@ -289,6 +289,7 @@ class TestBootRecords:
         assert not any("credential" in p["source"] for p in ci["install"]["plugins"])
         bundles = [s["bundle"] for s in ci["population"]["steps"] if s.get("plugin") == "rampart_20x_playground"]
         manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
-        # the bundles that need the private plugin: pain, and the stackarmor examples and page
-        assert bundles == [b for b in manifest["grift"] if b not in ("pain", "stackarmor_examples", "stackarmor_page", "stackarmor_finding_page", "vdr_implementations", "vdr_max_nav")]
+        # the bundles that need the private plugin: pain, and the stackarmor examples and page; and the vuln_mosaic
+        # schedule, whose configuration only the demo and codespace records declare (vuln_mosaic is not installed here)
+        assert bundles == [b for b in manifest["grift"] if b not in ("pain", "stackarmor_examples", "stackarmor_page", "stackarmor_finding_page", "vdr_implementations", "vdr_max_nav", "vuln_mosaic_schedule")]
         assert "stackarmor_vdr" not in {d["slug"] for d in manifest["depends_on"]}

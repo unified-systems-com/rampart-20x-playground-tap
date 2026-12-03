@@ -578,23 +578,37 @@ class TestVulnerabilityPages:
         assert column["formatter_params"]["href_template"] == CVE + "?vuln_id={id}"
 
     def test_vuln_mosaic_is_in_the_demo_record_and_not_a_dependency_of_the_plugin(self) -> None:
-        """`req-rampart-20x-playground-boot-6`: the demo installs vuln_mosaic and seeds its schedule before this plugin; the manifest and the ci record do not name it."""
+        """`req-rampart-20x-playground-boot-6`: the demo installs vuln_mosaic v0.10.0, declares its refresh configuration
+        and seeds this plugin's schedule for it; the manifest's depends_on and the ci record do not name it."""
         manifest = (PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8").replace("-", "_")
         assert 'slug = "vuln_mosaic"' not in manifest
         assert "vuln_mosaic" not in (PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8").replace("-", "_")
         demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
         (entry,) = [p for p in demo["install"]["plugins"] if p["slug"] == "vuln_mosaic"]
-        assert entry["source"]["rev"] == "v0.8.1"
-        assert entry["source"]["commit"] == "f2fee26ddefd5d9e2831189fe3c7fab1376c9e6f"
+        assert entry["source"]["rev"] == "v0.10.0"
+        assert entry["source"]["commit"] == "67dcb79798804cf9b5775a9d12caea515a0f5c44"
+        # vuln_mosaic 0.9.0 and later seed no configuration and no schedule: the record declares the configuration
+        # (fill-only, the old behaviour) and this plugin's vuln_mosaic_schedule bundle targets it.
+        (config,) = [c for c in demo["configurations"] if c["collector"] == "vuln_mosaic:refresh"]
+        assert config["settings"] == {"cvss_overwrite_sources": []} and "secret" not in config
+        schedule = json.loads((PACKAGE_ROOT / "grift" / "vuln-mosaic-schedule.grift.json").read_text(encoding="utf-8"))
+        (batch,) = schedule["batches"]
+        (node,) = batch["nodes"]
+        assert node["node"]["cron_expression"] == "41 * * * *" and node["node"]["enabled"] is True
+        (edge,) = batch["edges"]
+        assert edge["edge"]["edge_type"] == "SCHEDULED_TARGET"
+        assert (edge["edge"]["from_entity_id"], edge["edge"]["to_entity_id"]) == (node["entity"]["entity_id"], config["entity_id"])
+        assert "vuln_mosaic_schedule" not in {s.get("bundle") for s in json.loads(
+            (PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8"))["population"]["steps"]}
         steps = [(s["plugin"], s.get("bundle")) for s in demo["population"]["steps"] if "plugin" in s]
-        assert ("vuln_mosaic", None) in steps
-        assert steps.index(("vuln_mosaic", None)) < steps.index(("rampart_20x_playground", None))
+        assert ("vuln_mosaic", None) not in steps  # it ships no GRIFT any more
+        assert ("rampart_20x_playground", None) in steps
 
     def test_the_demo_runs_the_ksi_catalog_hourly_and_its_description_says_what_runs(self) -> None:
         """`req-rampart-20x-playground-boot-7`: fedramp_20x_ksi v0.4.2 with its schedule bundle seeded; the description no longer claims that no collector runs."""
         demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
         (ksi,) = [p for p in demo["install"]["plugins"] if p["slug"] == "fedramp_20x_ksi"]
-        assert (ksi["source"]["rev"], ksi["source"]["commit"]) == ("v0.5.1", "0831fa89fa95b7784bf530c35901403a95f6cd64")
+        assert (ksi["source"]["rev"], ksi["source"]["commit"]) == ("v0.5.3", "d85138ea412cc6c738931eb7e839553344b240fe")
         steps = [(s["plugin"], s.get("bundle")) for s in demo["population"]["steps"] if "plugin" in s]
         assert steps.index(("fedramp_20x_ksi", "ksi_schedule")) < steps.index(("rampart_20x_playground", None))
         assert "No collector runs" not in demo["description"]

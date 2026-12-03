@@ -30,8 +30,8 @@ jobs:
     # The called workflow refuses any ref but the default branch; this says so here as well, so a
     # dispatch from another branch skips before anything is granted.
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    # tap v0.6.1
-    uses: unified-systems-com/tap/.github/workflows/bake-product-image.yml@4c715006f3a71a2442d68705e689978eed1760d7
+    # tap v0.6.4
+    uses: unified-systems-com/tap/.github/workflows/bake-product-image.yml@85577c0c3b2414da843ea72e54834b2ba097ef45
     # REQUIRED on this job: a called workflow's jobs get no more than the caller grants.
     # `packages: write` pushes the image; `id-token` and `attestations` sign its provenance.
     permissions:
@@ -42,6 +42,6 @@ jobs:
     with:
       record: tap_plugin/rampart_20x_playground/boot/codespace.boot.json
       profile: codespace
-      # tap v0.6.2, by digest (tap-web:0.6.2 = sha-c89df06; v0.6.0 and v0.6.1 never published tagged images, tap#1422)
-      tap-web: ghcr.io/unified-systems-com/tap-web@sha256:f4c4813c162253714eb469c30db9d0be137b14d7bfb591a7b662f57bf28d3b32
+      # tap v0.6.4, by digest (docker buildx imagetools inspect ghcr.io/unified-systems-com/tap-web:0.6.4)
+      tap-web: ghcr.io/unified-systems-com/tap-web@sha256:f59ed14d29c046eac112f57178cfb1a747a28568e452201a3ecd692bd7bf3bb8
       image: ghcr.io/unified-systems-com/rampart-20x-playground-web

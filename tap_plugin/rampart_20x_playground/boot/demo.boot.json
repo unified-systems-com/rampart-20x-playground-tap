@@ -20,8 +20,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/administrivia-tap",
-          "rev": "v0.3.0",
-          "commit": "e2faf488ff1d1acf90b0934e49461a8170193d8d"
+          "rev": "v0.4.0",
+          "commit": "8452d356284e4b9b9f47e2253a4dc1a36fad05ba"
         }
       },
       {
@@ -43,7 +43,7 @@
           "rev": "v0.13.0",
           "commit": "273aeb91d879758692980d1fb8e8f7ccd1e69ff8"
         },
-        "note": "Installed before aws_core: aws_core 0.8.2 requires computing-core-tap 0.10.8 or later, and each entry is installed on its own."
+        "note": "Installed before aws_core and github_core: aws_core 0.10.4 and github_core 0.15.3 both require computing-core-tap >=0.12.0,<0.14, and each entry is installed on its own."
       },
       {
         "slug": "aws_core",
@@ -51,9 +51,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/aws-core-tap",
-          "rev": "v0.10.2",
-          "commit": "6776bbfa9175ae42f8031ccfcf4718fcda6eaddc"
-        }
+          "rev": "v0.10.4",
+          "commit": "68b993eab4561a9551a647acfd7dd79199ba9bcf"
+        },
+        "note": "From 0.10.4 the boto3 collector is configurable and aws_core's run_configuration bundle deletes the old not-configurable configuration; this record runs no aws_core collector, seeds no aws_core configuration and does not seed that bundle."
       },
       {
         "slug": "git_core",
@@ -71,8 +72,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.9.0",
-          "commit": "aed0e369300c99d3cacb22f7bd498ee5e9e15de6"
+          "rev": "v0.9.1",
+          "commit": "e7b30df7fc244888d8df07201c51ba1849b30cd0"
         }
       },
       {
@@ -84,7 +85,7 @@
           "rev": "v0.6.0",
           "commit": "f0d3e8a171cd754b0c2ea81cd1330be38888d210"
         },
-        "note": "Installed before github_core: github_core 0.14 requires sigstore-core-tap, and each entry is installed on its own, so it must already be present."
+        "note": "Installed before github_core: github_core 0.15.3 requires sigstore-core-tap >=0.6.0,<0.7, and each entry is installed on its own, so it must already be present."
       },
       {
         "slug": "github_core",
@@ -92,10 +93,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.1",
-          "commit": "362f3584cdbb751eb3729d4c5d7d9ea6fb5328af"
+          "rev": "v0.15.3",
+          "commit": "626d306e72bcea5147bd2ba4672230f7a28de684"
         },
-        "note": "Installed after git_core and compliance_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.13.0 requires git-core-tap, tap-plugin-compliance-core and tap-plugin-identity-core)."
+        "note": "Installed after identity_core, computing_core, git_core, compliance_core and sigstore_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.15.3 requires identity-core-tap, git-core-tap, compliance-core-tap, computing-core-tap and sigstore-core-tap). From 0.15.3 both collectors are configurable and its seeds delete the old not-configurable configurations; this record runs no github_core collector and seeds no github_core configuration."
       },
       {
         "slug": "fedramp_20x_ksi",
@@ -103,8 +104,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-ksi-tap",
-          "rev": "v0.5.1",
-          "commit": "0831fa89fa95b7784bf530c35901403a95f6cd64"
+          "rev": "v0.5.3",
+          "commit": "d85138ea412cc6c738931eb7e839553344b240fe"
         }
       },
       {
@@ -113,10 +114,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.4.0",
-          "commit": "a66f08025de09eee250ae59c27fc2b1711dff253"
+          "rev": "v0.5.0",
+          "commit": "a7b93520cad9e1821857adfed731957a9b0ba749"
         },
-        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector (first shipped in v0.8.7), and the classification mapping bundle's hourly Schedule targets that collector."
+        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-…-9ce290fb5872 and 01a222e8-…-9ce12412daaf), which 0.5.0 still seeds."
       },
       {
         "slug": "stackarmor_vdr",
@@ -124,10 +125,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/stackarmor-vdr-tap",
-          "rev": "v0.8.1",
-          "commit": "17de8b2cdce0248e11efc307f464eb0cc3716a3e"
+          "rev": "v0.9.0",
+          "commit": "0842adb8d9201c3138b2ba3237c9ca233fd575b0"
         },
-        "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr, whose finding reach its runners import; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
+        "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr (it requires fedramp-20x-vdr-tap >=0.5.0,<0.6), computing_core and compliance_core; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
       },
       {
         "slug": "vuln_mosaic",
@@ -135,9 +136,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/vuln-mosaic-tap",
-          "rev": "v0.8.1",
-          "commit": "f2fee26ddefd5d9e2831189fe3c7fab1376c9e6f"
-        }
+          "rev": "v0.10.0",
+          "commit": "67dcb79798804cf9b5775a9d12caea515a0f5c44"
+        },
+        "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them."
       },
       {
         "slug": "rampart_20x",
@@ -186,13 +188,6 @@
       },
       {
         "type": "seed-plugin",
-        "plugin": "aws_core",
-        "bundle": "run_configuration",
-        "enabled": true,
-        "note": "aws_core's boto3 collector is NOT_CONFIGURABLE: core's seed guard (req-tap-cares-runconfig-seed-guard-2) refuses a profile that seeds aws_core without its one not_configurable run configuration."
-      },
-      {
-        "type": "seed-plugin",
         "plugin": "computing_core",
         "bundle": "dimension",
         "enabled": true,
@@ -218,12 +213,6 @@
         "bundle": "ksi_schedule",
         "enabled": true,
         "note": "fedramp_20x_ksi's hourly KSI catalog Schedule (minute 17); the collector's only egress is raw.githubusercontent.com and it needs no credential."
-      },
-      {
-        "type": "seed-plugin",
-        "plugin": "vuln_mosaic",
-        "enabled": true,
-        "note": "vuln_mosaic's hourly refresh Schedule (minute 41), so the local CVE stores stay current."
       },
       {
         "type": "seed-plugin",
@@ -286,6 +275,17 @@
       },
       "enabled": true,
       "note": "stackarmor_vdr's stackarmor_eval method writer is configurable, so no plugin seed creates it (req-tap-cares-runconfig-seed-guard-2): this entry does, with every governed value stated (the StackArmor memo's parameters, as sent by the regscale session 2026-11-29). No secret: the method reads only the grid."
+    },
+    {
+      "entity_id": "01a23a6c-42ca-7ffe-9b3e-396ab3d7d64c",
+      "collector": "vuln_mosaic:refresh",
+      "name": "Vuln Mosaic refresh",
+      "description": "The hourly refresh of the local public vulnerability data (CVE records, CISA KEV, EPSS). It overwrites no CVSS source: only empty CVSS fields are filled, the behaviour vuln_mosaic had before its refresh became configurable.",
+      "enabled": true,
+      "settings": {
+        "cvss_overwrite_sources": []
+      },
+      "note": "vuln_mosaic 0.9.0 made its refresh configurable and stopped seeding a configuration and a schedule (README, Configuring the refresh). `[]` is the fill-only behaviour the README names as the old one. The playground's vuln_mosaic_schedule bundle (hourly, minute 41) targets this entity_id; it was minted once for this record and never changes. No secret: the refresh fetches public data only."
     }
   ]
 }

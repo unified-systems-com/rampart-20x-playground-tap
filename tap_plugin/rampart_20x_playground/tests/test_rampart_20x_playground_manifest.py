@@ -110,6 +110,7 @@ class TestSurfaces:
             "grift/vdr-implementations.grift.json",
             "grift/vdr-max-nav.grift.json",
             "grift/vdr-max-page.grift.json",
+            "grift/vuln-mosaic-schedule.grift.json",
             "grift/vulnerabilities-page.grift.json",
             "grift/vulnerability-enrichment.grift.json",
         ]
