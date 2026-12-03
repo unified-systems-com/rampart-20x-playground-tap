@@ -71,7 +71,7 @@ def test_only_three_panels_carry_prose() -> None:
 def test_needs_the_release_with_the_summary_and_the_demo_fires_the_collector_once() -> None:
     manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
     dep = next(d for d in manifest["depends_on"] if d["slug"] == "fedramp_20x_vdr")
-    assert dep["min_version"] == "0.3.0" and "vdr_max_page" in manifest["grift"]
+    assert dep["min_version"] == "0.5.0" and "vdr_max_page" in manifest["grift"]
     for record in ("ci", "demo"):
         data = json.loads((PACKAGE_ROOT / "boot" / f"{record}.boot.json").read_text(encoding="utf-8"))
         rev = next(p for p in data["install"]["plugins"] if p["slug"] == "fedramp_20x_vdr")["source"]["rev"]
