@@ -58,10 +58,15 @@ services:
       - ./codespace-identity.sh:/opt/playground/codespace-identity.sh:ro
     tmpfs:
       - /run/tap-gunicorn:size=4m,mode=1777
+      # The staged queue start's stage-3 flag (tap#1488); the entrypoint refuses to start without it.
+      - /run/tap-queue:size=64k,mode=1777
       # Where the boot record is written; /app is root-owned in the published image. World-writable rather than owned
       # by uid, which rootless Podman refuses.
       - /app/logs:size=64m,mode=1777
     environment:
+      # Who fires stage 3 of the queue start (tap#1488): this stack has no host gate, so the entrypoint fires it
+      # before boot. Required from the tap release carrying tap#1488; there is no default.
+      TAP_QUEUE_STAGE3_TRIGGER: entrypoint
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
       # Required by tap's initializer (tap#1486): the Codespace's owner is the first admin, so no link is printed. An
