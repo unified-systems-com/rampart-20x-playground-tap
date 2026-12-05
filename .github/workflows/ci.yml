@@ -27,7 +27,7 @@ jobs:
       security-events: write
     # Pinned to tap v0.6.4 (85577c0c), the manifest floor: every release the records install needs the run report
     # (tap#1447), first shipped in 0.6.4. release-sbom, nightly and publish-image move with it.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@85577c0c3b2414da843ea72e54834b2ba097ef45
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@273154773517dd53d7d3f43dafee332b38acb4b5
     with:
       plugin_slug: rampart_20x_playground
       # aws_core takes longer to boot than the shared workflow's 25-minute default allows
