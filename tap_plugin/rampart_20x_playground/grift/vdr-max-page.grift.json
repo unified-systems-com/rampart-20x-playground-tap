@@ -153,9 +153,7 @@
             "entity_id": "01a1640e-80ca-764f-a072-a7a9c362ff86",
             "entity_type": "schedule",
             "name": "playground — vdr max evaluations",
-            "dimensions": {
-              "tap_cares": "schedule"
-            }
+            "dimensions": {}
           },
           "node": {
             "name": "playground — vdr max evaluations",

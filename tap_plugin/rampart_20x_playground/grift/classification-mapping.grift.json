@@ -1127,9 +1127,7 @@
             "entity_id": "01a15bc6-d2e1-757a-9107-3e1c671d5fd6",
             "entity_type": "schedule",
             "name": "playground — classification mapping snapshot",
-            "dimensions": {
-              "tap_cares": "schedule"
-            }
+            "dimensions": {}
           },
           "node": {
             "name": "playground — classification mapping snapshot",
