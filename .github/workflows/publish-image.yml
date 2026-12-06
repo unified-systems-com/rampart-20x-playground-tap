@@ -31,7 +31,7 @@ jobs:
     # dispatch from another branch skips before anything is granted.
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     # tap v0.6.4
-    uses: unified-systems-com/tap/.github/workflows/bake-product-image.yml@85577c0c3b2414da843ea72e54834b2ba097ef45
+    uses: unified-systems-com/tap/.github/workflows/bake-product-image.yml@b28417c327b6fdafa1efa7e2b79b70f510e21688
     # REQUIRED on this job: a called workflow's jobs get no more than the caller grants.
     # `packages: write` pushes the image; `id-token` and `attestations` sign its provenance.
     permissions:
