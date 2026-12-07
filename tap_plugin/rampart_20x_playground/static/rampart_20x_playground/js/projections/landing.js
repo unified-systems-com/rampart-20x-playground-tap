@@ -2202,7 +2202,7 @@ async function _loadFindings(cy, searchId) {
         const meta = document.querySelector('meta[name="csrf-token"]');
         const headers = {"Content-Type": "application/json"};
         if (meta) headers["X-CSRFToken"] = meta.content;
-        const response = await fetch(`/api/v1/searches/${searchId}/execute`, {
+        const response = await fetch(`/api/tap_grid/searches/${searchId}/execute`, {
             method: "POST", headers, body: JSON.stringify({inputs: {}}), credentials: "same-origin",
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
