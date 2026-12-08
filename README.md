@@ -111,6 +111,8 @@ From v0.9.0 the playground runs on TAP 0.6.4 (`requires_tap = ">=0.6.4"`): every
 
 From v0.9.1 the demo and codespace records fire VDR Exposures before the VDR MAX evaluations at boot, and the StackArmor evaluations after them, so both evaluators have open exposures to evaluate on a fresh stack; this plugin's `vdr_exposures_schedule` (minute 50) and `stackarmor_eval_schedule` (minute 10) bundles run the two hourly. `fedramp_20x_ksi` moves to v0.5.5, whose KSI catalog collector follows FedRAMP's `force_by_class` release of the consolidated rules (v0.5.3 refused it as schema drift).
 
+From the fleet pass on TAP 0.7.1 (tap#1760) the playground requires TAP 0.7.1 (`requires_tap = ">=0.7.1"`), and every plugin its records install is at its release on that floor (`sigstore_core` v0.7.0, `github_core` v0.15.5, `fedramp_20x_ksi` v0.5.9, `vuln_mosaic` v0.11.1 and the rest). Each record declares its installation identity (tap#1759): the `ci` and `demo` records take the grid id and secret key from the environment, and the `codespace` record lets tap's initializer mint them into the installation volume. `vuln_mosaic` 0.11 keeps its stores in core's plugin data directory, so both compose files mount a plugin data volume.
+
 The plan is `specs/spec-rampart_20x_playground-v0.md`; the other files in `specs/` cover individual pages.
 
 ## Credits

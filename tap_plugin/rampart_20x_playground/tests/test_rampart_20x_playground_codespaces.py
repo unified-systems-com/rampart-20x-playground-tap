@@ -157,6 +157,14 @@ def test_the_writable_paths_the_entrypoint_needs_are_provided() -> None:
     assert re.search(r"^\s+- installation:/var/lib/tap/installation$", compose, flags=re.M)
     assert re.search(r"^\s+TAP_INSTALLATION_DIR: /var/lib/tap/installation$", compose, flags=re.M)
     assert re.search(r"^  installation:$", compose, flags=re.M)
+    # The record mints its identity (tap#1731): the initializer runs, and nothing in the environment names the key or grid.
+    identity = _record()["identity"]
+    assert (identity["grid_id"], identity["secret_key"]) == ("mint", "mint")
+    # vuln_mosaic keeps "state" in core's plugin data root, so the volume and the setting come together.
+    for text in (compose, _deploy()):
+        assert re.search(r"^\s+- plugin_data:/var/lib/tap/plugin-data$", text, flags=re.M)
+        assert re.search(r"^\s+TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data$", text, flags=re.M)
+    assert re.search(r"^  plugin_data:$", compose, flags=re.M) and re.search(r"^  plugin_data: \{\}$", _deploy(), flags=re.M)
     assert ".codespace-secret-key" not in compose
     # World-writable, not owned by uid: rootless Podman refuses a tmpfs `uid=`.
     assert re.search(r"/app/logs:[^\n]*mode=1777", compose) and not re.search(r"/app/logs:[^\n]*uid=", compose)

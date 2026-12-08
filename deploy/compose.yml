@@ -38,6 +38,9 @@ services:
     volumes:
       # This installation's identity; it must outlive the container.
       - installation:/var/lib/tap/installation
+      # Core's plugin data root (TAP_PLUGIN_DATA_ROOT below): vuln_mosaic keeps its stores there as "state", so a boot
+      # without it stops. Set both or neither.
+      - plugin_data:/var/lib/tap/plugin-data
     tmpfs:
       - /run/tap-gunicorn:size=4m,mode=1777
       # World-writable rather than owned by uid, which rootless Podman refuses.
@@ -45,6 +48,7 @@ services:
     environment:
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
+      TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data
       # Required by tap's initializer (tap#1486): print the one-time first-admin link to the log at first start.
       TAP_FIRST_ADMIN_LINK: print
       TAP_BASE_URL: http://localhost:${PORT:-8000}
@@ -59,3 +63,4 @@ services:
 volumes:
   db: {}
   installation: {}
+  plugin_data: {}

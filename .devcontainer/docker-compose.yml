@@ -47,6 +47,10 @@ services:
       # This Codespace's identity, minted by tap's initializer at its first start: the secret key, the database
       # passwords and the grid id. A prebuild never gets that far (the entrypoint waits for a Codespace name first).
       - installation:/var/lib/tap/installation
+      # Core's plugin data root (TAP_PLUGIN_DATA_ROOT below). vuln_mosaic 0.11 and later keep their stores there and
+      # declare them "state", so from tap 0.7.1 a boot without this volume stops (req-tap-plugin-datadir-mount-gate-1).
+      # Set both or neither: one without the other aborts the boot.
+      - plugin_data:/var/lib/tap/plugin-data
       # The Codespace's name, forwarding domain and user, written by postStartCommand on every start
       # (codespace-identity.sh) and read by the entrypoint at TAP_CODESPACE_IDENTITY. initializeCommand creates it
       # empty; gitignored.
@@ -64,6 +68,7 @@ services:
     environment:
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
+      TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data
       # Required by tap's initializer (tap#1486): the Codespace's owner is the first admin, so no link is printed. An
       # owner that does not resolve stops the start rather than falling back to a link.
       TAP_FIRST_ADMIN_LINK: owner
@@ -94,3 +99,4 @@ services:
 volumes:
   postgres_data:
   installation:
+  plugin_data:
