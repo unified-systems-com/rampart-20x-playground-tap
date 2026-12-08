@@ -578,15 +578,15 @@ class TestVulnerabilityPages:
         assert column["formatter_params"]["href_template"] == CVE + "?vuln_id={id}"
 
     def test_vuln_mosaic_is_in_the_demo_record_and_not_a_dependency_of_the_plugin(self) -> None:
-        """`req-rampart-20x-playground-boot-6`: the demo installs vuln_mosaic v0.10.0, declares its refresh configuration
+        """`req-rampart-20x-playground-boot-6`: the demo installs vuln_mosaic v0.11.1, declares its refresh configuration
         and seeds this plugin's schedule for it; the manifest's depends_on and the ci record do not name it."""
         manifest = (PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8").replace("-", "_")
         assert 'slug = "vuln_mosaic"' not in manifest
         assert "vuln_mosaic" not in (PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8").replace("-", "_")
         demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
         (entry,) = [p for p in demo["install"]["plugins"] if p["slug"] == "vuln_mosaic"]
-        assert entry["source"]["rev"] == "v0.10.0"
-        assert entry["source"]["commit"] == "67dcb79798804cf9b5775a9d12caea515a0f5c44"
+        assert entry["source"]["rev"] == "v0.11.1"
+        assert entry["source"]["commit"] == "42569ba6bc5599cbdef23ed27a2c3182bad08e59"
         # vuln_mosaic 0.9.0 and later seed no configuration and no schedule: the record declares the configuration
         # (fill-only, the old behaviour) and this plugin's vuln_mosaic_schedule bundle targets it.
         (config,) = [c for c in demo["configurations"] if c["collector"] == "vuln_mosaic:refresh"]
@@ -608,7 +608,7 @@ class TestVulnerabilityPages:
         """`req-rampart-20x-playground-boot-7`: fedramp_20x_ksi v0.4.2 with its schedule bundle seeded; the description no longer claims that no collector runs."""
         demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
         (ksi,) = [p for p in demo["install"]["plugins"] if p["slug"] == "fedramp_20x_ksi"]
-        assert (ksi["source"]["rev"], ksi["source"]["commit"]) == ("v0.5.5", "79e18c0f7509ff402ab8e2f312b9083aa159e10a")
+        assert (ksi["source"]["rev"], ksi["source"]["commit"]) == ("v0.5.9", "4071583ed062ec27cd2de7d97638889a0b144a36")
         steps = [(s["plugin"], s.get("bundle")) for s in demo["population"]["steps"] if "plugin" in s]
         assert steps.index(("fedramp_20x_ksi", "ksi_schedule")) < steps.index(("rampart_20x_playground", None))
         assert "No collector runs" not in demo["description"]

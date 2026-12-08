@@ -168,10 +168,10 @@ class TestDependencies:
         """`inventory-coverage-11`: compliance_core v0.8.11 and fedramp_20x_vdr v0.1.5 (the release with the summary and the one-finding filter)."""
         manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
         floors = {d["slug"]: d.get("min_version") for d in manifest["depends_on"]}
-        assert floors["compliance_core"] == "0.9.1" and floors["fedramp_20x_vdr"] == "0.5.0"
+        assert floors["compliance_core"] == "0.9.3" and floors["fedramp_20x_vdr"] == "0.5.2"
         # Each record pins a release at or above the floor, by tag and full commit. The two records may differ:
         # the ci record moves to the releases whose seeds declare the dimension keys core main requires.
-        minimum = {"compliance_core": (0, 9, 1), "fedramp_20x_vdr": (0, 5, 0)}
+        minimum = {"compliance_core": (0, 9, 3), "fedramp_20x_vdr": (0, 5, 2)}
         for name in ("ci", "demo"):
             record = json.loads((PACKAGE_ROOT / "boot" / f"{name}.boot.json").read_text(encoding="utf-8"))
             for entry in record["install"]["plugins"]:

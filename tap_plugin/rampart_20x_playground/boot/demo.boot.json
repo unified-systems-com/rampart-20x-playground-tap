@@ -1,7 +1,12 @@
 {
   "version": 1,
   "profile_kind": "dev_local",
-  "description": "rampart_20x_playground demo record: identity_core, administrivia, dcom, aws_core, computing_core, git_core, compliance_core, github_core, fedramp_20x_ksi, fedramp_20x_vdr, stackarmor_vdr, vuln_mosaic and rampart_20x, plus this plugin, each pinned by the peeled commit SHA beside its tag, the plugin itself by its release tag (rampart_20x by its v0.1.0 release). Every source is a public repository, so the record needs no install credential. Six hourly schedules run: the classification mapping snapshot and the VDR max evaluations (minute 0, both read the local grid only), the StackArmor evaluations (minute 10, reads the local grid only), the KSI catalog (minute 17, fetches from raw.githubusercontent.com), the vuln_mosaic refresh (minute 41, fetches public CVE data from github.com, www.cisa.gov and epss.empiricalsecurity.com) and the VDR Exposures run (minute 50, reads the local grid only). The deployment inventory is mock data; the findings are a captured snapshot of real scans of TAP itself. Okta, Duo, Teleport and highbar are deliberately absent. Login is by the local passkey that spawn-session.sh replays into the stack (req-tap-auth-passkey-dev-bootstrap), not by anything in this record.",
+  "identity": {
+    "grid_id": "environment",
+    "secret_key": "environment",
+    "note": "Development and CI: TAP_GRID_ID and SECRET_KEY come from the environment, and no initializer runs (tap#1731)."
+  },
+  "description":"rampart_20x_playground demo record: identity_core, administrivia, dcom, aws_core, computing_core, git_core, compliance_core, github_core, fedramp_20x_ksi, fedramp_20x_vdr, stackarmor_vdr, vuln_mosaic and rampart_20x, plus this plugin, each pinned by the peeled commit SHA beside its tag, the plugin itself by its release tag (rampart_20x by its v0.1.0 release). Every source is a public repository, so the record needs no install credential. Six hourly schedules run: the classification mapping snapshot and the VDR max evaluations (minute 0, both read the local grid only), the StackArmor evaluations (minute 10, reads the local grid only), the KSI catalog (minute 17, fetches from raw.githubusercontent.com), the vuln_mosaic refresh (minute 41, fetches public CVE data from github.com, www.cisa.gov and epss.empiricalsecurity.com) and the VDR Exposures run (minute 50, reads the local grid only). The deployment inventory is mock data; the findings are a captured snapshot of real scans of TAP itself. Okta, Duo, Teleport and highbar are deliberately absent. Login is by the local passkey that spawn-session.sh replays into the stack (req-tap-auth-passkey-dev-bootstrap), not by anything in this record.",
   "install": {
     "plugins": [
       {
@@ -10,8 +15,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/identity-core-tap",
-          "rev": "v0.2.0",
-          "commit": "3a6a695c4ef2b7f3149bd46684c6210b99d0836f"
+          "rev": "v0.2.1",
+          "commit": "c9ff3babf2f1d5dcb5bc5aa0d477540580589ef8"
         }
       },
       {
@@ -20,8 +25,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/administrivia-tap",
-          "rev": "v0.4.0",
-          "commit": "8452d356284e4b9b9f47e2253a4dc1a36fad05ba"
+          "rev": "v0.4.2",
+          "commit": "130e4fddfac417843860c3ff3850cc20ad07bc06"
         }
       },
       {
@@ -30,8 +35,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/dcom-tap",
-          "rev": "v0.2.0",
-          "commit": "d5bf8dba6d86cfaef5165b33fbec38b4a1a2bad4"
+          "rev": "v0.2.1",
+          "commit": "3e81744a4e1c91cf4627cb4b37a8c233d671e848"
         }
       },
       {
@@ -40,10 +45,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.13.0",
-          "commit": "273aeb91d879758692980d1fb8e8f7ccd1e69ff8"
+          "rev": "v0.13.1",
+          "commit": "b41a1daeaa3899820e00a826546485ec2ddbe2cb"
         },
-        "note": "Installed before aws_core and github_core: aws_core 0.10.4 and github_core 0.15.3 both require computing-core-tap >=0.12.0,<0.14, and each entry is installed on its own."
+        "note": "Installed before aws_core and github_core: aws_core 0.10.5 and github_core 0.15.5 both require computing-core-tap >=0.13.1,<0.14, and each entry is installed on its own."
       },
       {
         "slug": "aws_core",
@@ -51,8 +56,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/aws-core-tap",
-          "rev": "v0.10.4",
-          "commit": "68b993eab4561a9551a647acfd7dd79199ba9bcf"
+          "rev": "v0.10.5",
+          "commit": "1ba8e7b69367072382827d70971465adcee4b5af"
         },
         "note": "From 0.10.4 the boto3 collector is configurable and aws_core's run_configuration bundle deletes the old not-configurable configuration; this record runs no aws_core collector, seeds no aws_core configuration and does not seed that bundle."
       },
@@ -62,8 +67,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-core-tap",
-          "rev": "v0.2.0",
-          "commit": "877f50940d31a39aa736ab1e52cfe76811962368"
+          "rev": "v0.2.1",
+          "commit": "fffdfbaaaa0776b2d0471867471b3563d9f59eba"
         }
       },
       {
@@ -72,8 +77,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.9.1",
-          "commit": "e7b30df7fc244888d8df07201c51ba1849b30cd0"
+          "rev": "v0.9.3",
+          "commit": "0a1c25ab5747d93f412f42f118e3efb1f195bc14"
         }
       },
       {
@@ -82,10 +87,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/sigstore-core-tap",
-          "rev": "v0.6.0",
-          "commit": "f0d3e8a171cd754b0c2ea81cd1330be38888d210"
+          "rev": "v0.7.0",
+          "commit": "44fdadd5d8e8348a8d3c85ab49c3497c05539f30"
         },
-        "note": "Installed before github_core: github_core 0.15.3 requires sigstore-core-tap >=0.6.0,<0.7, and each entry is installed on its own, so it must already be present."
+        "note": "Installed after identity_core and before github_core: sigstore_core 0.7.0 requires identity-core-tap >=0.2.1, github_core 0.15.5 requires sigstore-core-tap >=0.7.0,<0.8, and each entry is installed on its own, so a sibling it requires must already be present."
       },
       {
         "slug": "github_core",
@@ -93,10 +98,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.3",
-          "commit": "626d306e72bcea5147bd2ba4672230f7a28de684"
+          "rev": "v0.15.5",
+          "commit": "6b7d094106862dfe7dc9254bf317f1f4b063424b"
         },
-        "note": "Installed after identity_core, computing_core, git_core, compliance_core and sigstore_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.15.3 requires identity-core-tap, git-core-tap, compliance-core-tap, computing-core-tap and sigstore-core-tap). From 0.15.3 both collectors are configurable and its seeds delete the old not-configurable configurations; this record runs no github_core collector and seeds no github_core configuration."
+        "note": "Installed after identity_core, computing_core, git_core, compliance_core and sigstore_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.15.5 requires identity-core-tap, git-core-tap, compliance-core-tap, computing-core-tap and sigstore-core-tap). From 0.15.3 both collectors are configurable and its seeds delete the old not-configurable configurations; this record runs no github_core collector and seeds no github_core configuration."
       },
       {
         "slug": "fedramp_20x_ksi",
@@ -104,8 +109,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-ksi-tap",
-          "rev": "v0.5.5",
-          "commit": "79e18c0f7509ff402ab8e2f312b9083aa159e10a"
+          "rev": "v0.5.9",
+          "commit": "4071583ed062ec27cd2de7d97638889a0b144a36"
         }
       },
       {
@@ -114,10 +119,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.5.0",
-          "commit": "a7b93520cad9e1821857adfed731957a9b0ba749"
+          "rev": "v0.5.2",
+          "commit": "881e68c1d2021ed4046adc8fc3abb045e29d5506"
         },
-        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-…-9ce290fb5872 and 01a222e8-…-9ce12412daaf), which 0.5.0 still seeds."
+        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-…-9ce290fb5872 and 01a222e8-…-9ce12412daaf), which 0.5.2 still seeds."
       },
       {
         "slug": "stackarmor_vdr",
@@ -125,10 +130,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/stackarmor-vdr-tap",
-          "rev": "v0.9.0",
-          "commit": "0842adb8d9201c3138b2ba3237c9ca233fd575b0"
+          "rev": "v0.9.1",
+          "commit": "b495c29b79854128b32e1491899e790946e33682"
         },
-        "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr (it requires fedramp-20x-vdr-tap >=0.5.0,<0.6), computing_core and compliance_core; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
+        "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr (it requires fedramp-20x-vdr-tap >=0.5.2,<0.6), computing_core and compliance_core; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
       },
       {
         "slug": "vuln_mosaic",
@@ -136,10 +141,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/vuln-mosaic-tap",
-          "rev": "v0.10.0",
-          "commit": "67dcb79798804cf9b5775a9d12caea515a0f5c44"
+          "rev": "v0.11.1",
+          "commit": "42569ba6bc5599cbdef23ed27a2c3182bad08e59"
         },
-        "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them."
+        "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them. From 0.11.0 it keeps its stores in core's plugin data directory, declared durability \"state\", so the stack needs a plugin data volume at TAP_PLUGIN_DATA_ROOT (core's development compose has one; this repository's two compose files declare one)."
       },
       {
         "slug": "rampart_20x",
@@ -147,10 +152,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/rampart-20x-tap",
-          "rev": "v0.2.0",
-          "commit": "6c6373870447f10eed43d456634dc3d73202ea6d"
+          "rev": "v0.2.1",
+          "commit": "bfbb22fb65ccf782c710ad3e3a2de917d17628d4"
         },
-        "note": "Pinned by its release tag v0.2.0 (commit 6c63738), its TAP 0.6.0 reset release (2026-11-29)."
+        "note": "Pinned by its release tag v0.2.1 (commit bfbb22f), its release on the TAP 0.7.1 floor (tap#1760)."
       },
       {
         "slug": "rampart_20x_playground",

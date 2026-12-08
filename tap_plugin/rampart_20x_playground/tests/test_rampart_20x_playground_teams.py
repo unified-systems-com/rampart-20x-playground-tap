@@ -230,7 +230,7 @@ class TestManifest:
         """`teams-8`."""
         manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
         identity = next(d for d in manifest["depends_on"] if d["slug"] == "identity_core")
-        assert identity["min_version"] == "0.2.0"
+        assert identity["min_version"] == "0.2.1"
         assert manifest["grift"]["teams"] == "grift/teams.grift.json"
         for name in ("ci", "demo"):
             record = json.loads((PACKAGE_ROOT / "boot" / f"{name}.boot.json").read_text(encoding="utf-8"))
