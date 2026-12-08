@@ -170,10 +170,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/rampart-20x-tap",
-          "rev": "v0.2.0",
-          "commit": "6c6373870447f10eed43d456634dc3d73202ea6d"
+          "rev": "v0.2.1",
+          "commit": "bfbb22fb65ccf782c710ad3e3a2de917d17628d4"
         },
-        "note": "Pinned by its release tag v0.2.0 (commit 6c63738), its TAP 0.6.0 reset release (2026-11-29)."
+        "note": "Pinned by its release tag v0.2.1 (commit bfbb22f), its release on the TAP 0.7.1 floor (tap#1760)."
       },
       {
         "slug": "rampart_20x_playground",
