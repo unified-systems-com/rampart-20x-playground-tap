@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.9.2"
+plugin_version = "0.9.2"  # x-release-please-version
 requires_tap = ">=0.7.1"  # the fleet floor (tap#1760): the boot records carry the declared identity block (tap#1759), and every release they install (identity_core 0.2.1, administrivia 0.4.2, dcom 0.2.1, computing_core 0.13.1, aws_core 0.10.5, git_core 0.2.1, compliance_core 0.9.3, sigstore_core 0.7.0, github_core 0.15.5, fedramp_20x_ksi 0.5.9, fedramp_20x_vdr 0.5.2, stackarmor_vdr 0.9.1, vuln_mosaic 0.11.1) requires tap 0.7.1; 0.6.4 brought the run report (tap#1447), and 0.6.0 reset every migration chain (none here) and refuses GRIFT headers below the record floors (spine 2, batch 2). This plugin ships no migrations and no collectors.
 slug = "rampart_20x_playground"
 name = "TAP Rampart 20x Playground"
