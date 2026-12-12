@@ -368,7 +368,7 @@
         "cvss_source_precedence": [
           "CNA"
         ],
-        "csaf_vex_max_concurrent_requests": 1
+        "csaf_vex_max_concurrent_requests": 4
       },
       "note": "vuln_mosaic 0.9.0 made its refresh configurable and stopped seeding a configuration and a schedule (README, Configuring the refresh). `[]` is the fill-only behaviour the README names as the old one. The playground's vuln_mosaic_schedule bundle (hourly, minute 41) targets this entity_id; it was minted once for this record and never changes. No secret: the refresh fetches public data only."
     }

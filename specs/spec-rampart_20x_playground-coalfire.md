@@ -2,7 +2,7 @@
 
 **The playground shows Coalfire's PAIN method beside StackArmor's: the whitepaper's worked examples stood up as data and rated with the whitepaper's own inputs, every open exposure on this system rated live by `coalfire_vdr`, and one exposure followed step by step.**
 
-This is an extension of `spec-rampart_20x_playground-v0.md`. It adds two pages, four bundles, two run configurations in the demo and codespace records and one plugin in those records. It stores nothing derived: every figure comes from a `coalfire_vdr` Search run when the page loads. The method is Coalfire's whitepaper, *Coalfire's stance on Potential Agency Impact (PAIN) ratings* (September 2026): <https://cdn.coalfire.com/prod/resources/Whitepapers/White-Paper-Coalfire-PAIN-Rating_2026-9-30.pdf>.
+This is an extension of `spec-rampart_20x_playground-v0.md`. It adds two pages, five bundles, two run configurations in the demo and codespace records and one plugin in those records. It stores nothing derived: every figure comes from a `coalfire_vdr` Search run when the page loads. The method is Coalfire's whitepaper, *Coalfire's stance on Potential Agency Impact (PAIN) ratings* (September 2026): <https://cdn.coalfire.com/prod/resources/Whitepapers/White-Paper-Coalfire-PAIN-Rating_2026-9-30.pdf>.
 
 ## Requirements
 
@@ -10,6 +10,7 @@ This is an extension of `spec-rampart_20x_playground-v0.md`. It adds two pages, 
 | --- | --- | :---: | --- |
 | req-rampart-20x-playground-coalfire-examples | [Whitepaper Examples](#whitepaper-examples) | Proposed | The whitepaper's worked examples as data: a fictional vulnerability, asset, component and open finding each, and the stamps that state the whitepaper's inputs. |
 | req-rampart-20x-playground-coalfire-configurations | [Two Configurations](#two-configurations) | Proposed | The playground's `coalfire_eval` configuration (N4), which runs hourly, and the whitepaper's (N3), which is read only by the examples table. |
+| req-rampart-20x-playground-coalfire-sample-stamps | [Sample Stamps](#sample-stamps) | Proposed | Coalfire stamps on three assets of the mock inventory, so the page shows the method's range and not only the fallback level. |
 | req-rampart-20x-playground-page-coalfire | [Coalfire Page](#coalfire-page) | Proposed | `/playground/coalfire`, under VDR Implementations. |
 | req-rampart-20x-playground-page-coalfire-finding | [Coalfire Walk-Through Page](#coalfire-walk-through-page) | Proposed | `/playground/coalfire/finding`: one exposure, from the vulnerability to its level and deadline. |
 
@@ -58,6 +59,29 @@ No boot step runs an action, so the first stored Coalfire evaluations appear at 
 | req-rampart-20x-playground-coalfire-configurations-2 | Only The Playground's Runs | Proposed | The schedule bundle holds one Schedule, hourly at minute 20, whose `SCHEDULED_TARGET` is the playground's configuration; nothing targets the whitepaper's. | |
 | req-rampart-20x-playground-coalfire-configurations-3 | The Whitepaper's Says What It Is | Proposed | The whitepaper configuration's name and description say it is the whitepaper's inputs and not for use, and the examples table's description says the playground rates at N4. | Condition set by the coordinator on the owner's ruling that N3 is not used for anything. |
 | req-rampart-20x-playground-coalfire-configurations-4 | Demo And Codespace Only | Proposed | Both records pin `coalfire_vdr` by a released tag and its commit, with no install credential, and seed it before the playground; the ci record installs neither it nor these bundles, and the manifest does not list it in `depends_on`. | As `stackarmor_vdr`. |
+
+### Sample Stamps
+----
+RID: `req-rampart-20x-playground-coalfire-sample-stamps`
+
+Status: `Proposed`
+
+With no stamp on any real asset, every exposure but the whitepaper's examples takes the fallback level. The owner asked (2026-12-12) for stamps on a handful of sample assets, so the main table shows the method's range. `grift/coalfire-sample-stamps.grift.json` stamps three assets of the mock inventory. They are designed data (`dcom: design`), not a provider's judgment, and every basis and rationale begins `Sample data:`.
+
+| Asset | Criticality | Environmental metrics |
+| --- | --- | --- |
+| `git-serious web image` (host) | moderate | `CR:H/IR:M/AR:M` |
+| `tap-web` (program) | high | `CR:H/IR:H/AR:H` |
+| `tap-web (web task b)` (program) | moderate | `CR:M/IR:M/AR:M` |
+
+No sample asset states an agency scope. The owner ruled (2026-12-11) that N3 is used for nothing, because no offering is single-tenant; a sample asset stamped as serving one agency would contradict that, so every sample asset takes the playground's configuration, more than one agency. N3 therefore appears only in the whitepaper's Example B, under the whitepaper's own inputs. Against the captured findings, with the playground's configuration, the 193 open exposures rate N1, N2, N4 and N5; the exposures whose vulnerability has no CVSS 3.x vector take the fallback level, N4, whatever the stamps say.
+
+| ACID | Title | Status | Description | Notes |
+| --- | --- | :---: | --- | --- |
+| req-rampart-20x-playground-coalfire-sample-stamps-1 | Three Assets | Proposed | The bundle holds six stamps on three assets of the mock inventory: a criticality and a set of Environmental metrics on each. | |
+| req-rampart-20x-playground-coalfire-sample-stamps-2 | Sample Is Said | Proposed | Every stamp has source `playground-sample`, the dimension `dcom: design`, and a basis or rationale that begins `Sample data:`. | |
+| req-rampart-20x-playground-coalfire-sample-stamps-3 | No Agency Scope | Proposed | The bundle holds no agency scope stamp. | The owner's ruling that N3 is used for nothing. |
+| req-rampart-20x-playground-coalfire-sample-stamps-4 | The Range Appears | Proposed | Against a booted demo stack, `coalfire-summary` (`by_pain`) under the playground's configuration returns at least one exposure at each of N1, N2, N4 and N5, and none at N3. | Checked against a booted stack, not by the bundle tests. |
 
 ### Coalfire Page
 ----

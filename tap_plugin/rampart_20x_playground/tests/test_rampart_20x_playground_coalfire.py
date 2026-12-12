@@ -21,7 +21,7 @@ ACTION = "coalfire_vdr:coalfire_eval"
 PAPER = "coalfire-paper"
 WHITEPAPER = "https://cdn.coalfire.com/prod/resources/Whitepapers/White-Paper-Coalfire-PAIN-Rating_2026-9-30.pdf"
 KEYS = ("a", "b", "c", "d", "d-reclassified")
-BUNDLES = ("coalfire_examples", "coalfire_page", "coalfire_finding_page", "coalfire_eval_schedule")
+BUNDLES = ("coalfire_examples", "coalfire_sample_stamps", "coalfire_page", "coalfire_finding_page", "coalfire_eval_schedule")
 
 
 def _batch(name: str) -> dict[str, Any]:
@@ -288,3 +288,46 @@ class TestPins:
         next(p for p in record["install"]["plugins"] if p["slug"] == "coalfire_vdr")["source"].update(change)
         with pytest.raises(AssertionError):
             assert_pinned(record, "coalfire_vdr")
+
+
+class TestSampleStamps:
+    batch = _batch("coalfire-sample-stamps.grift.json")
+    STAMPS = ("coalfire_criticality", "environmental_metrics", "agency_scope")
+
+    def _stamps(self) -> list[dict[str, Any]]:
+        return [n for t in self.STAMPS for n in _of(self.batch, CF + t)]
+
+    @pytest.mark.spec("req-rampart-20x-playground-coalfire-sample-stamps-1")
+    def test_three_assets_of_the_mock_inventory_are_stamped(self) -> None:
+        inventory = {}
+        for name in ("mock-inventory.grift.json", "inventory-entities.grift.json", "application-flow.grift.json", "inventory-software.grift.json"):
+            for batch in json.loads((GRIFT / name).read_text(encoding="utf-8"))["batches"]:
+                for n in batch["nodes"]:
+                    if "entity_id" in n["entity"]:
+                        inventory[n["entity"]["entity_id"]] = n["entity"]
+        targets = {}
+        for edge_type, kind in (("STAMPS_HOST__coalfire_vdr", C + "host"), ("STAMPS_PROGRAM__coalfire_vdr", C + "program")):
+            for stamp, target in _edges(self.batch, edge_type):
+                assert inventory[target]["entity_type"] == kind, inventory.get(target)
+                targets[stamp] = inventory[target]["name"]
+        assert sorted(set(targets.values())) == ["git-serious web image", "tap-web", "tap-web (web task b)"]
+        assert sorted(targets) == sorted(n["entity"]["entity_id"] for n in self._stamps()) and len(targets) == 6
+        by_asset = Counter(targets[n["entity"]["entity_id"]] for n in _of(self.batch, CF + "coalfire_criticality"))
+        assert by_asset == Counter({"git-serious web image": 1, "tap-web": 1, "tap-web (web task b)": 1})
+        assert {n["node"]["level"] for n in _of(self.batch, CF + "coalfire_criticality")} == {"moderate", "high"}
+
+    @pytest.mark.spec("req-rampart-20x-playground-coalfire-sample-stamps-2")
+    def test_every_stamp_says_it_is_sample_data(self) -> None:
+        for n in self._stamps():
+            assert n["node"]["source"] == "playground-sample"
+            assert (n["node"].get("basis") or n["node"].get("rationale")).startswith("Sample data: ")
+            assert n["entity"]["dimensions"] == {"fedramp.rule": "vdr", "dcom": "design"}
+        assert not {n["node"]["source"] for n in self._stamps()} & {PAPER}
+
+    @pytest.mark.spec("req-rampart-20x-playground-coalfire-sample-stamps-3")
+    def test_no_sample_asset_states_an_agency_scope(self) -> None:
+        """The owner ruled that N3 is used for nothing because no offering is single-tenant: no sample asset says one agency."""
+        assert _of(self.batch, CF + "agency_scope") == []
+        for n in self._stamps():
+            assert "scope" not in n["node"]
+            assert "agency" not in (n["node"].get("basis") or n["node"].get("rationale"))

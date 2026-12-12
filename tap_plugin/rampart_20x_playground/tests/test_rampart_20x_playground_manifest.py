@@ -91,6 +91,7 @@ class TestSurfaces:
             "grift/coalfire-examples.grift.json",
             "grift/coalfire-finding-page.grift.json",
             "grift/coalfire-page.grift.json",
+            "grift/coalfire-sample-stamps.grift.json",
             "grift/coverage-panel.grift.json",
             "grift/coverage-seed.grift.json",
             "grift/data-classification-page.grift.json",
