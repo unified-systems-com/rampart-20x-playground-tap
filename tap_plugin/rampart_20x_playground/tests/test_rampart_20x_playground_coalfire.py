@@ -266,3 +266,25 @@ class TestFindingPage:
         assert {n["entity"]["entity_type"] for n in self.batch["nodes"]} == {"page", "panel", "search"}
         assert not [n for n in _of(self.batch, "panel") if "text_panel" in n["node"]["view"]]
         assert {n["node"]["search_type"] for n in _of(self.batch, "search")} == {"module"}
+
+
+class TestPins:
+    @pytest.mark.spec("req-rampart-20x-playground-coalfire-configurations-4")
+    def test_every_plugin_in_every_record_is_pinned_from_the_organisations_repositories(self) -> None:
+        for name in ("demo", "codespace", "ci"):
+            record = _record(name)
+            for entry in record["install"]["plugins"]:
+                if entry["slug"] == "rampart_20x_playground" and "commit" not in entry["source"]:
+                    continue  # the demo and ci records name their own release by tag: its commit cannot be in its own tree
+                assert_pinned(record, entry["slug"])
+
+    @pytest.mark.spec("req-rampart-20x-playground-coalfire-configurations-4")
+    @pytest.mark.parametrize(
+        "change",
+        [{"url": "https://github.com/someone-else/coalfire-vdr-tap"}, {"rev": "main"}, {"commit": "abc123"}, {"credential": "x"}, {"type": "path"}],
+    )
+    def test_the_pin_check_refuses_another_origin_a_branch_and_a_short_commit(self, change: dict[str, str]) -> None:
+        record = json.loads(json.dumps(_record("demo")))
+        next(p for p in record["install"]["plugins"] if p["slug"] == "coalfire_vdr")["source"].update(change)
+        with pytest.raises(AssertionError):
+            assert_pinned(record, "coalfire_vdr")
