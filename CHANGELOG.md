@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.5](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.4...v0.9.5) (2026-12-12)
+
+
+### Features
+
+* sample Coalfire stamps on three assets; vuln_mosaic fetches four documents at once ([3ae5efe](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/3ae5efef60e6aa9c25ad150aa576e11f171594b4))
+* sample Coalfire stamps on three assets; vuln_mosaic fetches four documents at once ([fc448cd](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/fc448cd809e1b2ea6f8aba1db3fcdfa56e61907a))
+
+
+### Bug Fixes
+
+* no sample asset states an agency scope ([b3f2fe1](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/b3f2fe155395aa8d34d238916138ea29f6ae5ef0))
+
 ## [0.9.4](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.3...v0.9.4) (2026-12-12)
 
 
