@@ -6,7 +6,7 @@
     "secret_key": "environment",
     "note": "Development and CI: TAP_GRID_ID and SECRET_KEY come from the environment, and no initializer runs (tap#1731)."
   },
-  "description":"rampart_20x_playground demo record: identity_core, administrivia, dcom, aws_core, computing_core, git_core, compliance_core, github_core, fedramp_20x_ksi, fedramp_20x_vdr, stackarmor_vdr, vuln_mosaic and rampart_20x, plus this plugin, each pinned by the peeled commit SHA beside its tag, the plugin itself by its release tag (rampart_20x by its v0.1.0 release). Every source is a public repository, so the record needs no install credential. Six hourly schedules run: the classification mapping snapshot and the VDR max evaluations (minute 0, both read the local grid only), the StackArmor evaluations (minute 10, reads the local grid only), the KSI catalog (minute 17, fetches from raw.githubusercontent.com), the vuln_mosaic refresh (minute 41, fetches public CVE data from github.com, www.cisa.gov and epss.empiricalsecurity.com) and the VDR Exposures run (minute 50, reads the local grid only). The deployment inventory is mock data; the findings are a captured snapshot of real scans of TAP itself. Okta, Duo, Teleport and highbar are deliberately absent. Login is by the local passkey that spawn-session.sh replays into the stack (req-tap-auth-passkey-dev-bootstrap), not by anything in this record.",
+  "description": "rampart_20x_playground demo record: identity_core, administrivia, dcom, aws_core, computing_core, git_core, compliance_core, github_core, fedramp_20x_ksi, fedramp_20x_vdr, stackarmor_vdr, coalfire_vdr, vuln_mosaic and rampart_20x, plus this plugin, each pinned by the peeled commit SHA beside its tag, the plugin itself by its release tag (rampart_20x by its v0.1.0 release). Every source is a public repository, so the record needs no install credential. Seven hourly schedules run: the classification mapping snapshot and the VDR max evaluations (minute 0, both read the local grid only), the StackArmor evaluations (minute 10, reads the local grid only), the Coalfire evaluations (minute 20, reads the local grid only), the KSI catalog (minute 17, fetches from raw.githubusercontent.com), the vuln_mosaic refresh (minute 41, fetches public CVE data from github.com, www.cisa.gov and epss.empiricalsecurity.com) and the VDR Exposures run (minute 50, reads the local grid only). The deployment inventory is mock data; the findings are a captured snapshot of real scans of TAP itself. Okta, Duo, Teleport and highbar are deliberately absent. Login is by the local passkey that spawn-session.sh replays into the stack (req-tap-auth-passkey-dev-bootstrap), not by anything in this record.",
   "install": {
     "plugins": [
       {
@@ -136,13 +136,24 @@
         "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr (it requires fedramp-20x-vdr-tap >=0.5.2,<0.6), computing_core and compliance_core; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
       },
       {
+        "slug": "coalfire_vdr",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/coalfire-vdr-tap",
+          "rev": "v0.1.1",
+          "commit": "1c5e936b7fe8a8d35604005d42ce170f04f15892"
+        },
+        "note": "Coalfire's PAIN rating method for FedRAMP VDR, beside the stackArmor method. Installed after fedramp_20x_vdr, computing_core and compliance_core, which it requires (fedramp-20x-vdr-tap >=0.5.7,<0.6). A public repository: no install credential."
+      },
+      {
         "slug": "vuln_mosaic",
         "enabled": true,
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/vuln-mosaic-tap",
-          "rev": "v0.13.2",
-          "commit": "38fae37a169d2eb5587b6f4ad63a6826e83a70ee"
+          "rev": "v0.14.0",
+          "commit": "14fdd83414291aaca4a3fbc391dbf2b74458a6ec"
         },
         "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them. From 0.11.0 it keeps its stores in core's plugin data directory, declared durability \"state\", so the stack needs a plugin data volume at TAP_PLUGIN_DATA_ROOT (core's development compose has one; this repository's two compose files declare one)."
       },
@@ -233,6 +244,12 @@
       },
       {
         "type": "seed-plugin",
+        "plugin": "coalfire_vdr",
+        "enabled": true,
+        "note": "Own GRIFT: the calibration cells and the effect-level rows the Coalfire rating reads."
+      },
+      {
+        "type": "seed-plugin",
         "plugin": "rampart_20x_playground",
         "enabled": true,
         "note": "This plugin's own bundles: keystone and dimensions. Last, so every dimension it references already exists."
@@ -298,13 +315,41 @@
       "note": "stackarmor_vdr's stackarmor_eval method writer is configurable, so no plugin seed creates it (req-tap-cares-runconfig-seed-guard-2): this entry does, with every governed value stated (the StackArmor memo's parameters, as sent by the regscale session 2026-11-29). No secret: the method reads only the grid."
     },
     {
+      "entity_id": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
+      "action": "coalfire_vdr:coalfire_eval",
+      "name": "Coalfire VDR evaluations",
+      "description": "The playground's settings for Coalfire's method: an exposure the method cannot rate is N4, and an asset that states no agency scope counts as more than one agency.",
+      "settings": {
+        "default_n_rating": "N4",
+        "unstated_agency_scope": "more_than_one"
+      },
+      "enabled": true,
+      "note": "coalfire_vdr's coalfire_eval action is configurable, so no plugin seed creates its configuration: this entry does. N4 is the owner's choice for the playground (2026-12-11): the whitepaper's N3 fits an effect on one agency, and no offering here is single-tenant. The coalfire_eval_schedule bundle runs it hourly at minute 20, and the Coalfire page's Searches read it. No secret: the action reads only the grid."
+    },
+    {
+      "entity_id": "01a2686d-eb2f-770a-9929-a08463c6afd6",
+      "action": "coalfire_vdr:coalfire_eval",
+      "name": "Coalfire whitepaper inputs (not for use)",
+      "description": "The whitepaper's own inputs, shown to check the method against the whitepaper's worked examples: N3 when an input is missing, one agency when an asset states no scope. Not a setting to rate with; the playground rates at N4.",
+      "settings": {
+        "default_n_rating": "N3",
+        "unstated_agency_scope": "one"
+      },
+      "enabled": true,
+      "note": "Read only by the Coalfire page's examples table, which computes on read. It is never scheduled and never run, so no stored evaluation carries it and the last-run-wins rule never mixes it with the playground's configuration."
+    },
+    {
       "entity_id": "01a23a6c-42ca-7ffe-9b3e-396ab3d7d64c",
       "collector": "vuln_mosaic:refresh",
       "name": "Vuln Mosaic refresh",
       "description": "The hourly refresh of the local public vulnerability data (CVE records, CISA KEV, EPSS). It overwrites no CVSS source: only empty CVSS fields are filled, the behaviour vuln_mosaic had before its refresh became configurable.",
       "enabled": true,
       "settings": {
-        "cvss_overwrite_sources": []
+        "cvss_overwrite_sources": [],
+        "cvss_source_precedence": [
+          "CNA"
+        ],
+        "csaf_vex_max_concurrent_requests": 1
       },
       "note": "vuln_mosaic 0.9.0 made its refresh configurable and stopped seeding a configuration and a schedule (README, Configuring the refresh). `[]` is the fill-only behaviour the README names as the old one. The playground's vuln_mosaic_schedule bundle (hourly, minute 41) targets this entity_id; it was minted once for this record and never changes. No secret: the refresh fetches public data only."
     }

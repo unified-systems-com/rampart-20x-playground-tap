@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+from tap_plugin.rampart_20x_playground.tests._pins import assert_pinned
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 GRIFT = PACKAGE_ROOT / "grift"
@@ -194,8 +195,7 @@ class TestPage:
         manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
         assert "stackarmor_vdr" not in [d["slug"] for d in manifest["depends_on"]]
         demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
-        entry = next(p for p in demo["install"]["plugins"] if p["slug"] == "stackarmor_vdr")
-        assert entry["source"]["rev"] == "v0.9.1" and "credential" not in entry["source"]
+        assert_pinned(demo, "stackarmor_vdr")
         assert "stackarmor_vdr" in [s.get("plugin") for s in demo["population"]["steps"]]
         ci = json.loads((PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8"))
         assert "stackarmor_vdr" not in [p["slug"] for p in ci["install"]["plugins"]]

@@ -10,6 +10,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+from tap_plugin.rampart_20x_playground.tests._pins import assert_pinned
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 GRIFT = PACKAGE_ROOT / "grift"
@@ -67,7 +68,6 @@ def test_demo_only_and_pinned() -> None:
     assert manifest["grift"]["stackarmor_finding_page"] == "grift/stackarmor-finding-page.grift.json"
     assert "stackarmor_vdr" not in [d["slug"] for d in manifest["depends_on"]]
     demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
-    entry = next(p for p in demo["install"]["plugins"] if p["slug"] == "stackarmor_vdr")
-    assert entry["source"]["rev"] == "v0.9.1" and "credential" not in entry["source"]
+    assert_pinned(demo, "stackarmor_vdr")
     ci = json.loads((PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8"))
     assert "stackarmor_finding_page" not in {s.get("bundle") for s in ci["population"]["steps"]}

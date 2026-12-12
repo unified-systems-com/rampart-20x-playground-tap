@@ -10,6 +10,8 @@ import re
 import uuid
 from pathlib import Path
 
+from tap_plugin.rampart_20x_playground.tests._pins import assert_pinned
+
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 GRIFT = PACKAGE_ROOT / "grift"
 SPECS = PACKAGE_ROOT.parents[1] / "specs"
@@ -578,19 +580,24 @@ class TestVulnerabilityPages:
         assert column["formatter_params"]["href_template"] == CVE + "?vuln_id={id}"
 
     def test_vuln_mosaic_is_in_the_demo_record_and_not_a_dependency_of_the_plugin(self) -> None:
-        """`req-rampart-20x-playground-boot-6`: the demo installs vuln_mosaic v0.11.1, declares its refresh configuration
+        """`req-rampart-20x-playground-boot-6`: the demo installs vuln_mosaic at a released tag and its commit, declares its refresh configuration
         and seeds this plugin's schedule for it; the manifest's depends_on and the ci record do not name it."""
         manifest = (PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8").replace("-", "_")
         assert 'slug = "vuln_mosaic"' not in manifest
         assert "vuln_mosaic" not in (PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8").replace("-", "_")
         demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
-        (entry,) = [p for p in demo["install"]["plugins"] if p["slug"] == "vuln_mosaic"]
-        assert entry["source"]["rev"] == "v0.11.1"
-        assert entry["source"]["commit"] == "42569ba6bc5599cbdef23ed27a2c3182bad08e59"
+        assert_pinned(demo, "vuln_mosaic")
         # vuln_mosaic 0.9.0 and later seed no configuration and no schedule: the record declares the configuration
         # (fill-only, the old behaviour) and this plugin's vuln_mosaic_schedule bundle targets it.
-        (config,) = [c for c in demo["configurations"] if c["collector"] == "vuln_mosaic:refresh"]
-        assert config["settings"] == {"cvss_overwrite_sources": []} and "secret" not in config
+        (config,) = [c for c in demo["configurations"] if c.get("collector") == "vuln_mosaic:refresh"]
+        # Fill-only, as before: nothing is overwritten, so one source is ranked (vuln_mosaic refuses a lower-ranked
+        # source it may not overwrite), and CSAF VEX documents are fetched one at a time.
+        assert config["settings"] == {
+            "cvss_overwrite_sources": [],
+            "cvss_source_precedence": ["CNA"],
+            "csaf_vex_max_concurrent_requests": 1,
+        }
+        assert "secret" not in config
         schedule = json.loads((PACKAGE_ROOT / "grift" / "vuln-mosaic-schedule.grift.json").read_text(encoding="utf-8"))
         (batch,) = schedule["batches"]
         (node,) = batch["nodes"]
@@ -607,8 +614,7 @@ class TestVulnerabilityPages:
     def test_the_demo_runs_the_ksi_catalog_hourly_and_its_description_says_what_runs(self) -> None:
         """`req-rampart-20x-playground-boot-7`: fedramp_20x_ksi v0.4.2 with its schedule bundle seeded; the description no longer claims that no collector runs."""
         demo = json.loads((PACKAGE_ROOT / "boot" / "demo.boot.json").read_text(encoding="utf-8"))
-        (ksi,) = [p for p in demo["install"]["plugins"] if p["slug"] == "fedramp_20x_ksi"]
-        assert (ksi["source"]["rev"], ksi["source"]["commit"]) == ("v0.5.9", "4071583ed062ec27cd2de7d97638889a0b144a36")
+        assert_pinned(demo, "fedramp_20x_ksi")
         steps = [(s["plugin"], s.get("bundle")) for s in demo["population"]["steps"] if "plugin" in s]
         assert steps.index(("fedramp_20x_ksi", "ksi_schedule")) < steps.index(("rampart_20x_playground", None))
         assert "No collector runs" not in demo["description"]

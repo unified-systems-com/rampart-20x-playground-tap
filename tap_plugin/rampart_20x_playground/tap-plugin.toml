@@ -58,6 +58,16 @@ stackarmor_page = "grift/stackarmor-page.grift.json"
 stackarmor_finding_page = "grift/stackarmor-finding-page.grift.json"
 # The VDR Implementations navigation section nests the stackarmor page, so it is seeded after it and only where it is.
 vdr_implementations = "grift/vdr-implementations.grift.json"
+# The Coalfire bundles need the coalfire_vdr plugin (its stamps, its Search runners and its coalfire_finding panel type), which
+# like stackarmor_vdr is in the demo and codespace records only: the ci record installs the depends_on closure and seeds
+# none of these. The examples come first (the page's Searches name their finding source), and the page nests under the
+# VDR Implementations page, so it is seeded after that.
+coalfire_examples = "grift/coalfire-examples.grift.json"
+coalfire_page = "grift/coalfire-page.grift.json"
+coalfire_finding_page = "grift/coalfire-finding-page.grift.json"
+# The hourly Coalfire evaluation Schedule (minute 20). It targets the coalfire_eval configuration the demo and codespace
+# records declare; demo and codespace only.
+coalfire_eval_schedule = "grift/coalfire-eval-schedule.grift.json"
 # The VDR max page needs only fedramp_20x_vdr (a declared dependency), so the ci record seeds it.
 vdr_max_page = "grift/vdr-max-page.grift.json"
 # Nests the VDR MAX page under the VDR Implementations page: demo only, because that page is not seeded in ci.
@@ -79,12 +89,12 @@ stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "ea77496f5248c2e21f9770e2c9c6350cf5c45e18f1b57cda28f0bb396c059622"
+sha256 = "9ffbff17425065ecab3aa8d2ab9ca35db71eaf4345ab20ffd7755106eba1b3ae"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "5d47d4dc2ee09fbdbb6b3aa369d69afb0bd62a63f0a365bc087338b6625e6946"
+sha256 = "7a0d0eda7b9fb410087dfed3ba1dd88a2cabe8f8f6fa8127c225c30a01856f77"
 
 [[boot.records]]
 name = "ci"

@@ -1,0 +1,230 @@
+{
+  "metadata": {
+    "grift_version": "1",
+    "spine_version": 2,
+    "type_versions": {
+      "USES_PANEL": 1,
+      "USES_SEARCH": 1,
+      "batch": 2,
+      "page": 1,
+      "panel": 1,
+      "search": 1
+    }
+  },
+  "_reserved": {},
+  "batches": [
+    {
+      "batch_entity": {
+        "entity_id": "01a2686e-0913-70f5-a485-e556dcfaa215",
+        "entity_type": "batch",
+        "name": "rampart-20x-playground coalfire finding page v0.1.0",
+        "dimensions": {}
+      },
+      "batch_node": {
+        "source": "tap_plugin.rampart_20x_playground.grift.coalfire-finding-page",
+        "name": "rampart-20x-playground coalfire finding page v0.1.0",
+        "description": "The Coalfire walk-through page, /playground/coalfire/finding: two coalfire_finding panels (coalfire_vdr's panel type), the breakdown above the nine steps, both reading one coalfire-finding Search with the page's query parameters. Data only. See specs/spec-rampart_20x_playground-coalfire.md."
+      },
+      "nodes": [
+        {
+          "entity": {
+            "entity_id": "01a2686e-0787-731f-83af-fce471085049",
+            "entity_type": "page",
+            "name": "Coalfire Finding Walk-Through",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "Coalfire Finding Walk-Through",
+            "slug": "/playground/coalfire/finding",
+            "discoverable": false,
+            "description": "One open exposure, followed step by step from the vulnerability to its level and deadline under Coalfire's method. Open it from a row of a table on the Coalfire page.",
+            "layout": {
+              "columns": {
+                "col-1": {
+                  "width": "12fr",
+                  "band": 1,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-finding-breakdown",
+                      "height": "auto"
+                    }
+                  }
+                },
+                "col-2": {
+                  "width": "12fr",
+                  "band": 2,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-finding-walk",
+                      "height": "auto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-06e9-78ac-90e0-5d4cbf8bc51b",
+            "entity_type": "panel",
+            "name": "Breakdown",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "Breakdown",
+            "slug": "playground-coalfire-finding-breakdown",
+            "description": "Each field of the exposure's rating, linked to the step that explains it.",
+            "view": "coalfire_vdr/panels/finding.html",
+            "config": {
+              "part": "breakdown",
+              "hide_header": true
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0735-7680-8923-ac9f5137b474",
+            "entity_type": "panel",
+            "name": "Walk-Through",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "Walk-Through",
+            "slug": "playground-coalfire-finding-walk",
+            "description": "The nine steps from the vulnerability to the deadline: the description at the left, the values at the right.",
+            "view": "coalfire_vdr/panels/finding.html",
+            "config": {
+              "part": "walkthrough",
+              "hide_header": false
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-069e-7bd4-9111-9c185e144822",
+            "entity_type": "search",
+            "name": "playground — coalfire finding walk-through",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — coalfire finding walk-through",
+            "description": "coalfire-finding for the exposure named in the page's query string, under the configuration named there (the playground's when none is).",
+            "search_type": "module",
+            "root": "node",
+            "definition": {
+              "runner_key": "tap_plugin.coalfire_vdr.searches.finding:coalfire-finding"
+            },
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "finding_id": {
+                  "type": "string",
+                  "description": "The finding."
+                },
+                "component_id": {
+                  "type": "string",
+                  "description": "The component it is on."
+                },
+                "owner_id": {
+                  "type": "string",
+                  "description": "The exposure's owner: a program, a container or a host."
+                },
+                "container_id": {
+                  "type": "string",
+                  "description": "The container, when one owner is reached through several."
+                },
+                "configuration_id": {
+                  "type": "string",
+                  "default": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
+                  "description": "The playground's coalfire_eval run configuration: N4 when an input is missing, more than one agency when an asset states no scope."
+                },
+                "fedramp_class": {
+                  "type": "string",
+                  "default": "c",
+                  "description": "The FedRAMP class the deadline is read for. The whitepaper assumes Class C."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "edges": [
+        {
+          "entity": {
+            "entity_id": "01a2686e-07d9-7d84-8ae7-79315051509c",
+            "entity_type": "edge",
+            "name": "Breakdown USES_SEARCH coalfire finding walk-through",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-06e9-78ac-90e0-5d4cbf8bc51b",
+            "to_entity_id": "01a2686e-069e-7bd4-9111-9c185e144822",
+            "edge_type": "USES_SEARCH",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0827-7dd2-86bd-9cb926b4d0f8",
+            "entity_type": "edge",
+            "name": "Walk-Through USES_SEARCH coalfire finding walk-through",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0735-7680-8923-ac9f5137b474",
+            "to_entity_id": "01a2686e-069e-7bd4-9111-9c185e144822",
+            "edge_type": "USES_SEARCH",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0876-70c3-bde7-bf57e6b4a16f",
+            "entity_type": "edge",
+            "name": "Coalfire Finding USES_PANEL playground-coalfire-finding-breakdown",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0787-731f-83af-fce471085049",
+            "to_entity_id": "01a2686e-06e9-78ac-90e0-5d4cbf8bc51b",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-finding-breakdown"
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-08c4-7d5a-9777-7ae371bec1c6",
+            "entity_type": "edge",
+            "name": "Coalfire Finding USES_PANEL playground-coalfire-finding-walk",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0787-731f-83af-fce471085049",
+            "to_entity_id": "01a2686e-0735-7680-8923-ac9f5137b474",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-finding-walk"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

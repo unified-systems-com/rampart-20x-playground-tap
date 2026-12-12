@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "grift_version": "1",
+    "spine_version": 2,
+    "type_versions": {
+      "SCHEDULED_TARGET": 2,
+      "batch": 2,
+      "schedule": 3
+    }
+  },
+  "_reserved": {},
+  "batches": [
+    {
+      "batch_entity": {
+        "entity_id": "01a2686e-09fa-719f-aa33-6df4330e67fe",
+        "entity_type": "batch",
+        "name": "rampart-20x-playground coalfire eval schedule v0.1.0",
+        "dimensions": {}
+      },
+      "batch_node": {
+        "source": "tap_plugin.rampart_20x_playground.grift.coalfire-eval-schedule",
+        "name": "rampart-20x-playground coalfire eval schedule v0.1.0",
+        "description": "The hourly Coalfire evaluation run. coalfire_vdr's coalfire_eval action is configurable, so no plugin seed creates its configuration or a schedule: the demo and codespace records declare the playground's configuration in their `configurations` section under entity_id 01a2686d-eabb-70a1-9000-5ec4beb863e0, and this bundle seeds the Schedule whose SCHEDULED_TARGET names it. The whitepaper's configuration (01a2686d-eb2f-770a-9929-a08463c6afd6) is declared beside it and is never scheduled: it is read only by the examples table, on read. Minute 20, after the VDR Exposures run at minute 50 and the StackArmor run at minute 10."
+      },
+      "nodes": [
+        {
+          "entity": {
+            "entity_id": "01a2686e-0961-7cc1-9b5a-af0afd0a5c58",
+            "entity_type": "schedule",
+            "name": "playground — coalfire evaluations",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — coalfire evaluations",
+            "description": "Rates every open VDR exposure with Coalfire's method at :20 past each hour, under the playground's configuration, so deadlines and reports read current Coalfire results. Reads the local grid only; no credential and no egress. Disable or re-time this freely; a Schedule is user-editable.",
+            "enabled": true,
+            "cron_expression": "20 * * * *",
+            "max_active_runs": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "entity": {
+            "entity_id": "01a2686e-09ae-77fe-ae90-a2bb05a4b2af",
+            "entity_type": "edge",
+            "name": "playground — coalfire evaluations SCHEDULED_TARGET Coalfire VDR evaluations configuration",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0961-7cc1-9b5a-af0afd0a5c58",
+            "to_entity_id": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
+            "edge_type": "SCHEDULED_TARGET",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  ]
+}
