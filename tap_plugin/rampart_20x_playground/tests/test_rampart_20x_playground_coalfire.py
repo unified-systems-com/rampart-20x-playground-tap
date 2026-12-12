@@ -311,7 +311,7 @@ class TestSampleStamps:
                 assert inventory[target]["entity_type"] == kind, inventory.get(target)
                 targets[stamp] = inventory[target]["name"]
         assert sorted(set(targets.values())) == ["git-serious web image", "tap-web", "tap-web (web task b)"]
-        assert sorted(targets) == sorted(n["entity"]["entity_id"] for n in self._stamps()) and len(targets) == 7
+        assert sorted(targets) == sorted(n["entity"]["entity_id"] for n in self._stamps()) and len(targets) == 6
         by_asset = Counter(targets[n["entity"]["entity_id"]] for n in _of(self.batch, CF + "coalfire_criticality"))
         assert by_asset == Counter({"git-serious web image": 1, "tap-web": 1, "tap-web (web task b)": 1})
         assert {n["node"]["level"] for n in _of(self.batch, CF + "coalfire_criticality")} == {"moderate", "high"}
@@ -325,6 +325,9 @@ class TestSampleStamps:
         assert not {n["node"]["source"] for n in self._stamps()} & {PAPER}
 
     @pytest.mark.spec("req-rampart-20x-playground-coalfire-sample-stamps-3")
-    def test_one_asset_states_one_agency_and_says_no_offering_is_single_tenant(self) -> None:
-        (scope,) = _of(self.batch, CF + "agency_scope")
-        assert scope["node"]["scope"] == "one" and "no real offering in the playground is single-tenant" in scope["node"]["rationale"]
+    def test_no_sample_asset_states_an_agency_scope(self) -> None:
+        """The owner ruled that N3 is used for nothing because no offering is single-tenant: no sample asset says one agency."""
+        assert _of(self.batch, CF + "agency_scope") == []
+        for n in self._stamps():
+            assert "scope" not in n["node"]
+            assert "agency" not in (n["node"].get("basis") or n["node"].get("rationale"))

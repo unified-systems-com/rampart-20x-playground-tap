@@ -6,7 +6,6 @@
       "STAMPS_HOST__coalfire_vdr": 1,
       "STAMPS_PROGRAM__coalfire_vdr": 1,
       "batch": 2,
-      "coalfire_vdr__agency_scope": 1,
       "coalfire_vdr__coalfire_criticality": 1,
       "coalfire_vdr__environmental_metrics": 1
     }
@@ -23,7 +22,7 @@
       "batch_node": {
         "source": "tap_plugin.rampart_20x_playground.grift.coalfire-sample-stamps",
         "name": "rampart-20x-playground coalfire sample stamps v0.1.0",
-        "description": "Sample Coalfire stamps on three assets of the mock inventory (the web image, the tap-web program and a second web task), so the Coalfire page shows the method's range and not only the fallback level. Every basis and rationale begins 'Sample data'. They are designed data (dcom: design), not a provider's judgment. See specs/spec-rampart_20x_playground-coalfire.md."
+        "description": "Sample Coalfire stamps on three assets of the mock inventory (the web image, the tap-web program and a second web task), so the Coalfire page shows the method's range and not only the fallback level. Each carries a criticality and a set of Environmental metrics; none states an agency scope, so the playground's configuration (more than one agency) applies. Every basis and rationale begins 'Sample data'. They are designed data (dcom: design), not a provider's judgment. See specs/spec-rampart_20x_playground-coalfire.md."
       },
       "nodes": [
         {
@@ -108,7 +107,7 @@
             "source": "playground-sample",
             "stamp_key": "tap-web-task-b",
             "level": "moderate",
-            "basis": "Sample data: a second web task, set aside in this sample for one agency's use."
+            "basis": "Sample data: a second web task that serves the same customers as the first; a fault in it degrades the service without stopping it."
           }
         },
         {
@@ -126,23 +125,6 @@
             "stamp_key": "tap-web-task-b",
             "metrics": "CR:M/IR:M/AR:M",
             "rationale": "Sample data: the task carries the same data as any web task; the three requirements are stated as Medium."
-          }
-        },
-        {
-          "entity": {
-            "entity_id": "01a268ba-6e11-72b0-8e03-19e9c4f02f7f",
-            "entity_type": "coalfire_vdr__agency_scope",
-            "name": "Agency scope one: tap-web-task-b",
-            "dimensions": {
-              "fedramp.rule": "vdr",
-              "dcom": "design"
-            }
-          },
-          "node": {
-            "source": "playground-sample",
-            "stamp_key": "tap-web-task-b",
-            "scope": "one",
-            "rationale": "Sample data: this task is set aside for a single agency, so an effect on it reaches one agency. It is here to show the one-agency column of FedRAMP's table; no real offering in the playground is single-tenant."
           }
         }
       ],
@@ -238,22 +220,6 @@
           },
           "edge": {
             "from_entity_id": "01a268ba-6d6a-7db8-865a-4edbe245c7f9",
-            "to_entity_id": "01a1c453-b1c0-7baf-989a-834ff276c1b9",
-            "edge_type": "STAMPS_PROGRAM__coalfire_vdr",
-            "properties": {}
-          }
-        },
-        {
-          "entity": {
-            "entity_id": "01a268ba-6e64-7c0f-995d-8c2ac5c29b67",
-            "entity_type": "edge",
-            "name": "sample agency_scope STAMPS tap-web (web task b)",
-            "dimensions": {
-              "fedramp.rule": "vdr"
-            }
-          },
-          "edge": {
-            "from_entity_id": "01a268ba-6e11-72b0-8e03-19e9c4f02f7f",
             "to_entity_id": "01a1c453-b1c0-7baf-989a-834ff276c1b9",
             "edge_type": "STAMPS_PROGRAM__coalfire_vdr",
             "properties": {}

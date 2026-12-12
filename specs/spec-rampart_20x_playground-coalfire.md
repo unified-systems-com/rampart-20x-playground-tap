@@ -68,20 +68,20 @@ Status: `Proposed`
 
 With no stamp on any real asset, every exposure but the whitepaper's examples takes the fallback level. The owner asked (2026-12-12) for stamps on a handful of sample assets, so the main table shows the method's range. `grift/coalfire-sample-stamps.grift.json` stamps three assets of the mock inventory. They are designed data (`dcom: design`), not a provider's judgment, and every basis and rationale begins `Sample data:`.
 
-| Asset | Criticality | Environmental metrics | Agencies |
-| --- | --- | --- | --- |
-| `git-serious web image` (host) | moderate | `CR:H/IR:M/AR:M` | not stated |
-| `tap-web` (program) | high | `CR:H/IR:H/AR:H` | not stated |
-| `tap-web (web task b)` (program) | moderate | `CR:M/IR:M/AR:M` | one |
+| Asset | Criticality | Environmental metrics |
+| --- | --- | --- |
+| `git-serious web image` (host) | moderate | `CR:H/IR:M/AR:M` |
+| `tap-web` (program) | high | `CR:H/IR:H/AR:H` |
+| `tap-web (web task b)` (program) | moderate | `CR:M/IR:M/AR:M` |
 
-The one-agency stamp is there to show the one-agency column of FedRAMP's table, which is the only way the method gives N3. Its rationale says no real offering in the playground is single-tenant. Against the captured findings, with the playground's configuration, the 193 open exposures rate 18 at N1, 33 at N2, 12 at N3, 118 at N4 and 12 at N5; 66 of the N4 are exposures whose vulnerability has no CVSS 3.x vector, which take the fallback level whatever the stamps say.
+No sample asset states an agency scope. The owner ruled (2026-12-11) that N3 is used for nothing, because no offering is single-tenant; a sample asset stamped as serving one agency would contradict that, so every sample asset takes the playground's configuration, more than one agency. N3 therefore appears only in the whitepaper's Example B, under the whitepaper's own inputs. Against the captured findings, with the playground's configuration, the 193 open exposures rate N1, N2, N4 and N5; the exposures whose vulnerability has no CVSS 3.x vector take the fallback level, N4, whatever the stamps say.
 
 | ACID | Title | Status | Description | Notes |
 | --- | --- | :---: | --- | --- |
-| req-rampart-20x-playground-coalfire-sample-stamps-1 | Three Assets | Proposed | The bundle holds seven stamps on three assets of the mock inventory: a criticality and a set of Environmental metrics on each, and one agency scope. | |
+| req-rampart-20x-playground-coalfire-sample-stamps-1 | Three Assets | Proposed | The bundle holds six stamps on three assets of the mock inventory: a criticality and a set of Environmental metrics on each. | |
 | req-rampart-20x-playground-coalfire-sample-stamps-2 | Sample Is Said | Proposed | Every stamp has source `playground-sample`, the dimension `dcom: design`, and a basis or rationale that begins `Sample data:`. | |
-| req-rampart-20x-playground-coalfire-sample-stamps-3 | One Agency, Explained | Proposed | Exactly one stamp states one agency, and its rationale says no real offering in the playground is single-tenant. | The owner ruled that N3 is not a level to default to; this is a stated input on one sample asset, not a default. |
-| req-rampart-20x-playground-coalfire-sample-stamps-4 | Every Level Appears | Proposed | Against a booted demo stack, `coalfire-summary` (`by_pain`) under the playground's configuration returns at least one exposure at each of N1 to N5. | Checked against a booted stack, not by the bundle tests. |
+| req-rampart-20x-playground-coalfire-sample-stamps-3 | No Agency Scope | Proposed | The bundle holds no agency scope stamp. | The owner's ruling that N3 is used for nothing. |
+| req-rampart-20x-playground-coalfire-sample-stamps-4 | The Range Appears | Proposed | Against a booted demo stack, `coalfire-summary` (`by_pain`) under the playground's configuration returns at least one exposure at each of N1, N2, N4 and N5, and none at N3. | Checked against a booted stack, not by the bundle tests. |
 
 ### Coalfire Page
 ----
