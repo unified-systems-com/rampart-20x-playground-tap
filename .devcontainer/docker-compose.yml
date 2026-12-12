@@ -5,9 +5,9 @@
 name: rampart-20x-playground
 services:
   db:
-    # tap v0.4.9 (the same digest as v0.4.5 through v0.4.8), pinned by digest only (a tag@digest reference fails to
+    # tap v0.7.1 (`tap-db:0.7.1`), pinned by digest only (a tag@digest reference fails to
     # parse in Codespaces, and a bare tag is mutable). It moves with the tap release `web` is built on.
-    image: ghcr.io/unified-systems-com/tap-db@sha256:05104ed673d061e4e167d86e201275194f4b5934bf90eeeb7a5f8373029fd427
+    image: ghcr.io/unified-systems-com/tap-db@sha256:2660e9ce7e67f9b41f92077e0acd19d903ec7ef8ca5d07eecf829089be5f5ea1
     command:
       - postgres
       - -c
@@ -34,10 +34,10 @@ services:
       timeout: 5s
       retries: 5
   web:
-    # The product image publish-image.yml built from main at 866e63a on tap v0.4.9, by digest (see the db service
+    # The product image publish-image.yml built from main at 6b4d7ec on tap v0.7.1, by digest (see the db service
     # above). A change to the codespace record publishes a new image; move this digest to it in the next change
     # (`docker buildx imagetools inspect ghcr.io/unified-systems-com/rampart-20x-playground-web:sha-<commit>`).
-    image: ghcr.io/unified-systems-com/rampart-20x-playground-web@sha256:d3646b656369e4a5a19b24934844afe4b46d9af82c5f94b103e6d1159e075fcc
+    image: ghcr.io/unified-systems-com/rampart-20x-playground-web@sha256:4ac51faef90f16953e11bf6c32840218b4c20663ad98bed0df2c45d0906eb3d8
     ports:
       - "8000:8000"
     volumes:
@@ -51,6 +51,10 @@ services:
       # declare them "state", so from tap 0.7.1 a boot without this volume stops (req-tap-plugin-datadir-mount-gate-1).
       # Set both or neither: one without the other aborts the boot.
       - plugin_data:/var/lib/tap/plugin-data
+      # Core's file store root (TAP_FILES_ROOT below). fedramp_20x_vdr 0.5.5 and later keep the VDR report documents
+      # there and declare the store required, so a boot without it stops. Its own volume, never the plugin data one.
+      # Set both or neither.
+      - files:/var/lib/tap/files
       # The Codespace's name, forwarding domain and user, written by postStartCommand on every start
       # (codespace-identity.sh) and read by the entrypoint at TAP_CODESPACE_IDENTITY. initializeCommand creates it
       # empty; gitignored.
@@ -62,13 +66,19 @@ services:
       - ./codespace-identity.sh:/opt/playground/codespace-identity.sh:ro
     tmpfs:
       - /run/tap-gunicorn:size=4m,mode=1777
+      # The staged queue start's stage-3 flag (tap#1488); the entrypoint refuses to start without it.
+      - /run/tap-queue:size=64k,mode=1777
       # Where the boot record is written; /app is root-owned in the published image. World-writable rather than owned
       # by uid, which rootless Podman refuses.
       - /app/logs:size=64m,mode=1777
     environment:
+      # Who fires stage 3 of the queue start (tap#1488): this stack has no host gate, so the entrypoint fires it
+      # before boot. Required from the tap release carrying tap#1488; there is no default.
+      TAP_QUEUE_STAGE3_TRIGGER: entrypoint
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
       TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data
+      TAP_FILES_ROOT: /var/lib/tap/files
       # Required by tap's initializer (tap#1486): the Codespace's owner is the first admin, so no link is printed. An
       # owner that does not resolve stops the start rather than falling back to a link.
       TAP_FIRST_ADMIN_LINK: owner
@@ -100,3 +110,4 @@ volumes:
   postgres_data:
   installation:
   plugin_data:
+  files:
