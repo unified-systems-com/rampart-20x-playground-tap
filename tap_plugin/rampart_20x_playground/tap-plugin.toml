@@ -63,6 +63,8 @@ vdr_implementations = "grift/vdr-implementations.grift.json"
 # none of these. The examples come first (the page's Searches name their finding source), and the page nests under the
 # VDR Implementations page, so it is seeded after that.
 coalfire_examples = "grift/coalfire-examples.grift.json"
+# Sample stamps on three assets of the mock inventory, so the page shows the method's range (the owner, 2026-12-12).
+coalfire_sample_stamps = "grift/coalfire-sample-stamps.grift.json"
 coalfire_page = "grift/coalfire-page.grift.json"
 coalfire_finding_page = "grift/coalfire-finding-page.grift.json"
 # The hourly Coalfire evaluation Schedule (minute 20). It targets the coalfire_eval configuration the demo and codespace
@@ -89,12 +91,12 @@ stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "a9c43cd528a8ec799084065dbec5ed49716903924dabe6c46d7bc85cc6304094"
+sha256 = "f347d70d26ab8ac788503ba7d56307c510333e57417973ff13cc4cf589db1b65"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "471ff47b81948b8e48629d7076005192dfce5bfcc3bb05181b34347e6f9f4a5a"
+sha256 = "511944663931efba3a930bad42e07d244720acd4329adb8142dc9a617cda1637"
 
 [[boot.records]]
 name = "ci"

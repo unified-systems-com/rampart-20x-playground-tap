@@ -591,11 +591,11 @@ class TestVulnerabilityPages:
         # (fill-only, the old behaviour) and this plugin's vuln_mosaic_schedule bundle targets it.
         (config,) = [c for c in demo["configurations"] if c.get("collector") == "vuln_mosaic:refresh"]
         # Fill-only, as before: nothing is overwritten, so one source is ranked (vuln_mosaic refuses a lower-ranked
-        # source it may not overwrite), and CSAF VEX documents are fetched one at a time.
+        # source it may not overwrite), and four CSAF VEX documents are fetched at once from one publisher (the owner, 2026-12-12).
         assert config["settings"] == {
             "cvss_overwrite_sources": [],
             "cvss_source_precedence": ["CNA"],
-            "csaf_vex_max_concurrent_requests": 1,
+            "csaf_vex_max_concurrent_requests": 4,
         }
         assert "secret" not in config
         schedule = json.loads((PACKAGE_ROOT / "grift" / "vuln-mosaic-schedule.grift.json").read_text(encoding="utf-8"))
