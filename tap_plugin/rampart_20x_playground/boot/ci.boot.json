@@ -98,8 +98,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.5.11",
-          "commit": "85279e451576ebf5c2d33e0d77fd01e430da5986"
+          "rev": "v0.5.12",
+          "commit": "4c9d803a9d91b56ec74fc43b873914d2e9955f00"
         },
         "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-…-9ce290fb5872 and 01a222e8-…-9ce12412daaf), which 0.5.2 still seeds."
       },
