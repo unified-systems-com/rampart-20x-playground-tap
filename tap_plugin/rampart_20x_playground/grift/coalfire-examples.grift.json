@@ -1,0 +1,1036 @@
+{
+  "metadata": {
+    "grift_version": "1",
+    "spine_version": 2,
+    "type_versions": {
+      "CARRIES_COMPLIANCE_FINDING__compliance_core": 1,
+      "CONCERNS_COMPLIANCE_VULNERABILITY__compliance_core": 1,
+      "FOUND_ON_COMPLIANCE_TARGET__compliance_core": 1,
+      "INSTALLS_PACKAGE__computing_core": 1,
+      "STAMPS_HOST__coalfire_vdr": 1,
+      "batch": 2,
+      "coalfire_vdr__agency_scope": 1,
+      "coalfire_vdr__coalfire_criticality": 1,
+      "coalfire_vdr__environmental_metrics": 1,
+      "compliance_core__compliance_finding": 1,
+      "compliance_core__compliance_vulnerability": 1,
+      "computing_core__host": 1,
+      "computing_core__package": 1
+    }
+  },
+  "_reserved": {},
+  "batches": [
+    {
+      "batch_entity": {
+        "entity_id": "01a2686d-fe13-77d8-ab50-59943444216f",
+        "entity_type": "batch",
+        "name": "rampart-20x-playground coalfire paper examples v0.1.0",
+        "dimensions": {}
+      },
+      "batch_node": {
+        "source": "tap_plugin.rampart_20x_playground.grift.coalfire-examples",
+        "name": "rampart-20x-playground coalfire paper examples v0.1.0",
+        "description": "The worked examples of Coalfire's PAIN whitepaper (September 2026) as data: for each, a fictional vulnerability with a CVSS 3.1 vector chosen to give the paper's score, a fictional asset (a host) and component, an open finding found on the asset, and the coalfire_vdr stamps on the asset that state the paper's inputs. Example B carries no stamp: it is the paper's unclassified asset. Example D appears twice, as first classified and as reclassified. See specs/spec-rampart_20x_playground-coalfire.md."
+      },
+      "nodes": [
+        {
+          "entity": {
+            "entity_id": "01a2686d-eba8-7a3d-973f-9fed180f7130",
+            "entity_type": "compliance_core__compliance_vulnerability",
+            "name": "CVE-2099-9001",
+            "dimensions": {
+              "compliance": "vulnerability"
+            }
+          },
+          "node": {
+            "vuln_id": "CVE-2099-9001",
+            "aliases": [],
+            "title": "Paper example A (fictional)",
+            "description": "A fictional vulnerability that stands in for worked example A of Coalfire's PAIN whitepaper. The paper prints scores and bands and no vectors, so this vector is chosen to give the paper's numbers.",
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "cvss_version": "3.1",
+            "cvss_source": "coalfire-paper"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ec10-7d91-bf79-8d60588b059f",
+            "entity_type": "computing_core__host",
+            "name": "paper example A asset",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing.host_type": "assert"
+            }
+          },
+          "node": {
+            "stable_id": "coalfire-paper-example-a",
+            "kind": "virtual_machine",
+            "name": "paper example A asset"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ec5c-790a-820d-281e204bdef5",
+            "entity_type": "computing_core__package",
+            "name": "paper-example-a-component",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing": "runtime",
+              "team.responsible": "01a15c19-6922-734d-9272-201aa27ca26f"
+            }
+          },
+          "node": {
+            "ecosystem": "generic",
+            "name": "paper-example-a-component",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ecaa-7d08-a84a-fc9f1ed47e78",
+            "entity_type": "compliance_core__compliance_finding",
+            "name": "Paper example A",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "source_key": "paper-example-a",
+            "name": "Paper example A",
+            "summary": "Paper says: High criticality, Environmental score in the High band, more than one agency: Disruptive, N4.",
+            "description": "Worked example A of Coalfire's PAIN whitepaper (September 2026), stood up as data. Paper result: High criticality, Environmental score in the High band, more than one agency: Disruptive, N4.",
+            "status": "open",
+            "first_detected_at": "2026-12-11T00:00:00Z"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ee30-7e15-9b44-5c5d98700ac0",
+            "entity_type": "coalfire_vdr__coalfire_criticality",
+            "name": "high criticality: example-a",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-a",
+            "level": "high",
+            "basis": "Example A: an asset the provider's customers depend on directly."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-eecd-73b8-bdfe-968be0941a6a",
+            "entity_type": "coalfire_vdr__environmental_metrics",
+            "name": "Environmental metrics: example-a",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-a",
+            "metrics": "CR:L/IR:L/AR:L",
+            "rationale": "Example A: chosen so the Environmental score falls in the High band (8.0), which is the band the paper states."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ef67-7df3-a05d-7697a02fb1a3",
+            "entity_type": "coalfire_vdr__agency_scope",
+            "name": "Agency scope more_than_one: example-a",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-a",
+            "scope": "more_than_one",
+            "rationale": "Example A: more than one agency is affected."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f002-7c54-ac3f-9c7347a10caa",
+            "entity_type": "compliance_core__compliance_vulnerability",
+            "name": "CVE-2099-9002",
+            "dimensions": {
+              "compliance": "vulnerability"
+            }
+          },
+          "node": {
+            "vuln_id": "CVE-2099-9002",
+            "aliases": [],
+            "title": "Paper example B (fictional)",
+            "description": "A fictional vulnerability that stands in for worked example B of Coalfire's PAIN whitepaper. The paper prints scores and bands and no vectors, so this vector is chosen to give the paper's numbers.",
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "cvss_version": "3.1",
+            "cvss_source": "coalfire-paper"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f052-7b50-93b1-983d00e30221",
+            "entity_type": "computing_core__host",
+            "name": "paper example B asset",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing.host_type": "assert"
+            }
+          },
+          "node": {
+            "stable_id": "coalfire-paper-example-b",
+            "kind": "virtual_machine",
+            "name": "paper example B asset"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f09f-7e5f-9914-b45f22ce412c",
+            "entity_type": "computing_core__package",
+            "name": "paper-example-b-component",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing": "runtime",
+              "team.responsible": "01a15c19-6922-734d-9272-201aa27ca26f"
+            }
+          },
+          "node": {
+            "ecosystem": "generic",
+            "name": "paper-example-b-component",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f0ee-7fd2-9572-ccfa6f08a451",
+            "entity_type": "compliance_core__compliance_finding",
+            "name": "Paper example B",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "source_key": "paper-example-b",
+            "name": "Paper example B",
+            "summary": "Paper says: An unclassified asset: the paper assigns N3. This plugin has no built-in level; the run configuration decides.",
+            "description": "Worked example B of Coalfire's PAIN whitepaper (September 2026), stood up as data. Paper result: An unclassified asset: the paper assigns N3. This plugin has no built-in level; the run configuration decides.",
+            "status": "open",
+            "first_detected_at": "2026-12-11T00:00:00Z"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f271-7fdc-8d29-cfc3507e272e",
+            "entity_type": "compliance_core__compliance_vulnerability",
+            "name": "CVE-2099-9003",
+            "dimensions": {
+              "compliance": "vulnerability"
+            }
+          },
+          "node": {
+            "vuln_id": "CVE-2099-9003",
+            "aliases": [],
+            "title": "Paper example C (fictional)",
+            "description": "A fictional vulnerability that stands in for worked example C of Coalfire's PAIN whitepaper. The paper prints scores and bands and no vectors, so this vector is chosen to give the paper's numbers.",
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "cvss_version": "3.1",
+            "cvss_source": "coalfire-paper"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f2bc-7160-8a11-2f77324200ff",
+            "entity_type": "computing_core__host",
+            "name": "paper example C asset",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing.host_type": "assert"
+            }
+          },
+          "node": {
+            "stable_id": "coalfire-paper-example-c",
+            "kind": "virtual_machine",
+            "name": "paper example C asset"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f309-7f60-a9c0-63474bc0f918",
+            "entity_type": "computing_core__package",
+            "name": "paper-example-c-component",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing": "runtime",
+              "team.responsible": "01a15c19-6922-734d-9272-201aa27ca26f"
+            }
+          },
+          "node": {
+            "ecosystem": "generic",
+            "name": "paper-example-c-component",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f358-73d5-8ab1-642e84056144",
+            "entity_type": "compliance_core__compliance_finding",
+            "name": "Paper example C",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "source_key": "paper-example-c",
+            "name": "Paper example C",
+            "summary": "Paper says: Low criticality, 9.8 reduced to 8.0 and then 2.7: Minimal, N1.",
+            "description": "Worked example C of Coalfire's PAIN whitepaper (September 2026), stood up as data. Paper result: Low criticality, 9.8 reduced to 8.0 and then 2.7: Minimal, N1.",
+            "status": "open",
+            "first_detected_at": "2026-12-11T00:00:00Z"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f4dd-75d9-95fd-ccd2cd91b7ab",
+            "entity_type": "coalfire_vdr__coalfire_criticality",
+            "name": "low criticality: example-c",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-c",
+            "level": "low",
+            "basis": "Example C: a low-criticality asset."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f57c-7d28-90d1-1c2811c29a08",
+            "entity_type": "coalfire_vdr__environmental_metrics",
+            "name": "Environmental metrics: example-c",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-c",
+            "metrics": "CR:L/IR:L/AR:L/MAV:L/MPR:H/MC:L/MI:L/MA:L",
+            "rationale": "Example C: the paper's reduction of 9.8 to 8.0 and then to 2.7."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f616-7a5c-9ee2-43fdf8aaeac3",
+            "entity_type": "compliance_core__compliance_vulnerability",
+            "name": "CVE-2099-9004",
+            "dimensions": {
+              "compliance": "vulnerability"
+            }
+          },
+          "node": {
+            "vuln_id": "CVE-2099-9004",
+            "aliases": [],
+            "title": "Paper example D (fictional)",
+            "description": "A fictional vulnerability that stands in for worked example D of Coalfire's PAIN whitepaper. The paper prints scores and bands and no vectors, so this vector is chosen to give the paper's numbers.",
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+            "cvss_version": "3.1",
+            "cvss_source": "coalfire-paper"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f665-7681-9514-80be9eeb3429",
+            "entity_type": "computing_core__host",
+            "name": "paper example D asset",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing.host_type": "assert"
+            }
+          },
+          "node": {
+            "stable_id": "coalfire-paper-example-d",
+            "kind": "virtual_machine",
+            "name": "paper example D asset"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f6b2-7be2-9678-3d8e08e4bfe3",
+            "entity_type": "computing_core__package",
+            "name": "paper-example-d-component",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing": "runtime",
+              "team.responsible": "01a15c19-6922-734d-9272-201aa27ca26f"
+            }
+          },
+          "node": {
+            "ecosystem": "generic",
+            "name": "paper-example-d-component",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f702-74a3-a33a-584e24488eef",
+            "entity_type": "compliance_core__compliance_finding",
+            "name": "Paper example D",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "source_key": "paper-example-d",
+            "name": "Paper example D",
+            "summary": "Paper says: Moderate criticality, Medium band: Narrow, N2.",
+            "description": "Worked example D of Coalfire's PAIN whitepaper (September 2026), stood up as data. Paper result: Moderate criticality, Medium band: Narrow, N2.",
+            "status": "open",
+            "first_detected_at": "2026-12-11T00:00:00Z"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f88e-7713-b873-b4f9a6d4b76b",
+            "entity_type": "coalfire_vdr__coalfire_criticality",
+            "name": "moderate criticality: example-d",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-d",
+            "level": "moderate",
+            "basis": "Example D: a moderate-criticality asset."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f92c-7b20-bdc3-aa6a62172770",
+            "entity_type": "coalfire_vdr__environmental_metrics",
+            "name": "Environmental metrics: example-d",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-d",
+            "metrics": "CR:M",
+            "rationale": "Example D: the confidentiality requirement stated as Medium, which leaves the score in the Medium band."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f9cc-7514-9b36-105c6609ab81",
+            "entity_type": "compliance_core__compliance_vulnerability",
+            "name": "CVE-2099-9005",
+            "dimensions": {
+              "compliance": "vulnerability"
+            }
+          },
+          "node": {
+            "vuln_id": "CVE-2099-9005",
+            "aliases": [],
+            "title": "Paper example D, reclassified (fictional)",
+            "description": "A fictional vulnerability that stands in for worked example D, reclassified of Coalfire's PAIN whitepaper. The paper prints scores and bands and no vectors, so this vector is chosen to give the paper's numbers.",
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+            "cvss_version": "3.1",
+            "cvss_source": "coalfire-paper"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fa1c-7a0c-9bc6-c3e2c4d77e78",
+            "entity_type": "computing_core__host",
+            "name": "paper example D, reclassified asset",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing.host_type": "assert"
+            }
+          },
+          "node": {
+            "stable_id": "coalfire-paper-example-d-reclassified",
+            "kind": "virtual_machine",
+            "name": "paper example D, reclassified asset"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fa67-7a00-a07b-cd6092d66341",
+            "entity_type": "computing_core__package",
+            "name": "paper-example-d-reclassified-component",
+            "dimensions": {
+              "dcom": "design",
+              "tap.computing": "runtime",
+              "team.responsible": "01a15c19-6922-734d-9272-201aa27ca26f"
+            }
+          },
+          "node": {
+            "ecosystem": "generic",
+            "name": "paper-example-d-reclassified-component",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fab7-7235-acdd-c5bb3411f272",
+            "entity_type": "compliance_core__compliance_finding",
+            "name": "Paper example D, reclassified",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "source_key": "paper-example-d-reclassified",
+            "name": "Paper example D, reclassified",
+            "summary": "Paper says: Reclassified High with more than one agency: Disruptive, N4.",
+            "description": "Worked example D, reclassified of Coalfire's PAIN whitepaper (September 2026), stood up as data. Paper result: Reclassified High with more than one agency: Disruptive, N4.",
+            "status": "open",
+            "first_detected_at": "2026-12-11T00:00:00Z"
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fc41-7d43-9deb-15a70955ba6e",
+            "entity_type": "coalfire_vdr__coalfire_criticality",
+            "name": "high criticality: example-d-reclassified",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-d-reclassified",
+            "level": "high",
+            "basis": "Example D after reclassification: the same asset, now of high criticality."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fcde-7976-a9fe-d3728dfdef8f",
+            "entity_type": "coalfire_vdr__environmental_metrics",
+            "name": "Environmental metrics: example-d-reclassified",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-d-reclassified",
+            "metrics": "CR:M",
+            "rationale": "Example D after reclassification: the same metrics."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fd77-7f2f-b21b-319142c80800",
+            "entity_type": "coalfire_vdr__agency_scope",
+            "name": "Agency scope more_than_one: example-d-reclassified",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "node": {
+            "source": "coalfire-paper",
+            "stamp_key": "example-d-reclassified",
+            "scope": "more_than_one",
+            "rationale": "Example D after reclassification: more than one agency is affected."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "entity": {
+            "entity_id": "01a2686d-ecf6-7871-bf64-a87e4abb48f1",
+            "entity_type": "edge",
+            "name": "paper a asset INSTALLS_PACKAGE component",
+            "dimensions": {
+              "tap.computing": "runtime"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-ec10-7d91-bf79-8d60588b059f",
+            "to_entity_id": "01a2686d-ec5c-790a-820d-281e204bdef5",
+            "edge_type": "INSTALLS_PACKAGE__computing_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ed44-73b9-9e3b-6a518ca5dd71",
+            "entity_type": "edge",
+            "name": "paper a component CARRIES finding",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-ec5c-790a-820d-281e204bdef5",
+            "to_entity_id": "01a2686d-ecaa-7d08-a84a-fc9f1ed47e78",
+            "edge_type": "CARRIES_COMPLIANCE_FINDING__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ed94-7cbf-8206-46ac014995f7",
+            "entity_type": "edge",
+            "name": "paper a finding CONCERNS vulnerability",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-ecaa-7d08-a84a-fc9f1ed47e78",
+            "to_entity_id": "01a2686d-eba8-7a3d-973f-9fed180f7130",
+            "edge_type": "CONCERNS_COMPLIANCE_VULNERABILITY__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ede1-7748-a365-e7d80e37f176",
+            "entity_type": "edge",
+            "name": "paper a finding FOUND_ON asset",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-ecaa-7d08-a84a-fc9f1ed47e78",
+            "to_entity_id": "01a2686d-ec10-7d91-bf79-8d60588b059f",
+            "edge_type": "FOUND_ON_COMPLIANCE_TARGET__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ee7e-775d-a985-5e8ea3f98068",
+            "entity_type": "edge",
+            "name": "paper a criticality STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-ee30-7e15-9b44-5c5d98700ac0",
+            "to_entity_id": "01a2686d-ec10-7d91-bf79-8d60588b059f",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ef19-76a4-b301-344bcf51f6ee",
+            "entity_type": "edge",
+            "name": "paper a metrics STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-eecd-73b8-bdfe-968be0941a6a",
+            "to_entity_id": "01a2686d-ec10-7d91-bf79-8d60588b059f",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-efb4-7ddb-b862-4bfc92894e2c",
+            "entity_type": "edge",
+            "name": "paper a scope STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-ef67-7df3-a05d-7697a02fb1a3",
+            "to_entity_id": "01a2686d-ec10-7d91-bf79-8d60588b059f",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f13b-7e5f-bcf6-616b07b6a8e6",
+            "entity_type": "edge",
+            "name": "paper b asset INSTALLS_PACKAGE component",
+            "dimensions": {
+              "tap.computing": "runtime"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f052-7b50-93b1-983d00e30221",
+            "to_entity_id": "01a2686d-f09f-7e5f-9914-b45f22ce412c",
+            "edge_type": "INSTALLS_PACKAGE__computing_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f187-7c4a-b873-f8357106ec2f",
+            "entity_type": "edge",
+            "name": "paper b component CARRIES finding",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f09f-7e5f-9914-b45f22ce412c",
+            "to_entity_id": "01a2686d-f0ee-7fd2-9572-ccfa6f08a451",
+            "edge_type": "CARRIES_COMPLIANCE_FINDING__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f1d7-7d56-b6a2-243551209537",
+            "entity_type": "edge",
+            "name": "paper b finding CONCERNS vulnerability",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f0ee-7fd2-9572-ccfa6f08a451",
+            "to_entity_id": "01a2686d-f002-7c54-ac3f-9c7347a10caa",
+            "edge_type": "CONCERNS_COMPLIANCE_VULNERABILITY__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f224-7d51-b682-f6e639fe6602",
+            "entity_type": "edge",
+            "name": "paper b finding FOUND_ON asset",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f0ee-7fd2-9572-ccfa6f08a451",
+            "to_entity_id": "01a2686d-f052-7b50-93b1-983d00e30221",
+            "edge_type": "FOUND_ON_COMPLIANCE_TARGET__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f3a6-759d-90f8-1731bbb2d718",
+            "entity_type": "edge",
+            "name": "paper c asset INSTALLS_PACKAGE component",
+            "dimensions": {
+              "tap.computing": "runtime"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f2bc-7160-8a11-2f77324200ff",
+            "to_entity_id": "01a2686d-f309-7f60-a9c0-63474bc0f918",
+            "edge_type": "INSTALLS_PACKAGE__computing_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f3f5-76e6-9944-dc8a9034b353",
+            "entity_type": "edge",
+            "name": "paper c component CARRIES finding",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f309-7f60-a9c0-63474bc0f918",
+            "to_entity_id": "01a2686d-f358-73d5-8ab1-642e84056144",
+            "edge_type": "CARRIES_COMPLIANCE_FINDING__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f443-79cd-bed5-fc83327a8718",
+            "entity_type": "edge",
+            "name": "paper c finding CONCERNS vulnerability",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f358-73d5-8ab1-642e84056144",
+            "to_entity_id": "01a2686d-f271-7fdc-8d29-cfc3507e272e",
+            "edge_type": "CONCERNS_COMPLIANCE_VULNERABILITY__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f48f-7f19-8f36-b8613d312ecb",
+            "entity_type": "edge",
+            "name": "paper c finding FOUND_ON asset",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f358-73d5-8ab1-642e84056144",
+            "to_entity_id": "01a2686d-f2bc-7160-8a11-2f77324200ff",
+            "edge_type": "FOUND_ON_COMPLIANCE_TARGET__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f52c-72ea-88f9-b1615ac1bc26",
+            "entity_type": "edge",
+            "name": "paper c criticality STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f4dd-75d9-95fd-ccd2cd91b7ab",
+            "to_entity_id": "01a2686d-f2bc-7160-8a11-2f77324200ff",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f5c8-7792-916c-440439cb02a3",
+            "entity_type": "edge",
+            "name": "paper c metrics STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f57c-7d28-90d1-1c2811c29a08",
+            "to_entity_id": "01a2686d-f2bc-7160-8a11-2f77324200ff",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f752-7458-a14d-8d5c8e4f7e8e",
+            "entity_type": "edge",
+            "name": "paper d asset INSTALLS_PACKAGE component",
+            "dimensions": {
+              "tap.computing": "runtime"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f665-7681-9514-80be9eeb3429",
+            "to_entity_id": "01a2686d-f6b2-7be2-9678-3d8e08e4bfe3",
+            "edge_type": "INSTALLS_PACKAGE__computing_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f7a1-70d1-a910-581ac685fe7f",
+            "entity_type": "edge",
+            "name": "paper d component CARRIES finding",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f6b2-7be2-9678-3d8e08e4bfe3",
+            "to_entity_id": "01a2686d-f702-74a3-a33a-584e24488eef",
+            "edge_type": "CARRIES_COMPLIANCE_FINDING__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f7ef-71ca-b850-e63e8377897a",
+            "entity_type": "edge",
+            "name": "paper d finding CONCERNS vulnerability",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f702-74a3-a33a-584e24488eef",
+            "to_entity_id": "01a2686d-f616-7a5c-9ee2-43fdf8aaeac3",
+            "edge_type": "CONCERNS_COMPLIANCE_VULNERABILITY__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f83e-7fd0-a509-c6a8f46ef8c8",
+            "entity_type": "edge",
+            "name": "paper d finding FOUND_ON asset",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f702-74a3-a33a-584e24488eef",
+            "to_entity_id": "01a2686d-f665-7681-9514-80be9eeb3429",
+            "edge_type": "FOUND_ON_COMPLIANCE_TARGET__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f8dc-7886-b0e3-5048be8acd9d",
+            "entity_type": "edge",
+            "name": "paper d criticality STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f88e-7713-b873-b4f9a6d4b76b",
+            "to_entity_id": "01a2686d-f665-7681-9514-80be9eeb3429",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-f97a-78ee-8e6f-cee42d018687",
+            "entity_type": "edge",
+            "name": "paper d metrics STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-f92c-7b20-bdc3-aa6a62172770",
+            "to_entity_id": "01a2686d-f665-7681-9514-80be9eeb3429",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fb06-714b-9601-e8847674b0b0",
+            "entity_type": "edge",
+            "name": "paper d-reclassified asset INSTALLS_PACKAGE component",
+            "dimensions": {
+              "tap.computing": "runtime"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-fa1c-7a0c-9bc6-c3e2c4d77e78",
+            "to_entity_id": "01a2686d-fa67-7a00-a07b-cd6092d66341",
+            "edge_type": "INSTALLS_PACKAGE__computing_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fb54-726f-a2cf-c2bf55914817",
+            "entity_type": "edge",
+            "name": "paper d-reclassified component CARRIES finding",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-fa67-7a00-a07b-cd6092d66341",
+            "to_entity_id": "01a2686d-fab7-7235-acdd-c5bb3411f272",
+            "edge_type": "CARRIES_COMPLIANCE_FINDING__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fba1-772c-9239-a280291be0b3",
+            "entity_type": "edge",
+            "name": "paper d-reclassified finding CONCERNS vulnerability",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-fab7-7235-acdd-c5bb3411f272",
+            "to_entity_id": "01a2686d-f9cc-7514-9b36-105c6609ab81",
+            "edge_type": "CONCERNS_COMPLIANCE_VULNERABILITY__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fbef-7f3c-b831-affc7bf7c082",
+            "entity_type": "edge",
+            "name": "paper d-reclassified finding FOUND_ON asset",
+            "dimensions": {
+              "compliance": "finding"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-fab7-7235-acdd-c5bb3411f272",
+            "to_entity_id": "01a2686d-fa1c-7a0c-9bc6-c3e2c4d77e78",
+            "edge_type": "FOUND_ON_COMPLIANCE_TARGET__compliance_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fc90-7596-ab5b-208f3ac5f0ac",
+            "entity_type": "edge",
+            "name": "paper d-reclassified criticality STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-fc41-7d43-9deb-15a70955ba6e",
+            "to_entity_id": "01a2686d-fa1c-7a0c-9bc6-c3e2c4d77e78",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fd2b-7635-9e27-099cb3e0ed07",
+            "entity_type": "edge",
+            "name": "paper d-reclassified metrics STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-fcde-7976-a9fe-d3728dfdef8f",
+            "to_entity_id": "01a2686d-fa1c-7a0c-9bc6-c3e2c4d77e78",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fdc6-7ed1-b0cf-91682fb2830b",
+            "entity_type": "edge",
+            "name": "paper d-reclassified scope STAMPS asset",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a2686d-fd77-7f2f-b21b-319142c80800",
+            "to_entity_id": "01a2686d-fa1c-7a0c-9bc6-c3e2c4d77e78",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,875 @@
+{
+  "metadata": {
+    "grift_version": "1",
+    "spine_version": 2,
+    "type_versions": {
+      "NESTS_UNDER": 1,
+      "USES_PANEL": 1,
+      "USES_SEARCH": 1,
+      "batch": 2,
+      "page": 1,
+      "panel": 1,
+      "search": 1
+    }
+  },
+  "_reserved": {},
+  "batches": [
+    {
+      "batch_entity": {
+        "entity_id": "01a2686e-0650-7597-8a20-4d9a04f4ea6e",
+        "entity_type": "batch",
+        "name": "rampart-20x-playground coalfire page v0.1.0",
+        "dimensions": {}
+      },
+      "batch_node": {
+        "source": "tap_plugin.rampart_20x_playground.grift.coalfire-page",
+        "name": "rampart-20x-playground coalfire page v0.1.0",
+        "description": "The Coalfire page, /playground/coalfire, nested under VDR Implementations beside the StackArmor page: an introduction with the whitepaper's address, the distribution of levels, what is missing, the whitepaper's examples rated with the whitepaper's own inputs, every open exposure, the stamped assets and the method in words. Every figure is a coalfire_vdr Search run when the page loads. See specs/spec-rampart_20x_playground-coalfire.md."
+      },
+      "nodes": [
+        {
+          "entity": {
+            "entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "entity_type": "page",
+            "name": "Coalfire Method",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "Coalfire Method",
+            "slug": "/playground/coalfire",
+            "description": "Coalfire's PAIN method as it runs on this system: the whitepaper's worked examples, every open exposure rated live, and what each asset still lacks.",
+            "layout": {
+              "columns": {
+                "col-1": {
+                  "width": "12fr",
+                  "band": 1,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-intro",
+                      "height": "auto"
+                    }
+                  }
+                },
+                "col-2": {
+                  "width": "6fr",
+                  "band": 2,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-dist",
+                      "height": "auto"
+                    }
+                  }
+                },
+                "col-3": {
+                  "width": "6fr",
+                  "band": 2,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-missing",
+                      "height": "auto"
+                    }
+                  }
+                },
+                "col-4": {
+                  "width": "12fr",
+                  "band": 3,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-examples",
+                      "height": "auto"
+                    }
+                  }
+                },
+                "col-5": {
+                  "width": "12fr",
+                  "band": 4,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-findings",
+                      "height": "auto"
+                    }
+                  }
+                },
+                "col-6": {
+                  "width": "12fr",
+                  "band": 5,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-assets",
+                      "height": "auto"
+                    }
+                  }
+                },
+                "col-7": {
+                  "width": "12fr",
+                  "band": 6,
+                  "rows": {
+                    "row-1": {
+                      "panel-id": "playground-coalfire-method",
+                      "height": "auto"
+                    }
+                  }
+                }
+              }
+            },
+            "nav_weight": 15
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fe5e-7bb0-ba2a-11a3411da1b0",
+            "entity_type": "panel",
+            "name": "Coalfire's PAIN Method",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "Coalfire's PAIN Method",
+            "slug": "playground-coalfire-intro",
+            "description": "What the method is and where it comes from.",
+            "view": "tap_web/panels/text_panel.html",
+            "config": {
+              "hide_header": false,
+              "text": "FedRAMP asks a provider to rate the Potential Agency Impact (PAIN, N1 to N5) of every detected vulnerability and does not say how to get from a vulnerability on an asset to a rating. Coalfire's whitepaper supplies a method: cross the asset's criticality (low, moderate, high) with the severity band of the finding's CVSS Environmental score on that asset to get a customer effect, then combine the effect with the number of agencies affected to get the level.\nThe whitepaper: https://cdn.coalfire.com/prod/resources/Whitepapers/White-Paper-Coalfire-PAIN-Rating_2026-9-30.pdf\nEverything below is computed from this grid when the page loads, by the coalfire_vdr plugin. The playground's run configuration gives N4 to an exposure whose asset has no criticality or no Environmental metrics, and counts more than one agency when an asset states no scope."
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-feb0-763e-b333-0c93ce18bbff",
+            "entity_type": "search",
+            "name": "playground — coalfire pain by level",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — coalfire pain by level",
+            "description": "coalfire-summary, rows by N-level, under the playground's configuration.",
+            "search_type": "module",
+            "root": "node",
+            "definition": {
+              "runner_key": "tap_plugin.coalfire_vdr.searches.pain:coalfire-summary"
+            },
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "configuration_id": {
+                  "type": "string",
+                  "default": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
+                  "description": "The playground's coalfire_eval run configuration: N4 when an input is missing, more than one agency when an asset states no scope."
+                },
+                "fedramp_class": {
+                  "type": "string",
+                  "default": "c",
+                  "description": "The FedRAMP class the deadline is read for. The whitepaper assumes Class C."
+                },
+                "view": {
+                  "type": "string",
+                  "default": "by_pain"
+                }
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-fefe-7302-88d3-908f4c606845",
+            "entity_type": "search",
+            "name": "playground — coalfire missing inputs",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — coalfire missing inputs",
+            "description": "coalfire-summary, rows by which inputs are missing, under the playground's configuration.",
+            "search_type": "module",
+            "root": "node",
+            "definition": {
+              "runner_key": "tap_plugin.coalfire_vdr.searches.pain:coalfire-summary"
+            },
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "configuration_id": {
+                  "type": "string",
+                  "default": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
+                  "description": "The playground's coalfire_eval run configuration: N4 when an input is missing, more than one agency when an asset states no scope."
+                },
+                "fedramp_class": {
+                  "type": "string",
+                  "default": "c",
+                  "description": "The FedRAMP class the deadline is read for. The whitepaper assumes Class C."
+                },
+                "view": {
+                  "type": "string",
+                  "default": "by_missing"
+                }
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ff4f-7441-8b29-deea106a060a",
+            "entity_type": "search",
+            "name": "playground — coalfire paper examples",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — coalfire paper examples",
+            "description": "coalfire-pain for the whitepaper's worked examples only, rated with the whitepaper's own inputs. Shown to check the method; the playground rates at N4.",
+            "search_type": "module",
+            "root": "node",
+            "definition": {
+              "runner_key": "tap_plugin.coalfire_vdr.searches.pain:coalfire-pain"
+            },
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "configuration_id": {
+                  "type": "string",
+                  "default": "01a2686d-eb2f-770a-9929-a08463c6afd6",
+                  "description": "The whitepaper's own inputs, shown to check the method: N3 when an input is missing, one agency when an asset states no scope. The playground rates at N4."
+                },
+                "fedramp_class": {
+                  "type": "string",
+                  "default": "c",
+                  "description": "The FedRAMP class the deadline is read for. The whitepaper assumes Class C."
+                },
+                "finding_source": {
+                  "type": "string",
+                  "default": "coalfire-paper",
+                  "description": "Only the whitepaper's example findings."
+                }
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ff9f-779b-8e86-a2cc1f1c9bf8",
+            "entity_type": "search",
+            "name": "playground — coalfire findings",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — coalfire findings",
+            "description": "coalfire-pain for every open exposure, under the playground's configuration.",
+            "search_type": "module",
+            "root": "node",
+            "definition": {
+              "runner_key": "tap_plugin.coalfire_vdr.searches.pain:coalfire-pain"
+            },
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "configuration_id": {
+                  "type": "string",
+                  "default": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
+                  "description": "The playground's coalfire_eval run configuration: N4 when an input is missing, more than one agency when an asset states no scope."
+                },
+                "fedramp_class": {
+                  "type": "string",
+                  "default": "c",
+                  "description": "The FedRAMP class the deadline is read for. The whitepaper assumes Class C."
+                }
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686d-ffeb-7081-ae97-bed1b1b41d1a",
+            "entity_type": "search",
+            "name": "playground — coalfire assets",
+            "dimensions": {}
+          },
+          "node": {
+            "name": "playground — coalfire assets",
+            "description": "coalfire-assets: every stamped program, host or host group and what it still lacks.",
+            "search_type": "module",
+            "root": "node",
+            "definition": {
+              "runner_key": "tap_plugin.coalfire_vdr.searches.pain:coalfire-assets"
+            },
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "configuration_id": {
+                  "type": "string",
+                  "default": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
+                  "description": "The playground's coalfire_eval run configuration: N4 when an input is missing, more than one agency when an asset states no scope."
+                }
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-003c-7da5-a65a-2a68a5ff65c5",
+            "entity_type": "panel",
+            "name": "PAIN Distribution",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "PAIN Distribution",
+            "slug": "playground-coalfire-dist",
+            "description": "Open exposures by the level the method gives them.",
+            "view": "tap_web/panels/chart.html",
+            "config": {
+              "option": {
+                "xAxis": {
+                  "type": "category"
+                },
+                "yAxis": {
+                  "type": "value",
+                  "name": "open exposures"
+                },
+                "series": [
+                  {
+                    "type": "bar",
+                    "encode": {
+                      "x": "key",
+                      "y": "rows"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-00d8-7ec2-9c0c-5492bf0b563f",
+            "entity_type": "panel",
+            "name": "What Is Missing",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "What Is Missing",
+            "slug": "playground-coalfire-missing",
+            "description": "Open exposures by the inputs their asset lacks; none means the level came from the two tables.",
+            "view": "tap_web/panels/table_panel.html",
+            "config": {
+              "striped": true,
+              "chrome": "minimal",
+              "columns": [
+                {
+                  "field": "key",
+                  "title": "Missing input",
+                  "widthGrow": 2
+                },
+                {
+                  "field": "rows",
+                  "title": "Exposures",
+                  "align": "right",
+                  "width": 110
+                },
+                {
+                  "field": "percent",
+                  "title": "%",
+                  "align": "right",
+                  "width": 80,
+                  "empty_text": "—"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0174-733b-af4e-028b6b791c1d",
+            "entity_type": "panel",
+            "name": "The Whitepaper's Examples",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "The Whitepaper's Examples",
+            "slug": "playground-coalfire-examples",
+            "description": "The whitepaper's worked examples, rated with the whitepaper's own inputs to check the method. The playground itself rates at N4.",
+            "view": "tap_web/panels/table_panel.html",
+            "config": {
+              "striped": true,
+              "chrome": "minimal",
+              "initial_sort": [
+                {
+                  "field": "finding",
+                  "dir": "asc"
+                }
+              ],
+              "row_url_template": "/playground/coalfire/finding?finding_id={finding_id}&component_id={component_id}&owner_id={owner_id}&configuration_id={configuration_id}",
+              "columns": [
+                {
+                  "field": "finding",
+                  "title": "Example",
+                  "widthGrow": 2,
+                  "minWidth": 200
+                },
+                {
+                  "field": "pain",
+                  "title": "PAIN",
+                  "align": "center",
+                  "width": 64
+                },
+                {
+                  "field": "effect",
+                  "title": "Effect",
+                  "width": 112,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "criticality",
+                  "title": "Criticality",
+                  "width": 104,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "base_score",
+                  "title": "Base",
+                  "align": "right",
+                  "width": 64,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "environmental_score",
+                  "title": "Environmental",
+                  "align": "right",
+                  "width": 116,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "band",
+                  "title": "Band",
+                  "width": 84,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "agency_scope",
+                  "title": "Agencies",
+                  "width": 124
+                },
+                {
+                  "field": "deadline_hours",
+                  "title": "Hours",
+                  "align": "right",
+                  "width": 72,
+                  "empty_text": "—"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0213-7747-8e09-6ef031b8dbf1",
+            "entity_type": "panel",
+            "name": "Findings",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "Findings",
+            "slug": "playground-coalfire-findings",
+            "description": "Every open exposure with the level the method gives it under the playground's configuration, and the level the hourly run last stored.",
+            "view": "tap_web/panels/table_panel.html",
+            "config": {
+              "striped": true,
+              "quick_filter": true,
+              "default_page_size": 25,
+              "show_all_rows": false,
+              "initial_sort": [
+                {
+                  "field": "pain",
+                  "dir": "desc"
+                }
+              ],
+              "row_url_template": "/playground/coalfire/finding?finding_id={finding_id}&component_id={component_id}&owner_id={owner_id}&configuration_id={configuration_id}",
+              "columns": [
+                {
+                  "field": "vulnerability",
+                  "title": "Vuln ID",
+                  "width": 170
+                },
+                {
+                  "field": "component",
+                  "title": "Package",
+                  "widthGrow": 2,
+                  "minWidth": 180
+                },
+                {
+                  "field": "owner",
+                  "title": "Component",
+                  "widthGrow": 1,
+                  "minWidth": 160
+                },
+                {
+                  "field": "pain",
+                  "title": "PAIN",
+                  "align": "center",
+                  "width": 64
+                },
+                {
+                  "field": "stored_pain",
+                  "title": "Stored",
+                  "align": "center",
+                  "width": 72,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "effect",
+                  "title": "Effect",
+                  "width": 112,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "criticality",
+                  "title": "Criticality",
+                  "width": 104,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "base_score",
+                  "title": "Base",
+                  "align": "right",
+                  "width": 64,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "environmental_score",
+                  "title": "Environmental",
+                  "align": "right",
+                  "width": 116,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "band",
+                  "title": "Band",
+                  "width": 84,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "agency_scope",
+                  "title": "Agencies",
+                  "width": 124
+                },
+                {
+                  "field": "deadline_hours",
+                  "title": "Hours",
+                  "align": "right",
+                  "width": 72,
+                  "empty_text": "—"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-02ad-752c-9495-2f9c0e1e15f5",
+            "entity_type": "panel",
+            "name": "Stamped Assets",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "Stamped Assets",
+            "slug": "playground-coalfire-assets",
+            "description": "Each program, host or host group that carries a Coalfire stamp, and which of the three it still lacks.",
+            "view": "tap_web/panels/table_panel.html",
+            "config": {
+              "striped": true,
+              "chrome": "minimal",
+              "initial_sort": [
+                {
+                  "field": "asset",
+                  "dir": "asc"
+                }
+              ],
+              "columns": [
+                {
+                  "field": "asset",
+                  "title": "Asset",
+                  "widthGrow": 2,
+                  "minWidth": 200
+                },
+                {
+                  "field": "criticality",
+                  "title": "Criticality",
+                  "width": 110,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "criticality_basis",
+                  "title": "Basis",
+                  "widthGrow": 3,
+                  "empty_text": "—"
+                },
+                {
+                  "field": "agency_scope",
+                  "title": "Agencies",
+                  "width": 130,
+                  "empty_text": "—"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0345-7b3a-83a9-7cf5d82ca7fa",
+            "entity_type": "panel",
+            "name": "The Method",
+            "dimensions": {
+              "tap.graph": "web"
+            }
+          },
+          "node": {
+            "name": "The Method",
+            "slug": "playground-coalfire-method",
+            "description": "The two tables the method reads, in words.",
+            "view": "tap_web/panels/text_panel.html",
+            "config": {
+              "hide_header": false,
+              "text": "Calibration (the whitepaper's Figure 3), by criticality and the band of the Environmental score (Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 10.0):\nHigh criticality: Narrow, Disruptive, Disruptive, Debilitating.   Moderate: Minimal, Narrow, Disruptive, Disruptive.   Low: Minimal, Minimal, Narrow, Narrow.\nLevel (FedRAMP's table, the whitepaper's Figure 2): Minimal N1; Narrow N2; Disruptive N3 for one agency, N4 for more than one; Debilitating N4 for one agency, N5 for more than one.\nBoth tables are rows on this grid that a provider can read and change. The Base score never rates. The whitepaper gives N3 to an asset it cannot classify; this implementation has no built-in level, and the run configuration states one."
+            }
+          }
+        }
+      ],
+      "edges": [
+        {
+          "entity": {
+            "entity_id": "01a2686e-008b-7c9f-a8bc-10b00039424b",
+            "entity_type": "edge",
+            "name": "PAIN Distribution USES_SEARCH",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-003c-7da5-a65a-2a68a5ff65c5",
+            "to_entity_id": "01a2686d-feb0-763e-b333-0c93ce18bbff",
+            "edge_type": "USES_SEARCH",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0125-77de-a5d5-a224607e1bba",
+            "entity_type": "edge",
+            "name": "What Is Missing USES_SEARCH",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-00d8-7ec2-9c0c-5492bf0b563f",
+            "to_entity_id": "01a2686d-fefe-7302-88d3-908f4c606845",
+            "edge_type": "USES_SEARCH",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-01c3-7e4e-8d4e-2f868d6c0ec9",
+            "entity_type": "edge",
+            "name": "The Whitepaper's Examples USES_SEARCH",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0174-733b-af4e-028b6b791c1d",
+            "to_entity_id": "01a2686d-ff4f-7441-8b29-deea106a060a",
+            "edge_type": "USES_SEARCH",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0261-7470-8814-e5106d56220f",
+            "entity_type": "edge",
+            "name": "Findings USES_SEARCH",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0213-7747-8e09-6ef031b8dbf1",
+            "to_entity_id": "01a2686d-ff9f-779b-8e86-a2cc1f1c9bf8",
+            "edge_type": "USES_SEARCH",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-02f7-7a04-9b8e-dea82d387d01",
+            "entity_type": "edge",
+            "name": "Stamped Assets USES_SEARCH",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-02ad-752c-9495-2f9c0e1e15f5",
+            "to_entity_id": "01a2686d-ffeb-7081-ae97-bed1b1b41d1a",
+            "edge_type": "USES_SEARCH",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-03df-7d71-9454-b835b70ddb98",
+            "entity_type": "edge",
+            "name": "Coalfire Method page USES_PANEL playground-coalfire-intro",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "to_entity_id": "01a2686d-fe5e-7bb0-ba2a-11a3411da1b0",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-intro"
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-042e-7c9a-8a15-0c47568390fa",
+            "entity_type": "edge",
+            "name": "Coalfire Method page USES_PANEL playground-coalfire-dist",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "to_entity_id": "01a2686e-003c-7da5-a65a-2a68a5ff65c5",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-dist"
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-047e-76cd-96f2-f6eb24e5757b",
+            "entity_type": "edge",
+            "name": "Coalfire Method page USES_PANEL playground-coalfire-missing",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "to_entity_id": "01a2686e-00d8-7ec2-9c0c-5492bf0b563f",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-missing"
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-04cd-746c-8402-d88829e7f1ec",
+            "entity_type": "edge",
+            "name": "Coalfire Method page USES_PANEL playground-coalfire-examples",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "to_entity_id": "01a2686e-0174-733b-af4e-028b6b791c1d",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-examples"
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-051a-7bc0-b80b-e49106825cbb",
+            "entity_type": "edge",
+            "name": "Coalfire Method page USES_PANEL playground-coalfire-findings",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "to_entity_id": "01a2686e-0213-7747-8e09-6ef031b8dbf1",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-findings"
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0568-7b37-83c7-dec8a5b7ac0d",
+            "entity_type": "edge",
+            "name": "Coalfire Method page USES_PANEL playground-coalfire-assets",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "to_entity_id": "01a2686e-02ad-752c-9495-2f9c0e1e15f5",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-assets"
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-05b5-768a-a6c6-a5b34ad41e16",
+            "entity_type": "edge",
+            "name": "Coalfire Method page USES_PANEL playground-coalfire-method",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "to_entity_id": "01a2686e-0345-7b3a-83a9-7cf5d82ca7fa",
+            "edge_type": "USES_PANEL",
+            "properties": {
+              "hotlink": {
+                "model": "page",
+                "spec": "page-panels",
+                "value": "playground-coalfire-method"
+              }
+            }
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2686e-0602-76e9-90af-2309a0746e53",
+            "entity_type": "edge",
+            "name": "Coalfire Method page NESTS_UNDER VDR Implementations page",
+            "dimensions": {}
+          },
+          "edge": {
+            "from_entity_id": "01a2686e-0391-793c-b345-4167a5147a9a",
+            "to_entity_id": "01a1e001-4c1e-7b01-9b2d-5e0f1a2b0601",
+            "edge_type": "NESTS_UNDER",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  ]
+}

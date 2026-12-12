@@ -13,6 +13,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+from tap_plugin.rampart_20x_playground.tests._pins import assert_pinned
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 GRIFT = PACKAGE_ROOT / "grift"
@@ -275,9 +276,7 @@ class TestBootRecords:
         demo = self._record("demo")
         slugs = [p["slug"] for p in demo["install"]["plugins"]]
         assert slugs.index("fedramp_20x_vdr") < slugs.index("stackarmor_vdr")
-        entry = next(p for p in demo["install"]["plugins"] if p["slug"] == "stackarmor_vdr")["source"]
-        assert entry["type"] == "git" and entry["rev"] == "v0.9.1" and "credential" not in entry
-        assert re.fullmatch(r"[0-9a-f]{40}", entry["commit"])
+        assert_pinned(demo, "stackarmor_vdr")
         vdr = next(p for p in demo["install"]["plugins"] if p["slug"] == "fedramp_20x_vdr")["source"]["rev"]
         assert tuple(int(x) for x in vdr[1:].split(".")) >= (0, 1, 2)
         steps = [s["plugin"] for s in demo["population"]["steps"] if "plugin" in s]  # seed steps; a collector step has a key
@@ -293,5 +292,6 @@ class TestBootRecords:
         # schedule, whose configuration only the demo and codespace records declare (vuln_mosaic is not installed here);
         # and the VDR Exposures and StackArmor evaluation schedules, which follow the vuln_mosaic schedule (demo and
         # codespace only: this record runs no collector, and stackarmor_vdr is not installed here)
-        assert bundles == [b for b in manifest["grift"] if b not in ("pain", "stackarmor_examples", "stackarmor_page", "stackarmor_finding_page", "vdr_implementations", "vdr_max_nav", "vuln_mosaic_schedule", "vdr_exposures_schedule", "stackarmor_eval_schedule")]
+        assert bundles == [b for b in manifest["grift"] if b not in ("pain", "stackarmor_examples", "stackarmor_page", "stackarmor_finding_page", "vdr_implementations", "vdr_max_nav", "vuln_mosaic_schedule", "vdr_exposures_schedule", "stackarmor_eval_schedule",
+                                                                 "coalfire_examples", "coalfire_page", "coalfire_finding_page", "coalfire_eval_schedule")]
         assert "stackarmor_vdr" not in {d["slug"] for d in manifest["depends_on"]}
