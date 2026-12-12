@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.9.4](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.3...v0.9.4) (2026-12-12)
+
+
+### Features
+
+* show Coalfire's PAIN method beside StackArmor's ([1d80c60](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/1d80c60391d4ee19ff932fb6a953d913a1d33cba))
+* show Coalfire's PAIN method beside StackArmor's ([4897425](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/489742571936fc98b7409890d47bed07cd3a5b16))
+
+
+### Bug Fixes
+
+* pin fedramp_20x_vdr v0.5.12 so the demo record boots beside fedramp_20x_ksi ([7f8d4dd](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/7f8d4ddedb3827865049129e0e68e8ada0a26b1e))
+* the pin check names the origin and covers every plugin in every record ([549e0fd](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/549e0fd4887691f953ac7e29cdcfa02527769db4))
+
 ## [0.9.3](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.2...v0.9.3) (2026-12-08)
 
 
