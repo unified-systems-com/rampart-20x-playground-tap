@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.9.4"  # x-release-please-version
+plugin_version = "0.9.5"  # x-release-please-version
 requires_tap = ">=0.7.1"  # the fleet floor (tap#1760): the boot records carry the declared identity block (tap#1759), and every release they install (identity_core 0.2.1, administrivia 0.4.2, dcom 0.2.1, computing_core 0.13.1, aws_core 0.10.5, git_core 0.2.1, compliance_core 0.9.3, sigstore_core 0.7.0, github_core 0.15.5, fedramp_20x_ksi 0.5.9, fedramp_20x_vdr 0.5.2, stackarmor_vdr 0.9.1, vuln_mosaic 0.11.1) requires tap 0.7.1; 0.6.4 brought the run report (tap#1447), and 0.6.0 reset every migration chain (none here) and refuses GRIFT headers below the record floors (spine 2, batch 2). This plugin ships no migrations and no collectors.
 slug = "rampart_20x_playground"
 name = "TAP Rampart 20x Playground"
@@ -63,6 +63,8 @@ vdr_implementations = "grift/vdr-implementations.grift.json"
 # none of these. The examples come first (the page's Searches name their finding source), and the page nests under the
 # VDR Implementations page, so it is seeded after that.
 coalfire_examples = "grift/coalfire-examples.grift.json"
+# Sample stamps on three assets of the mock inventory, so the page shows the method's range (the owner, 2026-12-12).
+coalfire_sample_stamps = "grift/coalfire-sample-stamps.grift.json"
 coalfire_page = "grift/coalfire-page.grift.json"
 coalfire_finding_page = "grift/coalfire-finding-page.grift.json"
 # The hourly Coalfire evaluation Schedule (minute 20). It targets the coalfire_eval configuration the demo and codespace
@@ -89,12 +91,12 @@ stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "0dd006df1eb4f32e5fd87925fe725cde89c9ac8c92c29bf46f31366799e5670b"
+sha256 = "f347d70d26ab8ac788503ba7d56307c510333e57417973ff13cc4cf589db1b65"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "d8d36a70c250677d6eb85e425b71b7faf1f86d04d4a6002b5689984125fb9529"
+sha256 = "511944663931efba3a930bad42e07d244720acd4329adb8142dc9a617cda1637"
 
 [[boot.records]]
 name = "ci"

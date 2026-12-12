@@ -1,0 +1,231 @@
+{
+  "metadata": {
+    "grift_version": "1",
+    "spine_version": 2,
+    "type_versions": {
+      "STAMPS_HOST__coalfire_vdr": 1,
+      "STAMPS_PROGRAM__coalfire_vdr": 1,
+      "batch": 2,
+      "coalfire_vdr__coalfire_criticality": 1,
+      "coalfire_vdr__environmental_metrics": 1
+    }
+  },
+  "_reserved": {},
+  "batches": [
+    {
+      "batch_entity": {
+        "entity_id": "01a268ba-6eb5-75dc-8140-6d1ca35c0642",
+        "entity_type": "batch",
+        "name": "rampart-20x-playground coalfire sample stamps v0.1.0",
+        "dimensions": {}
+      },
+      "batch_node": {
+        "source": "tap_plugin.rampart_20x_playground.grift.coalfire-sample-stamps",
+        "name": "rampart-20x-playground coalfire sample stamps v0.1.0",
+        "description": "Sample Coalfire stamps on three assets of the mock inventory (the web image, the tap-web program and a second web task), so the Coalfire page shows the method's range and not only the fallback level. Each carries a criticality and a set of Environmental metrics; none states an agency scope, so the playground's configuration (more than one agency) applies. Every basis and rationale begins 'Sample data'. They are designed data (dcom: design), not a provider's judgment. See specs/spec-rampart_20x_playground-coalfire.md."
+      },
+      "nodes": [
+        {
+          "entity": {
+            "entity_id": "01a268ba-6a32-78f4-8642-ce5012b0efb2",
+            "entity_type": "coalfire_vdr__coalfire_criticality",
+            "name": "moderate criticality: web-image",
+            "dimensions": {
+              "fedramp.rule": "vdr",
+              "dcom": "design"
+            }
+          },
+          "node": {
+            "source": "playground-sample",
+            "stamp_key": "web-image",
+            "level": "moderate",
+            "basis": "Sample data: the image every web task runs. Customers reach the service through it, and a fault in it degrades the service without stopping it."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6ad3-7915-9fdf-d0bd1885bc30",
+            "entity_type": "coalfire_vdr__environmental_metrics",
+            "name": "Environmental metrics: web-image",
+            "dimensions": {
+              "fedramp.rule": "vdr",
+              "dcom": "design"
+            }
+          },
+          "node": {
+            "source": "playground-sample",
+            "stamp_key": "web-image",
+            "metrics": "CR:H/IR:M/AR:M",
+            "rationale": "Sample data: the image handles customer data in transit, so confidentiality is rated High; integrity and availability are Medium."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6b76-7651-ad47-acccc0837240",
+            "entity_type": "coalfire_vdr__coalfire_criticality",
+            "name": "high criticality: tap-web",
+            "dimensions": {
+              "fedramp.rule": "vdr",
+              "dcom": "design"
+            }
+          },
+          "node": {
+            "source": "playground-sample",
+            "stamp_key": "tap-web",
+            "level": "high",
+            "basis": "Sample data: the customer-facing web application; agencies depend on it directly."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6c20-7a0a-accd-f21bfff89cc1",
+            "entity_type": "coalfire_vdr__environmental_metrics",
+            "name": "Environmental metrics: tap-web",
+            "dimensions": {
+              "fedramp.rule": "vdr",
+              "dcom": "design"
+            }
+          },
+          "node": {
+            "source": "playground-sample",
+            "stamp_key": "tap-web",
+            "metrics": "CR:H/IR:H/AR:H",
+            "rationale": "Sample data: the application reads and writes customer data and must stay up, so all three requirements are High."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6cc2-767b-8d80-ee32096e2e36",
+            "entity_type": "coalfire_vdr__coalfire_criticality",
+            "name": "moderate criticality: tap-web-task-b",
+            "dimensions": {
+              "fedramp.rule": "vdr",
+              "dcom": "design"
+            }
+          },
+          "node": {
+            "source": "playground-sample",
+            "stamp_key": "tap-web-task-b",
+            "level": "moderate",
+            "basis": "Sample data: a second web task that serves the same customers as the first; a fault in it degrades the service without stopping it."
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6d6a-7db8-865a-4edbe245c7f9",
+            "entity_type": "coalfire_vdr__environmental_metrics",
+            "name": "Environmental metrics: tap-web-task-b",
+            "dimensions": {
+              "fedramp.rule": "vdr",
+              "dcom": "design"
+            }
+          },
+          "node": {
+            "source": "playground-sample",
+            "stamp_key": "tap-web-task-b",
+            "metrics": "CR:M/IR:M/AR:M",
+            "rationale": "Sample data: the task carries the same data as any web task; the three requirements are stated as Medium."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "entity": {
+            "entity_id": "01a268ba-6a82-7cb3-83b7-9abb5b5bad2c",
+            "entity_type": "edge",
+            "name": "sample coalfire_criticality STAMPS git-serious web image",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a268ba-6a32-78f4-8642-ce5012b0efb2",
+            "to_entity_id": "01a13c38-4f5e-735c-9cf2-1f159f4282b6",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6b26-7609-b53b-0d022a71efd6",
+            "entity_type": "edge",
+            "name": "sample environmental_metrics STAMPS git-serious web image",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a268ba-6ad3-7915-9fdf-d0bd1885bc30",
+            "to_entity_id": "01a13c38-4f5e-735c-9cf2-1f159f4282b6",
+            "edge_type": "STAMPS_HOST__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6bc9-73f8-a6bf-263814d21572",
+            "entity_type": "edge",
+            "name": "sample coalfire_criticality STAMPS tap-web",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a268ba-6b76-7651-ad47-acccc0837240",
+            "to_entity_id": "01a13be3-0373-7afc-8d07-441072bee2eb",
+            "edge_type": "STAMPS_PROGRAM__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6c70-7bd7-9d52-84f37d1f09a8",
+            "entity_type": "edge",
+            "name": "sample environmental_metrics STAMPS tap-web",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a268ba-6c20-7a0a-accd-f21bfff89cc1",
+            "to_entity_id": "01a13be3-0373-7afc-8d07-441072bee2eb",
+            "edge_type": "STAMPS_PROGRAM__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6d18-7d14-91de-0d4e157a3f84",
+            "entity_type": "edge",
+            "name": "sample coalfire_criticality STAMPS tap-web (web task b)",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a268ba-6cc2-767b-8d80-ee32096e2e36",
+            "to_entity_id": "01a1c453-b1c0-7baf-989a-834ff276c1b9",
+            "edge_type": "STAMPS_PROGRAM__coalfire_vdr",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a268ba-6dbd-7778-b1eb-9c5454e8853a",
+            "entity_type": "edge",
+            "name": "sample environmental_metrics STAMPS tap-web (web task b)",
+            "dimensions": {
+              "fedramp.rule": "vdr"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a268ba-6d6a-7db8-865a-4edbe245c7f9",
+            "to_entity_id": "01a1c453-b1c0-7baf-989a-834ff276c1b9",
+            "edge_type": "STAMPS_PROGRAM__coalfire_vdr",
+            "properties": {}
+          }
+        }
+      ]
+    }
+  ]
+}
