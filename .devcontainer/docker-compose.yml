@@ -51,6 +51,10 @@ services:
       # declare them "state", so from tap 0.7.1 a boot without this volume stops (req-tap-plugin-datadir-mount-gate-1).
       # Set both or neither: one without the other aborts the boot.
       - plugin_data:/var/lib/tap/plugin-data
+      # Core's file store root (TAP_FILES_ROOT below). fedramp_20x_vdr 0.5.5 and later keep the VDR report documents
+      # there and declare the store required, so a boot without it stops. Its own volume, never the plugin data one.
+      # Set both or neither.
+      - files:/var/lib/tap/files
       # The Codespace's name, forwarding domain and user, written by postStartCommand on every start
       # (codespace-identity.sh) and read by the entrypoint at TAP_CODESPACE_IDENTITY. initializeCommand creates it
       # empty; gitignored.
@@ -74,6 +78,7 @@ services:
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
       TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data
+      TAP_FILES_ROOT: /var/lib/tap/files
       # Required by tap's initializer (tap#1486): the Codespace's owner is the first admin, so no link is printed. An
       # owner that does not resolve stops the start rather than falling back to a link.
       TAP_FIRST_ADMIN_LINK: owner
@@ -105,3 +110,4 @@ volumes:
   postgres_data:
   installation:
   plugin_data:
+  files:

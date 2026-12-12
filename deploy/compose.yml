@@ -41,6 +41,10 @@ services:
       # Core's plugin data root (TAP_PLUGIN_DATA_ROOT below): vuln_mosaic keeps its stores there as "state", so a boot
       # without it stops. Set both or neither.
       - plugin_data:/var/lib/tap/plugin-data
+      # Core's file store root (TAP_FILES_ROOT below). fedramp_20x_vdr 0.5.5 and later keep the VDR report documents
+      # there and declare the store required, so a boot without it stops. Its own volume, never the plugin data one.
+      # Set both or neither.
+      - files:/var/lib/tap/files
     tmpfs:
       - /run/tap-gunicorn:size=4m,mode=1777
       # The staged queue start's stage-3 flag (tap#1488); the entrypoint refuses to start without it.
@@ -54,6 +58,7 @@ services:
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
       TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data
+      TAP_FILES_ROOT: /var/lib/tap/files
       # Required by tap's initializer (tap#1486): print the one-time first-admin link to the log at first start.
       TAP_FIRST_ADMIN_LINK: print
       TAP_BASE_URL: http://localhost:${PORT:-8000}
@@ -69,3 +74,4 @@ volumes:
   db: {}
   installation: {}
   plugin_data: {}
+  files: {}
