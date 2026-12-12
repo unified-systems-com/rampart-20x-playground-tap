@@ -12,8 +12,8 @@
 name: rampart-20x-playground
 services:
   db:
-    # tap v0.4.9 (the same digest as v0.4.5 through v0.4.8), by digest; it moves with the tap release `web` is built on.
-    image: ghcr.io/unified-systems-com/tap-db@sha256:05104ed673d061e4e167d86e201275194f4b5934bf90eeeb7a5f8373029fd427
+    # tap v0.7.1 (`tap-db:0.7.1`), by digest; it moves with the tap release `web` is built on.
+    image: ghcr.io/unified-systems-com/tap-db@sha256:2660e9ce7e67f9b41f92077e0acd19d903ec7ef8ca5d07eecf829089be5f5ea1
     command: [postgres, -c, max_connections=150, -c, max_locks_per_transaction=512]
     environment:
       POSTGRES_DB: tap
@@ -28,7 +28,7 @@ services:
       retries: 30
   web:
     # The playground's product image, the same digest as .devcontainer/docker-compose.yml.
-    image: ghcr.io/unified-systems-com/rampart-20x-playground-web@sha256:d3646b656369e4a5a19b24934844afe4b46d9af82c5f94b103e6d1159e075fcc
+    image: ghcr.io/unified-systems-com/rampart-20x-playground-web@sha256:4ac51faef90f16953e11bf6c32840218b4c20663ad98bed0df2c45d0906eb3d8
     depends_on:
       db:
         condition: service_healthy
