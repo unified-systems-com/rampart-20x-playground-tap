@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.7](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.6...v0.9.7) (2026-12-13)
+
+
+### Bug Fixes
+
+* a Codespace visitor is sent to the Ports panel first and told to come back after GitHub ([6d937d9](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/6d937d9d211c9c6e66381ac48a8fe24a5ee4590a))
+* a Codespace visitor is sent to the Ports panel first and told to come back after GitHub ([837933c](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/837933c5bcf9911cd55cd3a7d9b8c617a413af7f))
+
 ## [0.9.6](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.5...v0.9.6) (2026-12-13)
 
 
