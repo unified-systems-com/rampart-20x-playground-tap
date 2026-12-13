@@ -3,6 +3,7 @@
 # It waits for the site to answer on port 8000 and prints its forwarded address. It runs no boot and changes nothing
 # (req-rampart-20x-playground-codespaces-14).
 echo 'Starting the 20x Playground. A new Codespace takes about eight minutes. This terminal prints the link when the site is ready.'
+echo 'You can also open the Ports panel and choose the globe icon beside "Rampart 20x Playground".'
 # Ready means the site answers without an error status (--fail): it answers a signed-out request with a redirect to the
 # sign-in page, and binds port 8000 only after the boot has finished. The limit is a wall-clock deadline, so stalled
 # requests cannot stretch it.
@@ -15,10 +16,24 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
     fi
     sleep 5
 done
+# The address comes from the identity file postStartCommand writes, read after the wait: a prebuilt Codespace's
+# container was created before the Codespace had a name, so its environment holds an empty CODESPACE_NAME
+# (Issue# 197 - rampart-20x-playground-tap). The environment is used only when the file does not hold the key.
+identity="${TAP_CODESPACE_IDENTITY:-/run/tap-codespace-identity.env}"
+_key() { sed -n "s/^$1=\(.*\)\$/\1/p" "$identity" 2>/dev/null | tail -1; }
+name="$(_key CODESPACE_NAME)"
+domain="$(_key GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN)"
+[ -n "$name" ] || name="${CODESPACE_NAME:-}"
+[ -n "$domain" ] || domain="${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-}"
 echo
 if [ "$ready" -eq 1 ]; then
-    echo "The 20x Playground is ready: https://$CODESPACE_NAME-8000.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN"
-    echo 'Open that link, then sign in with the GitHub account that opened this Codespace.'
+    if [ -n "$name" ] && [ -n "$domain" ]; then
+        echo "The 20x Playground is ready: https://$name-8000.$domain"
+    else
+        echo 'The 20x Playground is ready: open the Ports panel and choose the globe icon beside "Rampart 20x Playground".'
+    fi
+    echo 'Sign in with the GitHub account that opened this Codespace: choose "Get my code" and enter the code on GitHub.'
+    echo 'When GitHub says the device is connected, come back to the playground tab. It signs you in by itself.'
 else
     echo 'The site did not start within 20 minutes. Please report it: https://github.com/unified-systems-com/rampart-20x-playground-tap/issues'
 fi
