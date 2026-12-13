@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.6](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.5...v0.9.6) (2026-12-13)
+
+
+### Bug Fixes
+
+* a prebuilt Codespace looks its owner up at api.github.com, not at the prebuild's address ([21091b0](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/21091b041a53af52fb5b2e99ad56f1bcfb472658))
+* a prebuilt Codespace looks its owner up at api.github.com, not at the prebuild's address ([c1310d6](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/c1310d68628eee7ab753d60df68921af27446efe))
+
 ## [0.9.5](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.4...v0.9.5) (2026-12-12)
 
 
