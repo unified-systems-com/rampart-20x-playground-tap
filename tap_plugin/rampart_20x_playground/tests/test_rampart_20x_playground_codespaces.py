@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess  # nosec B404
 import tomllib
@@ -238,16 +239,50 @@ def test_the_visitor_is_told_where_the_site_is() -> None:
     assert dev["customizations"]["vscode"]["settings"]["workbench.startupEditor"] == "readme"
     assert [p.name for p in (DEVCONTAINER / "welcome").iterdir()] == ["README.md"]
     welcome = (DEVCONTAINER / "welcome" / "README.md").read_text(encoding="utf-8")
-    assert "not the playground" in welcome and "The 20x Playground is ready:" in welcome and "Ports" in welcome
+    assert "not the playground" in welcome and "The 20x Playground is ready:" in welcome
+    # The Ports panel comes first: it needs nothing printed, and it is what worked on 2026-12-13 (Issue# 197).
+    assert welcome.index("**Ports** panel") < welcome.index("**Terminal** panel")
+    assert "go back to the playground tab" in welcome
     # The terminal runs a mounted script (a short command line, since the terminal echoes it) that waits and prints the link.
     assert dev["postAttachCommand"] == "sh /opt/playground/site-ready.sh"
     assert "./site-ready.sh:/opt/playground/site-ready.sh:ro" in compose
     script = (DEVCONTAINER / "site-ready.sh").read_text(encoding="utf-8")
     assert "http://127.0.0.1:8000/" in script  # waits for the site itself, inside the container
-    assert "The 20x Playground is ready: https://$CODESPACE_NAME-8000.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN" in script
+    assert "The 20x Playground is ready: https://$name-8000.$domain" in script
     assert "manage.py" not in script  # a message, not a second boot (req-rampart-20x-playground-codespaces-7)
     maintainer = json.loads((DEVCONTAINER / "maintainer" / "devcontainer.json").read_text(encoding="utf-8"))
     assert "postAttachCommand" not in maintainer and maintainer["workspaceFolder"] == "/workspace"
+
+
+def _site_ready(tmp_path: Path, identity: str, env: dict[str, str]) -> str:
+    """Run site-ready.sh with a `curl` that answers at once, and return what it prints."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "curl").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    (bin_dir / "curl").chmod(0o755)
+    identity_file = tmp_path / "identity.env"
+    identity_file.write_text(identity, encoding="utf-8")
+    run_env = {"PATH": f"{bin_dir}:{os.environ['PATH']}", "TAP_CODESPACE_IDENTITY": str(identity_file), **env}
+    done = subprocess.run(  # nosec B603
+        ["/bin/sh", str(DEVCONTAINER / "site-ready.sh")], env=run_env, capture_output=True, text=True, timeout=30, check=True
+    )
+    return done.stdout
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-14")
+def test_the_printed_address_is_the_identity_files_not_the_prebuilds(tmp_path: Path) -> None:
+    """A prebuilt Codespace's container has an empty CODESPACE_NAME in its environment; the identity file has the name."""
+    identity = "CODESPACE_NAME=quiet-fig-abc123\nGITHUB_CODESPACES_PORT_FORWARDING_DOMAIN=app.github.dev\nGITHUB_USER=someone\n"
+    out = _site_ready(tmp_path, identity, {"CODESPACE_NAME": "", "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN": "stale.example"})
+    assert "The 20x Playground is ready: https://quiet-fig-abc123-8000.app.github.dev\n" in out
+    assert "Ports panel" in out and "come back to the playground tab" in out
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-14")
+def test_with_no_name_anywhere_the_terminal_points_at_the_ports_panel(tmp_path: Path) -> None:
+    out = _site_ready(tmp_path, "", {})
+    assert "https://-8000." not in out
+    assert 'The 20x Playground is ready: open the Ports panel and choose the globe icon beside "Rampart 20x Playground".' in out
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     try_it = readme.split("## Try it", 1)[1].split("\n## ", 1)[0]
     assert "not the playground" in try_it and "The 20x Playground is ready:" in try_it and "Ports panel" in try_it

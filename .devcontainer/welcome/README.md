@@ -6,17 +6,18 @@ This Codespace is running your own private copy of the 20x Playground.
 
 ## Open The Playground
 
-1. Watch the **Terminal** panel below this page. When the site is ready it prints `The 20x Playground is ready:` and a link.
-2. Open that link.
-3. Sign in with the GitHub account that opened this Codespace: choose **Get my code**, then enter the code on GitHub.
+1. Open the **Ports** panel, in the row of tabs below this page, next to the Terminal.
+2. Choose the globe icon beside **Rampart 20x Playground**. The site opens in a new browser tab. Before the site has started, that address shows an error; wait a minute and reload.
+3. Choose **Get my code**, then **Open GitHub to enter it**, and enter the code. Use the GitHub account that opened this Codespace.
+4. When GitHub says the device is connected, **go back to the playground tab**. It signs you in by itself within a few seconds; you can close the GitHub tab.
 
 The playground pages are under `/playground`.
 
-## Another Way In
+## The Terminal Says When It Is Ready
 
-Open the **Ports** panel, next to the Terminal, and choose the globe icon beside **Rampart 20x Playground**. Before the site has started, that address shows an error; wait and try again.
+The **Terminal** panel prints `The 20x Playground is ready:` and the site's link once the site answers. If you see no such line, use the Ports panel as above.
 
 ## If The Site Does Not Start
 
-If the Terminal has printed no link after 20 minutes, please report it at
+If the site still shows an error 20 minutes after the Codespace opened, please report it at
 <https://github.com/unified-systems-com/rampart-20x-playground-tap/issues>.
