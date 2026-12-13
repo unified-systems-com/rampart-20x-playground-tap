@@ -175,6 +175,25 @@ def test_the_writable_paths_the_entrypoint_needs_are_provided() -> None:
         assert f"{var}:" in compose
 
 
+#: The keys `web` may take from the environment compose was run in. In a prebuilt Codespace that is the prebuild's
+#: environment, so each must be one the start corrects: the three the identity file replaces, and CODESPACES, which
+#: Codespaces sets itself.
+CORRECTED_AT_START = {"CODESPACES", "CODESPACE_NAME", "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "GITHUB_USER"}
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-18")
+def test_nothing_web_reads_at_start_is_left_at_the_prebuilds_value() -> None:
+    """Seen 2026-12-13: `web` kept the prebuild's internal GITHUB_API_URL, the owner never resolved and the start stopped."""
+    compose = _compose()
+    assert re.search(r"^\s+GITHUB_API_URL: https://api\.github\.com$", compose, flags=re.M)
+    lines = [line for line in compose.splitlines() if not line.lstrip().startswith("#")]
+    taken = {name for line in lines for name in re.findall(r"\$\{([A-Z0-9_]+)", line)}
+    assert taken == CORRECTED_AT_START
+    # The identity file carries exactly the three, so a fourth key taken from the environment would stay stale.
+    script = (DEVCONTAINER / "codespace-identity.sh").read_text(encoding="utf-8")
+    assert set(re.findall(r"_key ([A-Z_]+)", script)) == CORRECTED_AT_START - {"CODESPACES"}
+
+
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-7")
 def test_the_collector_runs_when_the_workers_start_and_nothing_boots_twice() -> None:
     assert _record()["population"]["on_failure"] == "continue"

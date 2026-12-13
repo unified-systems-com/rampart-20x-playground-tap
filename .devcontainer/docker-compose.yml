@@ -96,7 +96,11 @@ services:
       CODESPACE_NAME: "${CODESPACE_NAME:-}"
       GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN: "${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-}"
       GITHUB_USER: "${GITHUB_USER:-}"
-      GITHUB_API_URL: "${GITHUB_API_URL:-}"
+      # Where the entrypoint looks up the owner's numeric id. Stated here, never taken from the environment: a prebuilt
+      # Codespace's `web` was created during the prebuild, whose GITHUB_API_URL is an internal address that does not
+      # answer from a Codespace, and the identity file does not carry this key. With it the owner never resolved and
+      # the start stopped (req-rampart-20x-playground-codespaces-18).
+      GITHUB_API_URL: https://api.github.com
       # A prebuilt Codespace's `web` was created with no name and is only restarted on resume, so the entrypoint
       # waits up to TAP_CODESPACE_NAME_WAIT (180 s) for postStartCommand to write the name here, and takes the three
       # values from this file over the environment above (tap v0.4.5, req-tap-serving-codespace-9).
