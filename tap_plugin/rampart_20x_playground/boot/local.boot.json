@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "profile_kind": "deploy",
+  "identity": {
+    "grid_id": "mint",
+    "secret_key": "mint",
+    "note": "The published product image, in a Codespace (.devcontainer/docker-compose.yml) or from deploy/compose.yml: the initializer mints the grid id and secret key on the first start and keeps them in the installation volume (TAP_INSTALLATION_DIR), and neither compose file sets TAP_GRID_ID or SECRET_KEY, so 'environment' would have nothing to read (tap#1731)."
+  },
+  "description": "rampart_20x_playground local record: the codespace record's plugins, population and sign-in, plus the MCP plugin switched on, for the stack someone runs on their own machine from deploy/compose.yml. The installation mints the agent sign-in server's signing key on its first start, so nothing is placed by hand. A Codespace does not boot this record: MCP is not shipped there (Issue# 200 - rampart-20x-playground-tap).",
+  "auth": {
+    "description": "One provider, device flow, admitting exactly one account. The redirect flow cannot serve this deployment at all \u2014 a Codespace's hostname is generated per instance, so a callback URL would need wildcard matching against a GitHub-owned domain shared with every Codespace user (GitHub advises against it) AND a client_secret shipped in a public template, where it is not a secret. Device flow has no callback and needs no secret, so the only credential here is a PUBLIC client_id that may be committed. KNOWN GAP, recorded rather than papered over: this admits the owner but grants them no ROLE. `initial_admins` / `initial_grants` are keyed on a VERIFIED EMAIL, and nothing can know the visitor's address in advance \u2014 the Codespace token is repository-scoped, so `/user` may not be readable and the public `/users/<login>` returns an email only when the visitor has published one. Deriving it would therefore fail silently for most people. Observed live 2026-09-21: an admitted account got 403 on `/` with its session cookie and 302 without, i.e. authenticated with no role. The right fix is a grant keyed on the same numeric identity `owner_only` already matches, which is a code change and its own issue \u2014 not an email guess wired in here. `allow_admin_lockout` is true for that reason: with no resolvable admin address, the last-admin invariant would otherwise abort the boot of a demo that is working as designed.",
+    "providers": [
+      {
+        "id": "demo-github",
+        "type": "github_oauth",
+        "display_name": "GitHub",
+        "description": "GitHub OAuth App Ov23ctxWGaTmdJUM6ItQ (\"20x Playground\", owned by the unified-systems-com organization, Device Flow enabled), so the consent screen and the device page name the playground. The client_id is PUBLIC by design and carries no secret \u2014 see the auth section description. ExternalIdentity is keyed on the NUMERIC subject. The device-code endpoint answered for this id on 2026-11-13; a sign-in with it in a real Codespace is not yet confirmed.",
+        "device_flow": true,
+        "client_id": "Ov23ctxWGaTmdJUM6ItQ",
+        "owner_only": true,
+        "auto_provision": true,
+        "critical_for_boot": false
+      }
+    ],
+    "local_password_enabled": false,
+    "allow_admin_lockout": true,
+    "agent_oauth": {
+      "description": "TAP's own sign-in server for agents, on, so an MCP client can get a token for /api/mcp/ (unified-systems-com/rampart-20x-playground-tap#200). TAP's documented lifetimes: one hour for an access token, thirty days for a refresh token. The signing key is the one this installation mints for itself (the secrets section).",
+      "enabled": true,
+      "access_token_lifetime_seconds": 3600,
+      "refresh_token_lifetime_seconds": 2592000,
+      "signing_key_secret": "agent-oauth"
+    }
+  },
+  "secrets": [
+    {
+      "scope": "auth",
+      "key": "agent-oauth",
+      "kind": "oidc_signing_key",
+      "note": "The agent sign-in server's RSA signing key, made by this installation on its first start and kept in the installation volume (req-tap-bake-minted-secrets). Nothing is placed by hand and the value is in no record, image or prebuild. It lives as long as the volume: delete the volume and clients sign in again.",
+      "source": "mint"
+    }
+  ],
+  "install": {
+    "plugins": [
+      {
+        "slug": "identity_core",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/identity-core-tap",
+          "rev": "v0.2.1",
+          "commit": "c9ff3babf2f1d5dcb5bc5aa0d477540580589ef8"
+        }
+      },
+      {
+        "slug": "administrivia",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/administrivia-tap",
+          "rev": "v0.4.2",
+          "commit": "130e4fddfac417843860c3ff3850cc20ad07bc06"
+        }
+      },
+      {
+        "slug": "dcom",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/dcom-tap",
+          "rev": "v0.2.1",
+          "commit": "3e81744a4e1c91cf4627cb4b37a8c233d671e848"
+        }
+      },
+      {
+        "slug": "computing_core",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/computing-core-tap",
+          "rev": "v0.14.2",
+          "commit": "1aa82e77ce2a1f74caac903698c519799b4e1732"
+        },
+        "note": "Installed before aws_core and github_core: aws_core 0.10.5 and github_core 0.15.5 both require computing-core-tap >=0.13.1,<0.14, and each entry is installed on its own."
+      },
+      {
+        "slug": "aws_core",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/aws-core-tap",
+          "rev": "v0.10.9",
+          "commit": "3d365df3c7c7786092030a77fa3e79071cefe43b"
+        },
+        "note": "From 0.10.4 the boto3 collector is configurable and aws_core's run_configuration bundle deletes the old not-configurable configuration; this record runs no aws_core collector, seeds no aws_core configuration and does not seed that bundle."
+      },
+      {
+        "slug": "git_core",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/git-core-tap",
+          "rev": "v0.2.1",
+          "commit": "fffdfbaaaa0776b2d0471867471b3563d9f59eba"
+        }
+      },
+      {
+        "slug": "compliance_core",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/compliance-core-tap",
+          "rev": "v0.9.6",
+          "commit": "22bdf8c1af9339df14bfa6417ea8ae77f05217d0"
+        }
+      },
+      {
+        "slug": "sigstore_core",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/sigstore-core-tap",
+          "rev": "v0.7.0",
+          "commit": "44fdadd5d8e8348a8d3c85ab49c3497c05539f30"
+        },
+        "note": "Installed after identity_core and before github_core: sigstore_core 0.7.0 requires identity-core-tap >=0.2.1, github_core 0.15.5 requires sigstore-core-tap >=0.7.0,<0.8, and each entry is installed on its own, so a sibling it requires must already be present."
+      },
+      {
+        "slug": "github_core",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/github-core-tap",
+          "rev": "v0.15.6",
+          "commit": "faec9aa7f5a95f4d36c6966740848af4630eeaa1"
+        },
+        "note": "Installed after identity_core, computing_core, git_core, compliance_core and sigstore_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.15.5 requires identity-core-tap, git-core-tap, compliance-core-tap, computing-core-tap and sigstore-core-tap). From 0.15.3 both collectors are configurable and its seeds delete the old not-configurable configurations; this record runs no github_core collector and seeds no github_core configuration."
+      },
+      {
+        "slug": "fedramp_20x_ksi",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/fedramp-20x-ksi-tap",
+          "rev": "v0.5.9",
+          "commit": "4071583ed062ec27cd2de7d97638889a0b144a36"
+        }
+      },
+      {
+        "slug": "fedramp_20x_vdr",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
+          "rev": "v0.5.12",
+          "commit": "4c9d803a9d91b56ec74fc43b873914d2e9955f00"
+        },
+        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-\u2026-9ce290fb5872 and 01a222e8-\u2026-9ce12412daaf), which 0.5.2 still seeds."
+      },
+      {
+        "slug": "stackarmor_vdr",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/stackarmor-vdr-tap",
+          "rev": "v0.9.7",
+          "commit": "4e904645cd7f311ef827f2f6fa2ecbb29fef5313"
+        },
+        "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr (it requires fedramp-20x-vdr-tap >=0.5.2,<0.6), computing_core and compliance_core; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
+      },
+      {
+        "slug": "coalfire_vdr",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/coalfire-vdr-tap",
+          "rev": "v0.1.1",
+          "commit": "1c5e936b7fe8a8d35604005d42ce170f04f15892"
+        },
+        "note": "Coalfire's PAIN rating method for FedRAMP VDR, beside the stackArmor method. Installed after fedramp_20x_vdr, computing_core and compliance_core, which it requires (fedramp-20x-vdr-tap >=0.5.7,<0.6). A public repository: no install credential."
+      },
+      {
+        "slug": "vuln_mosaic",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/vuln-mosaic-tap",
+          "rev": "v0.14.0",
+          "commit": "14fdd83414291aaca4a3fbc391dbf2b74458a6ec"
+        },
+        "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them. From 0.11.0 it keeps its stores in core's plugin data directory, declared durability \"state\", so the stack needs a plugin data volume at TAP_PLUGIN_DATA_ROOT (core's development compose has one; this repository's two compose files declare one)."
+      },
+      {
+        "slug": "mcp",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/mcp-tap",
+          "rev": "v0.1.2",
+          "commit": "aff748e08ff4193b5c9ea0c09bd789b23638c3ef"
+        },
+        "note": "The MCP plugin (slug mcp): the route /api/mcp/, which carries TAP's read tools to an agent signed in through TAP's own sign-in server. A leaf plugin on core only, from a public repository: no install credential. Installing it serves nothing: the codespace record switches the route on (its ai, auth.agent_oauth, secrets, api and configurations sections), and the demo record does not, because its identity comes from the environment, no initializer runs, and it cannot mint the sign-in server's signing key (unified-systems-com/rampart-20x-playground-tap#200)."
+      },
+      {
+        "slug": "rampart_20x",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/rampart-20x-tap",
+          "rev": "v0.2.1",
+          "commit": "bfbb22fb65ccf782c710ad3e3a2de917d17628d4"
+        },
+        "note": "Pinned by its release tag v0.2.1 (commit bfbb22f), its release on the TAP 0.7.1 floor (tap#1760)."
+      },
+      {
+        "slug": "rampart_20x_playground",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/rampart-20x-playground-tap",
+          "rev": "v0.9.5",
+          "commit": "e5547c14b0953ad8575d8df863cb3e14e812b5c4"
+        },
+        "note": "Self entry: pinned to its own release v0.9.5 by tag and by commit, like every other plugin. The commit is the release commit, the one that set the version and that the tag v0.9.5 is cut on; this record names it from the commit after, because a record cannot carry the commit that introduces it. The record reaches the Codespace by a mount from the workspace, not from the installed package; a release moves both fields."
+      }
+    ]
+  },
+  "population": {
+    "on_failure": "continue",
+    "steps": [
+      {
+        "type": "seed-plugin",
+        "plugin": "administrivia",
+        "enabled": true,
+        "note": "TAP admin pages and grid landing."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "dcom",
+        "enabled": true,
+        "note": "The dcom axis, so the `design` dimension node exists for seeded entities to carry."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "aws_core",
+        "bundle": "dimension",
+        "enabled": true,
+        "note": "aws_core's vocabulary dimension nodes only; its pages and region seed arrive when a page mounts them."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "computing_core",
+        "bundle": "dimension",
+        "enabled": true,
+        "note": "computing_core's vocabulary dimension nodes only."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "fedramp_20x_ksi",
+        "bundle": "dimension",
+        "enabled": true,
+        "note": "fedramp_20x_ksi's vocabulary dimension nodes only; its KSI seed and pages stay out until a page needs them, and its hourly schedule is the next step."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "fedramp_20x_ksi",
+        "bundle": "run_configuration",
+        "enabled": true,
+        "note": "The KSI catalog collector's one not-configurable run configuration, which ksi_schedule's Schedule targets (req-tap-cares-runconfig-seed-guard-3: a profile that seeds a schedule seeds its configuration too)."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "fedramp_20x_ksi",
+        "bundle": "ksi_schedule",
+        "enabled": true,
+        "note": "fedramp_20x_ksi's hourly KSI catalog Schedule (minute 17); the collector's only egress is raw.githubusercontent.com and it needs no credential."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "fedramp_20x_vdr",
+        "enabled": true,
+        "note": "The 53 timeframe rows the PAIN deadline reads."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "stackarmor_vdr",
+        "enabled": true,
+        "note": "Own GRIFT: the sixteen archetypes the program stamps point at."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "coalfire_vdr",
+        "enabled": true,
+        "note": "Own GRIFT: the calibration cells and the effect-level rows the Coalfire rating reads."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "rampart_20x_playground",
+        "enabled": true,
+        "note": "This plugin's own bundles: keystone and dimensions. Last, so every dimension it references already exists."
+      },
+      {
+        "type": "fire-collector",
+        "key": "fedramp_20x_vdr:vdr_exposures",
+        "configuration": "01a2282e-be66-76e7-a86e-938abc79e0cb",
+        "enabled": true,
+        "run_mode": "full",
+        "note": "Derives the open VDR exposures from the playground's seeded findings and their reach, once, before the VDR max and StackArmor evaluators read them; without it both find 0 open exposures. The configuration is the exposures collector's not-configurable one, which fedramp_20x_vdr's run_configuration bundle seeds (the bare fedramp_20x_vdr step above). The vdr_exposures_schedule bundle runs it hourly at minute 50."
+      },
+      {
+        "type": "fire-collector",
+        "key": "fedramp_20x_vdr:vdr_max",
+        "enabled": true,
+        "run_mode": "full",
+        "note": "Gives every open vulnerability-linked finding its all-null VDR max evaluation, once, after the playground's findings are seeded, so the VDR max page has evaluations to show. tap starts the queue workers before this boot (since v0.4.1), so the step finishes inside it."
+      },
+      {
+        "type": "fire-collector",
+        "key": "stackarmor_vdr:stackarmor_eval",
+        "configuration": "01a22858-762f-7149-aab4-9e27434921ba",
+        "enabled": true,
+        "run_mode": "full",
+        "note": "Scores every open VDR exposure with the stackArmor method, once, after the VDR max evaluations, with the configuration this record declares below. The stackarmor_eval_schedule bundle runs it hourly at minute 10."
+      }
+    ]
+  },
+  "web": {
+    "landing_entity_id": "01a13b2c-82d6-73d2-baa8-17415ac66a72",
+    "landing_slug": "/playground",
+    "branding": {
+      "name": "20x Playground"
+    }
+  },
+  "ai": {
+    "description": "The agent tool bounds /api/mcp/ needs before it can be switched on; nothing defaults them. The owner's choice for the playground (2026-12-13, \"d yes\"): the values tap's dev profile uses.",
+    "bounds": {
+      "requests_per_window": 60,
+      "window_seconds": 60,
+      "concurrent_calls": 4,
+      "statement_timeout_ms": 30000
+    }
+  },
+  "api": {
+    "routes": [
+      "mcp"
+    ]
+  },
+  "configurations": [
+    {
+      "entity_id": "01a22858-762f-7149-aab4-9e27434921ba",
+      "collector": "stackarmor_vdr:stackarmor_eval",
+      "name": "StackArmor VDR evaluations",
+      "description": "The memo's governed parameters, every value stated.",
+      "settings": {
+        "impact_weights": {
+          "none": 0,
+          "low": 0.22,
+          "high": 0.56
+        },
+        "requirement_weights": {
+          "low": 0.5,
+          "medium": 1.0,
+          "high": 1.5
+        },
+        "u1": 0.28,
+        "u2": 0.56,
+        "theta3": 0.933,
+        "epss_irv": 0.2,
+        "epss_non_irv": 0.55,
+        "multi_agency": 1,
+        "fedramp_class": "d"
+      },
+      "enabled": true,
+      "note": "stackarmor_vdr's stackarmor_eval method writer is configurable, so no plugin seed creates it (req-tap-cares-runconfig-seed-guard-2): this entry does, with every governed value stated (the StackArmor memo's parameters, as sent by the regscale session 2026-11-29). No secret: the method reads only the grid."
+    },
+    {
+      "entity_id": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
+      "action": "coalfire_vdr:coalfire_eval",
+      "name": "Coalfire VDR evaluations",
+      "description": "The playground's settings for Coalfire's method: an exposure the method cannot rate is N4, and an asset that states no agency scope counts as more than one agency.",
+      "settings": {
+        "default_n_rating": "N4",
+        "unstated_agency_scope": "more_than_one"
+      },
+      "enabled": true,
+      "note": "coalfire_vdr's coalfire_eval action is configurable, so no plugin seed creates its configuration: this entry does. N4 is the owner's choice for the playground (2026-12-11): the whitepaper's N3 fits an effect on one agency, and no offering here is single-tenant. The coalfire_eval_schedule bundle runs it hourly at minute 20, and the Coalfire page's Searches read it. No secret: the action reads only the grid."
+    },
+    {
+      "entity_id": "01a2686d-eb2f-770a-9929-a08463c6afd6",
+      "action": "coalfire_vdr:coalfire_eval",
+      "name": "Coalfire whitepaper inputs (not for use)",
+      "description": "The whitepaper's own inputs, shown to check the method against the whitepaper's worked examples: N3 when an input is missing, one agency when an asset states no scope. Not a setting to rate with; the playground rates at N4.",
+      "settings": {
+        "default_n_rating": "N3",
+        "unstated_agency_scope": "one"
+      },
+      "enabled": true,
+      "note": "Read only by the Coalfire page's examples table, which computes on read. It is never scheduled and never run, so no stored evaluation carries it and the last-run-wins rule never mixes it with the playground's configuration."
+    },
+    {
+      "entity_id": "01a23a6c-42ca-7ffe-9b3e-396ab3d7d64c",
+      "collector": "vuln_mosaic:refresh",
+      "name": "Vuln Mosaic refresh",
+      "description": "The hourly refresh of the local public vulnerability data (CVE records, CISA KEV, EPSS). It overwrites no CVSS source: only empty CVSS fields are filled, the behaviour vuln_mosaic had before its refresh became configurable.",
+      "enabled": true,
+      "settings": {
+        "cvss_overwrite_sources": [],
+        "cvss_source_precedence": [
+          "CNA"
+        ],
+        "csaf_vex_max_concurrent_requests": 4
+      },
+      "note": "vuln_mosaic 0.9.0 made its refresh configurable and stopped seeding a configuration and a schedule (README, Configuring the refresh). `[]` is the fill-only behaviour the README names as the old one. The playground's vuln_mosaic_schedule bundle (hourly, minute 41) targets this entity_id; it was minted once for this record and never changes. No secret: the refresh fetches public data only."
+    },
+    {
+      "entity_id": "01a27501-bca2-7aac-bf5b-8c6fb0f8ad9e",
+      "receiver": "mcp",
+      "name": "MCP route",
+      "description": "What /api/mcp/ serves: every read tool the MCP plugin carries, and no browser origin.",
+      "settings": {
+        "tools": [
+          "grid.schema.describe",
+          "grid.query.help",
+          "grid.query",
+          "grid.search.list",
+          "grid.search.describe",
+          "grid.search.run",
+          "grid.history.timeline",
+          "cares.run.inspect",
+          "plugins.list",
+          "health.report"
+        ],
+        "allowed_origins": []
+      },
+      "enabled": true,
+      "note": "The mcp receiver's settings (req-mcp-configuration). All ten tools are read-only; health.report also needs an admin. An agent's client is registered with one scope per capability the tools declare (README, Connect an MCP client). The entity_id was minted once for this record and never changes."
+    }
+  ]
+}

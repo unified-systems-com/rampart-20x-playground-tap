@@ -1,23 +1,28 @@
-# Publish the playground's product image (spec-rampart_20x_playground-codespaces.md,
-# req-rampart-20x-playground-codespaces-16): tap-web with the `codespace` record's whole environment
-# baked in, so a Codespace or a local compose run installs nothing at start.
+# Publish the playground's product images (spec-rampart_20x_playground-codespaces.md,
+# req-rampart-20x-playground-codespaces-16 and -19): tap-web with one record's whole environment
+# baked in, so a start installs nothing. Two images, because a product image carries one record and
+# refuses any other: `codespace` for a Codespace, and `local` (the same plus the MCP plugin) for the
+# stack on someone's own machine. MCP is not shipped in the Codespace (owner, 2026-12-14).
 #
 # A THIN CALLER. Building, verifying the base, pushing per architecture, tagging and attesting all
 # live in core's reusable `bake-product-image.yml` (tap req-tap-bake-product-image,
 # req-tap-bake-attest); this file names the record, the profile, the base and the package.
 #
-# It runs on a push to the default branch that changes the record or this file, and by hand. Never
+# It runs on a push to the default branch that changes either record or this file, and by hand. A
+# job whose inputs did not change names the tag it already published (the tag is derived from the
+# base, the profile and the record's bytes). Never
 # on a pull request: the called workflow refuses anything but the default branch, because a PR's
 # record would otherwise be baked and published with write tokens.
 #
-# Moving to a newer tap: change the `uses:` commit and `tap-web` digest together, to the same
-# release (`docker buildx imagetools inspect ghcr.io/unified-systems-com/tap-web:<version>`).
+# Moving to a newer tap: change the `uses:` commit and `tap-web` digest together, in both jobs, to
+# the same release (`docker buildx imagetools inspect ghcr.io/unified-systems-com/tap-web:<version>`).
 name: publish-image
 on:
   push:
     branches: [main]
     paths:
       - tap_plugin/rampart_20x_playground/boot/codespace.boot.json
+      - tap_plugin/rampart_20x_playground/boot/local.boot.json
       - .github/workflows/publish-image.yml
   workflow_dispatch:
 permissions:
@@ -45,3 +50,23 @@ jobs:
       # tap v0.7.1, by digest (docker buildx imagetools inspect ghcr.io/unified-systems-com/tap-web:0.7.1)
       tap-web: ghcr.io/unified-systems-com/tap-web@sha256:deb9d568fcdf04965e60241217dd50d50efd5dffda41e0394531b94ea507f9a9
       image: ghcr.io/unified-systems-com/rampart-20x-playground-web
+  product-image-local:
+    # The called workflow refuses any ref but the default branch; this says so here as well, so a
+    # dispatch from another branch skips before anything is granted.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    # The same tap release as the job above. The local record needs the first release that carries minted
+    # secrets, boot-declared API routes and the agent sign-in settings (tap#1903).
+    uses: unified-systems-com/tap/.github/workflows/bake-product-image.yml@9556e3670b1bc90351bae0b89fd4bb5f6fc2e831
+    # REQUIRED on this job: a called workflow's jobs get no more than the caller grants.
+    # `packages: write` pushes the image; `id-token` and `attestations` sign its provenance.
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    with:
+      record: tap_plugin/rampart_20x_playground/boot/local.boot.json
+      profile: local
+      # tap v0.7.1, by digest (docker buildx imagetools inspect ghcr.io/unified-systems-com/tap-web:0.7.1)
+      tap-web: ghcr.io/unified-systems-com/tap-web@sha256:deb9d568fcdf04965e60241217dd50d50efd5dffda41e0394531b94ea507f9a9
+      image: ghcr.io/unified-systems-com/rampart-20x-playground-web-local

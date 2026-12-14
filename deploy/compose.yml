@@ -7,9 +7,6 @@
 # register a passkey. The site is at http://localhost:8000 (PORT=... changes it). Why each line is here is in
 # specs/spec-rampart_20x_playground-codespaces.md (req-rampart-20x-playground-codespaces-17).
 #
-# The record this image carries serves MCP at /api/mcp/ from the first start (README, Connect an AI agent over MCP):
-# the installation mints the sign-in server's signing key into the `installation` volume, so nothing is placed by hand.
-#
 # The database password below is a bootstrap value: on the first start tap's initializer mints this installation's
 # own secret key, database passwords and grid id into the `installation` volume and re-keys the database away from it.
 name: rampart-20x-playground

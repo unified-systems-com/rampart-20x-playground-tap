@@ -91,12 +91,17 @@ stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "83d3535428124ea2f3446bc684d366d4aab16451a3763093401d5ee8cd73a8da"
+sha256 = "5f25ae3ca73835a993df1cf895663bdb3eaf20cc4592b35c4284f689bf94de52"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "0e069109688dc646fa53ed4a3728b03788ab9a877c99749960e09f716809e8cf"
+sha256 = "1d363b2acaa53f627ea600f0094f5ddc557ecac89281fb44c914def5b2cdabb3"
+
+[[boot.records]]
+name = "local"
+description = "The record the stack on someone's own machine boots (deploy/compose.yml): the codespace record plus the MCP plugin, its route switched on, and TAP's agent sign-in server with a signing key the installation mints."
+sha256 = "e83e38583d29336cfc7935108f78cf9afa56131efaddd49cf2bbdb56a8b3f44e"
 
 [[boot.records]]
 name = "ci"

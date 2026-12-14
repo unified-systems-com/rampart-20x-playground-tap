@@ -17,10 +17,6 @@ The playground pages are under `/playground`.
 
 The **Terminal** panel prints `The 20x Playground is ready:` and the site's link once the site answers. If you see no such line, use the Ports panel as above.
 
-## Connecting An AI Agent
-
-MCP isn't supported in the Codespace yet; use the local compose stack. The steps are in the repository's README, under "Connect an AI agent over MCP".
-
 ## If The Site Does Not Start
 
 If the site still shows an error 20 minutes after the Codespace opened, please report it at
