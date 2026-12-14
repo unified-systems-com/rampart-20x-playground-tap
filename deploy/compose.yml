@@ -7,6 +7,9 @@
 # register a passkey. The site is at http://localhost:8000 (PORT=... changes it). Why each line is here is in
 # specs/spec-rampart_20x_playground-codespaces.md (req-rampart-20x-playground-codespaces-17).
 #
+# The record this image carries serves MCP at /api/mcp/ from the first start (README, Connect an AI agent over MCP):
+# the installation mints the sign-in server's signing key into the `installation` volume, so nothing is placed by hand.
+#
 # The database password below is a bootstrap value: on the first start tap's initializer mints this installation's
 # own secret key, database passwords and grid id into the `installation` volume and re-keys the database away from it.
 name: rampart-20x-playground
@@ -27,8 +30,8 @@ services:
       timeout: 5s
       retries: 30
   web:
-    # The playground's product image, the same digest as .devcontainer/docker-compose.yml.
-    image: ghcr.io/unified-systems-com/rampart-20x-playground-web@sha256:4ac51faef90f16953e11bf6c32840218b4c20663ad98bed0df2c45d0906eb3d8
+    # The playground's `local` product image: the Codespace's record plus the MCP plugin, baked by publish-image.yml.
+    image: ghcr.io/unified-systems-com/rampart-20x-playground-web-local@sha256:FILL-IN-AFTER-THE-FIRST-PUBLISH
     depends_on:
       db:
         condition: service_healthy
@@ -69,7 +72,7 @@ services:
       ALLOWED_HOSTS: localhost,127.0.0.1
       TAP_SERVE_PROFILE: development
       DEBUG: "false"
-      TAP_BOOT_PROFILE: codespace
+      TAP_BOOT_PROFILE: local
       TAP_BOOT_INSTALL__SNAPSHOT_BEFORE_MIGRATE: "false"
       TAP_BOOT_INSTALL__SCHEMA_FROM_MODELS: "true"
 volumes:

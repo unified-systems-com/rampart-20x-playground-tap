@@ -48,14 +48,14 @@ VISITOR_IDENTITY = "sh /opt/playground/codespace-identity.sh /run/tap-codespace-
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-1")
-@pytest.mark.parametrize("read", [_compose, _deploy], ids=["codespace", "deploy"])
-def test_published_images_only(read) -> None:
+@pytest.mark.parametrize(("read", "package"), [(_compose, "rampart-20x-playground-web"), (_deploy, "rampart-20x-playground-web-local")], ids=["codespace", "deploy"])
+def test_published_images_only(read, package) -> None:
     compose = read()
     images = _images(compose)
     # Immutable: a digest and nothing else (a tag is movable, and tag@digest does not parse in Codespaces).
     assert len(images) == 2, images
     assert re.fullmatch(r"ghcr\.io/unified-systems-com/tap-db@sha256:[0-9a-f]{64}", images[0]), images
-    assert re.fullmatch(r"ghcr\.io/unified-systems-com/rampart-20x-playground-web@sha256:[0-9a-f]{64}", images[1]), images
+    assert re.fullmatch(rf"ghcr\.io/unified-systems-com/{package}@sha256:[0-9a-f]{{64}}", images[1]), images
     assert not re.search(r"^\s+build:", compose, flags=re.M)
     assert not re.search(r"-\s*\.\.?/?:/app\b|:/app\s*$", compose, flags=re.M)  # no checkout mounted over /app
     # A product image refuses to start under a mount over the environment it ships.
@@ -63,8 +63,9 @@ def test_published_images_only(read) -> None:
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-1")
-def test_both_compose_files_pin_the_same_images() -> None:
-    assert _images(_compose()) == _images(_deploy())
+def test_both_compose_files_pin_the_same_database_image() -> None:
+    # The web images differ: a product image carries one record, and only the local one ships MCP (-19).
+    assert _images(_compose())[0] == _images(_deploy())[0]
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-2")
@@ -80,7 +81,7 @@ def test_the_record_ships_with_its_digest_and_is_baked_and_selected() -> None:
     compose, deploy = _compose(), _deploy()
     assert "codespace.boot.json" not in compose and "codespace.boot.json" not in deploy
     assert re.search(r"TAP_CODESPACE_BOOT_PROFILE:\s*codespace\b", compose) and re.search(r"TAP_BOOT_PROFILE:\s*codespace\b", compose)
-    assert re.search(r"TAP_BOOT_PROFILE:\s*codespace\b", deploy)
+    assert re.search(r"TAP_BOOT_PROFILE:\s*local\b", deploy)
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-3")
@@ -459,3 +460,15 @@ def test_the_local_record_ships_with_its_digest_and_is_baked_to_its_own_image() 
     # A change to a record publishes that record's image and not the other's.
     assert "boot/local.boot.json" in local_on and "publish-image-local.yml" in local_on and "boot/local.boot.json" not in codespace_on
     assert "boot/codespace.boot.json" in codespace_on and "boot/codespace.boot.json" not in local_on
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
+def test_the_docs_give_the_one_command_and_say_where_mcp_is_not_supported() -> None:
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    welcome = (DEVCONTAINER / "welcome" / "README.md").read_text(encoding="utf-8")
+    sentence = "MCP isn't supported in the Codespace yet; use the local compose stack."
+    assert sentence in readme and sentence in welcome
+    assert "manage.py register_oauth_client" in readme and "http://localhost:8000/api/mcp/" in readme
+    # Every capability the listed tools declare is a scope of the documented client.
+    for scope in ("grid.read", "grid.discover", "grid.read_history", "plugins.read", "health.read"):
+        assert f"--scope {scope}" in readme
