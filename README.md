@@ -31,6 +31,23 @@ docker compose -f compose.yml logs -f web      # wait for the admin enrolment li
 
 The first start takes about two minutes once the images are downloaded. It prints one admin enrolment link; open it to register a passkey, then sign in at http://localhost:8000. The link is printed once and expires in an hour. `docker compose -f compose.yml down` stops it and keeps the data; add `-v` to delete it.
 
+**Connect an AI agent over MCP.** The stack on your own machine serves TAP's read tools to an agent over the Model Context Protocol at `http://localhost:8000/api/mcp/`. It is on from the first start, and the agent signs in through TAP as you. MCP isn't supported in the Codespace yet; use the local compose stack. Register your client once; the command prints a client id:
+
+```
+docker compose -f compose.yml exec web /app/.venv/bin/python manage.py register_oauth_client \
+  --name "Claude Code" \
+  --redirect-uri http://localhost:8765/callback --redirect-uri http://127.0.0.1:8765/callback \
+  --scope grid.read --scope grid.discover --scope grid.read_history --scope plugins.read --scope health.read
+```
+
+Then add the server to the client. For Claude Code:
+
+```
+claude mcp add --transport http --client-id <client id> --callback-port 8765 playground http://localhost:8000/api/mcp/
+```
+
+The client opens a browser to sign in with your passkey and asks you to approve what it may read. The tools only read. If you changed `PORT`, use it in the address; 8765 is the port the client listens on for the sign-in answer, and any free port works if you use the same one in both commands.
+
 To learn more or to talk about applying this to your own VDR work, write to [george@criticalsec.com](mailto:george@criticalsec.com).
 
 ## What this is
@@ -104,6 +121,7 @@ This repository is a data-only instance plugin, `rampart_20x_playground`. It shi
 | `stackarmor_vdr` | The stackArmor method and the finding walk-through |
 | `fedramp_20x_ksi` | The Key Security Indicator catalogue (KSI pages are later work) |
 | `vuln_mosaic` | Public vulnerability data: CVSS, KEV, EPSS |
+| `mcp` | The MCP route at `/api/mcp/`, which carries TAP's read tools to an agent that signed in through TAP |
 
 Pages are panels that read Searches, which are graph queries or small Python runners. Nothing the pages show is stored as a verdict: PAIN levels, clocks and coverage are computed from the graph when a page loads. Hourly jobs record coverage snapshots, refresh the KSI catalogue, refresh public vulnerability data, derive the VDR exposures and evaluate them (VDR MAX and StackArmor).
 

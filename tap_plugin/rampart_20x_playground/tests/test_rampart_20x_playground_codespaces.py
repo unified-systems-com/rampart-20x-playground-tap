@@ -338,3 +338,42 @@ def test_the_playground_runs_locally_from_one_file() -> None:
     assert re.search(r"^\s+TAP_BASE_URL: http://localhost:\$\{PORT:-8000\}$", deploy, flags=re.M)
     assert re.search(r"/app/logs:[^\n]*mode=1777", deploy) and "uid=" not in deploy
     assert "CODESPACE" not in deploy  # not a Codespace: the initializer's road, not the derivation
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
+def test_the_codespace_record_switches_mcp_on_with_nothing_placed_by_hand() -> None:
+    from ._pins import assert_pinned, entry_of
+
+    record = _record()
+    assert_pinned(record, "mcp")
+    slugs = [p["slug"] for p in record["install"]["plugins"]]
+    assert slugs.index("mcp") < slugs.index("rampart_20x_playground")
+    assert set(record["ai"]["bounds"]) == {
+        "requests_per_window", "window_seconds", "concurrent_calls", "statement_timeout_ms",
+    }
+    server = record["auth"]["agent_oauth"]
+    assert server["enabled"] is True
+    assert server["access_token_lifetime_seconds"] > 0 and server["refresh_token_lifetime_seconds"] > 0
+    # The key is the installation's own: minted, so no record, image or person holds it.
+    (key,) = [s for s in record["secrets"] if s["kind"] == "oidc_signing_key"]
+    assert (key["scope"], key["key"], key["source"]) == ("auth", server["signing_key_secret"], "mint")
+    assert record["identity"] == {**record["identity"], "grid_id": "mint", "secret_key": "mint"}
+    (route,) = [c for c in record["configurations"] if c.get("receiver") == "mcp"]
+    assert route["enabled"] is True and route["settings"]["tools"] and route["settings"]["allowed_origins"] == []
+    assert record["api"] == {"routes": ["mcp"]}
+    # The demo record cannot mint (its identity is the environment's), so it installs and stops there.
+    demo = _demo()
+    assert entry_of(demo, "mcp") == entry_of(record, "mcp")
+    assert not {"ai", "api", "secrets"} & set(demo) and "auth" not in demo
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
+def test_the_docs_give_the_one_command_and_say_where_mcp_is_not_supported() -> None:
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    welcome = (DEVCONTAINER / "welcome" / "README.md").read_text(encoding="utf-8")
+    sentence = "MCP isn't supported in the Codespace yet; use the local compose stack."
+    assert sentence in readme and sentence in welcome
+    assert "manage.py register_oauth_client" in readme and "http://localhost:8000/api/mcp/" in readme
+    # Every capability the listed tools declare is a scope of the documented client.
+    for scope in ("grid.read", "grid.discover", "grid.read_history", "plugins.read", "health.read"):
+        assert f"--scope {scope}" in readme

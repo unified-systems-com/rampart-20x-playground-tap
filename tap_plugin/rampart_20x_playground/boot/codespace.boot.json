@@ -8,13 +8,13 @@
   },
   "description": "rampart_20x_playground Codespaces record: the demo record's plugins and population, booted by a GitHub Codespace launched from this repository. profile_kind is deploy, not dev_local: the instance is served on a forwarded hostname and the dev passkey replay does not apply. Sign-in is GitHub device flow admitting only the account that opened the Codespace (owner_only), the auth section tap's own codespace_demo profile uses. Every plugin is pinned as in the demo record, from public repositories; the hourly jobs need outbound network access. The deployment is a mock-up and the vulnerabilities are real.",
   "auth": {
-    "description": "One provider, device flow, admitting exactly one account. The redirect flow cannot serve this deployment at all — a Codespace's hostname is generated per instance, so a callback URL would need wildcard matching against a GitHub-owned domain shared with every Codespace user (GitHub advises against it) AND a client_secret shipped in a public template, where it is not a secret. Device flow has no callback and needs no secret, so the only credential here is a PUBLIC client_id that may be committed. KNOWN GAP, recorded rather than papered over: this admits the owner but grants them no ROLE. `initial_admins` / `initial_grants` are keyed on a VERIFIED EMAIL, and nothing can know the visitor's address in advance — the Codespace token is repository-scoped, so `/user` may not be readable and the public `/users/<login>` returns an email only when the visitor has published one. Deriving it would therefore fail silently for most people. Observed live 2026-09-21: an admitted account got 403 on `/` with its session cookie and 302 without, i.e. authenticated with no role. The right fix is a grant keyed on the same numeric identity `owner_only` already matches, which is a code change and its own issue — not an email guess wired in here. `allow_admin_lockout` is true for that reason: with no resolvable admin address, the last-admin invariant would otherwise abort the boot of a demo that is working as designed.",
+    "description": "One provider, device flow, admitting exactly one account. The redirect flow cannot serve this deployment at all \u2014 a Codespace's hostname is generated per instance, so a callback URL would need wildcard matching against a GitHub-owned domain shared with every Codespace user (GitHub advises against it) AND a client_secret shipped in a public template, where it is not a secret. Device flow has no callback and needs no secret, so the only credential here is a PUBLIC client_id that may be committed. KNOWN GAP, recorded rather than papered over: this admits the owner but grants them no ROLE. `initial_admins` / `initial_grants` are keyed on a VERIFIED EMAIL, and nothing can know the visitor's address in advance \u2014 the Codespace token is repository-scoped, so `/user` may not be readable and the public `/users/<login>` returns an email only when the visitor has published one. Deriving it would therefore fail silently for most people. Observed live 2026-09-21: an admitted account got 403 on `/` with its session cookie and 302 without, i.e. authenticated with no role. The right fix is a grant keyed on the same numeric identity `owner_only` already matches, which is a code change and its own issue \u2014 not an email guess wired in here. `allow_admin_lockout` is true for that reason: with no resolvable admin address, the last-admin invariant would otherwise abort the boot of a demo that is working as designed.",
     "providers": [
       {
         "id": "demo-github",
         "type": "github_oauth",
         "display_name": "GitHub",
-        "description": "GitHub OAuth App Ov23ctxWGaTmdJUM6ItQ (\"20x Playground\", owned by the unified-systems-com organization, Device Flow enabled), so the consent screen and the device page name the playground. The client_id is PUBLIC by design and carries no secret — see the auth section description. ExternalIdentity is keyed on the NUMERIC subject. The device-code endpoint answered for this id on 2026-11-13; a sign-in with it in a real Codespace is not yet confirmed.",
+        "description": "GitHub OAuth App Ov23ctxWGaTmdJUM6ItQ (\"20x Playground\", owned by the unified-systems-com organization, Device Flow enabled), so the consent screen and the device page name the playground. The client_id is PUBLIC by design and carries no secret \u2014 see the auth section description. ExternalIdentity is keyed on the NUMERIC subject. The device-code endpoint answered for this id on 2026-11-13; a sign-in with it in a real Codespace is not yet confirmed.",
         "device_flow": true,
         "client_id": "Ov23ctxWGaTmdJUM6ItQ",
         "owner_only": true,
@@ -23,8 +23,24 @@
       }
     ],
     "local_password_enabled": false,
-    "allow_admin_lockout": true
+    "allow_admin_lockout": true,
+    "agent_oauth": {
+      "description": "TAP's own sign-in server for agents, on, so an MCP client can get a token for /api/mcp/ (unified-systems-com/rampart-20x-playground-tap#200). TAP's documented lifetimes: one hour for an access token, thirty days for a refresh token. The signing key is the one this installation mints for itself (the secrets section).",
+      "enabled": true,
+      "access_token_lifetime_seconds": 3600,
+      "refresh_token_lifetime_seconds": 2592000,
+      "signing_key_secret": "agent-oauth"
+    }
   },
+  "secrets": [
+    {
+      "scope": "auth",
+      "key": "agent-oauth",
+      "kind": "oidc_signing_key",
+      "note": "The agent sign-in server's RSA signing key, made by this installation on its first start and kept in the installation volume (req-tap-bake-minted-secrets). Nothing is placed by hand and the value is in no record, image or prebuild. It lives as long as the volume: delete the volume and clients sign in again.",
+      "source": "mint"
+    }
+  ],
   "install": {
     "plugins": [
       {
@@ -140,7 +156,7 @@
           "rev": "v0.5.12",
           "commit": "4c9d803a9d91b56ec74fc43b873914d2e9955f00"
         },
-        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-…-9ce290fb5872 and 01a222e8-…-9ce12412daaf), which 0.5.2 still seeds."
+        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-\u2026-9ce290fb5872 and 01a222e8-\u2026-9ce12412daaf), which 0.5.2 still seeds."
       },
       {
         "slug": "stackarmor_vdr",
@@ -174,6 +190,17 @@
           "commit": "14fdd83414291aaca4a3fbc391dbf2b74458a6ec"
         },
         "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them. From 0.11.0 it keeps its stores in core's plugin data directory, declared durability \"state\", so the stack needs a plugin data volume at TAP_PLUGIN_DATA_ROOT (core's development compose has one; this repository's two compose files declare one)."
+      },
+      {
+        "slug": "mcp",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/mcp-tap",
+          "rev": "v0.1.2",
+          "commit": "aff748e08ff4193b5c9ea0c09bd789b23638c3ef"
+        },
+        "note": "The MCP plugin (slug mcp): the route /api/mcp/, which carries TAP's read tools to an agent signed in through TAP's own sign-in server. A leaf plugin on core only, from a public repository: no install credential. Installing it serves nothing: the codespace record switches the route on (its ai, auth.agent_oauth, secrets, api and configurations sections), and the demo record does not, because its identity comes from the environment, no initializer runs, and it cannot mint the sign-in server's signing key (unified-systems-com/rampart-20x-playground-tap#200)."
       },
       {
         "slug": "rampart_20x",
@@ -305,6 +332,20 @@
       "name": "20x Playground"
     }
   },
+  "ai": {
+    "description": "The agent tool bounds /api/mcp/ needs before it can be switched on; nothing defaults them. The owner's choice for the playground (2026-12-13, \"d yes\"): the values tap's dev profile uses.",
+    "bounds": {
+      "requests_per_window": 60,
+      "window_seconds": 60,
+      "concurrent_calls": 4,
+      "statement_timeout_ms": 30000
+    }
+  },
+  "api": {
+    "routes": [
+      "mcp"
+    ]
+  },
   "configurations": [
     {
       "entity_id": "01a22858-762f-7149-aab4-9e27434921ba",
@@ -371,6 +412,29 @@
         "csaf_vex_max_concurrent_requests": 4
       },
       "note": "vuln_mosaic 0.9.0 made its refresh configurable and stopped seeding a configuration and a schedule (README, Configuring the refresh). `[]` is the fill-only behaviour the README names as the old one. The playground's vuln_mosaic_schedule bundle (hourly, minute 41) targets this entity_id; it was minted once for this record and never changes. No secret: the refresh fetches public data only."
+    },
+    {
+      "entity_id": "01a27501-bca2-7aac-bf5b-8c6fb0f8ad9e",
+      "receiver": "mcp",
+      "name": "MCP route",
+      "description": "What /api/mcp/ serves: every read tool the MCP plugin carries, and no browser origin.",
+      "settings": {
+        "tools": [
+          "grid.schema.describe",
+          "grid.query.help",
+          "grid.query",
+          "grid.search.list",
+          "grid.search.describe",
+          "grid.search.run",
+          "grid.history.timeline",
+          "cares.run.inspect",
+          "plugins.list",
+          "health.report"
+        ],
+        "allowed_origins": []
+      },
+      "enabled": true,
+      "note": "The mcp receiver's settings (req-mcp-configuration). All ten tools are read-only; health.report also needs an admin. An agent's client is registered with one scope per capability the tools declare (README, Connect an MCP client). The entity_id was minted once for this record and never changes."
     }
   ]
 }

@@ -122,7 +122,7 @@
           "rev": "v0.5.12",
           "commit": "4c9d803a9d91b56ec74fc43b873914d2e9955f00"
         },
-        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-…-9ce290fb5872 and 01a222e8-…-9ce12412daaf), which 0.5.2 still seeds."
+        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-\u2026-9ce290fb5872 and 01a222e8-\u2026-9ce12412daaf), which 0.5.2 still seeds."
       },
       {
         "slug": "stackarmor_vdr",
@@ -156,6 +156,17 @@
           "commit": "14fdd83414291aaca4a3fbc391dbf2b74458a6ec"
         },
         "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them. From 0.11.0 it keeps its stores in core's plugin data directory, declared durability \"state\", so the stack needs a plugin data volume at TAP_PLUGIN_DATA_ROOT (core's development compose has one; this repository's two compose files declare one)."
+      },
+      {
+        "slug": "mcp",
+        "enabled": true,
+        "source": {
+          "type": "git",
+          "url": "https://github.com/unified-systems-com/mcp-tap",
+          "rev": "v0.1.2",
+          "commit": "aff748e08ff4193b5c9ea0c09bd789b23638c3ef"
+        },
+        "note": "The MCP plugin (slug mcp): the route /api/mcp/, which carries TAP's read tools to an agent signed in through TAP's own sign-in server. A leaf plugin on core only, from a public repository: no install credential. Installing it serves nothing: the codespace record switches the route on (its ai, auth.agent_oauth, secrets, api and configurations sections), and the demo record does not, because its identity comes from the environment, no initializer runs, and it cannot mint the sign-in server's signing key (unified-systems-com/rampart-20x-playground-tap#200)."
       },
       {
         "slug": "rampart_20x",
