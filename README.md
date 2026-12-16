@@ -101,7 +101,7 @@ Everything domain-specific in TAP is a plugin, so a method, a collector, a page 
 
 The deployment is a mock: accounts, resources, people and laptops are invented, and a keystone node in the graph says so. The vulnerabilities and findings are real, and static. They were generated from the CycloneDX SBOM, with vulnerability data, that TAP's own build produced for a published `tap-web` container image, and from a snapshot of the code-scanning and Dependabot alerts on TAP's repository. They are attached to components of the mock deployment so the methods have something to evaluate. Nothing is collected live from a real system.
 
-## Run it locally
+## Run it from source
 
 You need git, Docker (Docker Desktop, or Docker Engine with the Compose v2 plugin) and Python 3 on the host. The instance runs in containers; nothing is installed on the host.
 
