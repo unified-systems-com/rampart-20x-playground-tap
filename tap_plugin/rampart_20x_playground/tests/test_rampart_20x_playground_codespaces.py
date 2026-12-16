@@ -392,7 +392,20 @@ def test_the_local_record_switches_mcp_on_with_nothing_placed_by_hand() -> None:
     assert (key["scope"], key["key"], key["source"]) == ("auth", server["signing_key_secret"], "mint")
     assert record["identity"] == {**record["identity"], "grid_id": "mint", "secret_key": "mint"}
     (route,) = [c for c in record["configurations"] if c.get("receiver") == "mcp"]
-    assert route["enabled"] is True and route["settings"]["tools"] and route["settings"]["allowed_origins"] == []
+    assert route["enabled"] is True and route["settings"]["allowed_origins"] == []
+    # The exact list: a tool added to the record, a write tool above all, fails here until it is added on purpose.
+    assert route["settings"]["tools"] == [
+        "grid.schema.describe",
+        "grid.query.help",
+        "grid.query",
+        "grid.search.list",
+        "grid.search.describe",
+        "grid.search.run",
+        "grid.history.timeline",
+        "cares.run.inspect",
+        "plugins.list",
+        "health.report",
+    ]
     assert record["api"] == {"routes": ["mcp"]}
 
 
@@ -427,10 +440,10 @@ def test_the_local_record_ships_with_its_digest_and_is_baked_to_its_own_image() 
     jobs = publish[publish.index("\njobs:\n"):]
     local_job = jobs[jobs.index("  product-image-local:"):]
     codespace_job = jobs[: jobs.index("  product-image-local:")]
-    assert re.search(r"^\s+record: tap_plugin/rampart_20x_playground/boot/local\.boot\.json$", local_job, flags=re.M)
-    assert re.search(r"^\s+profile: local$", local_job, flags=re.M)
-    assert re.search(r"^\s+image: ghcr\.io/unified-systems-com/rampart-20x-playground-web-local$", local_job, flags=re.M)
-    assert re.search(r"^\s+image: ghcr\.io/unified-systems-com/rampart-20x-playground-web$", codespace_job, flags=re.M)
+    assert re.search(r"^\s+record: tap_plugin/rampart_20x_playground/boot/local\.boot\.json$", local_job, flags=re.MULTILINE)
+    assert re.search(r"^\s+profile: local$", local_job, flags=re.MULTILINE)
+    assert re.search(r"^\s+image: ghcr\.io/unified-systems-com/rampart-20x-playground-web-local$", local_job, flags=re.MULTILINE)
+    assert re.search(r"^\s+image: ghcr\.io/unified-systems-com/rampart-20x-playground-web$", codespace_job, flags=re.MULTILINE)
     # Both images are built on one tap release: the same workflow commit and the same base digest.
     pins = lambda job: (re.findall(r"bake-product-image\.yml@([0-9a-f]{40})", job), re.findall(r"tap-web@sha256:([0-9a-f]{64})", job))
     assert pins(local_job) == pins(codespace_job) and all(len(found) == 1 for found in pins(local_job))
