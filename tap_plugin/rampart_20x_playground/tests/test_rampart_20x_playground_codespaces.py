@@ -251,14 +251,22 @@ def test_the_visitor_is_told_where_the_site_is() -> None:
     assert "The 20x Playground is ready: https://$name-8000.$domain" in script
     assert "manage.py" not in script  # a message, not a second boot (req-rampart-20x-playground-codespaces-7)
     maintainer = json.loads((DEVCONTAINER / "maintainer" / "devcontainer.json").read_text(encoding="utf-8"))
-    assert "postAttachCommand" not in maintainer and maintainer["workspaceFolder"] == "/workspace"
+    # The maintainer's editor attaches to `devbox` at the checkout, so it is told the same two ways: the same page,
+    # opened by path, and the same script, pointed at `web` (the site is not local to `devbox`).
+    assert maintainer["workspaceFolder"] == "/workspace"
+    assert maintainer["postAttachCommand"] == "sh /workspace/.devcontainer/site-ready.sh"
+    assert maintainer["customizations"]["codespaces"]["openFiles"] == [".devcontainer/welcome/README.md"]
+    overlay = (DEVCONTAINER / "maintainer" / "docker-compose.yml").read_text(encoding="utf-8")
+    assert 'TAP_SITE_PROBE_URL: "http://web:8000/"' in overlay
+    assert "TAP_CODESPACE_IDENTITY: /workspace/.devcontainer/codespace-identity.env" in overlay
+    assert maintainer["postStartCommand"].endswith(" /workspace/.devcontainer/codespace-identity.env")
 
 
 def _site_ready(tmp_path: Path, identity: str, env: dict[str, str]) -> str:
     """Run site-ready.sh with a `curl` that answers at once, and return what it prints."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    (bin_dir / "curl").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    (bin_dir / "curl").write_text(f'#!/bin/sh\necho "$@" >> "{tmp_path}/curl.args"\nexit 0\n', encoding="utf-8")
     (bin_dir / "curl").chmod(0o755)
     identity_file = tmp_path / "identity.env"
     identity_file.write_text(identity, encoding="utf-8")
@@ -286,6 +294,22 @@ def test_with_no_name_anywhere_the_terminal_points_at_the_ports_panel(tmp_path: 
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     try_it = readme.split("## Try it", 1)[1].split("\n## ", 1)[0]
     assert "not the playground" in try_it and "The 20x Playground is ready:" in try_it and "Ports panel" in try_it
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-14")
+def test_from_the_dev_box_the_probe_goes_to_web_under_the_forwarded_host(tmp_path: Path) -> None:
+    """`web` answers a Host it does not know with 400, so the dev box's probe names the forwarded address as its Host."""
+    identity = "CODESPACE_NAME=quiet-fig-abc123\nGITHUB_CODESPACES_PORT_FORWARDING_DOMAIN=app.github.dev\n"
+    out = _site_ready(tmp_path, identity, {"TAP_SITE_PROBE_URL": "http://web:8000/"})
+    args = (tmp_path / "curl.args").read_text(encoding="utf-8")
+    assert "-H Host: quiet-fig-abc123-8000.app.github.dev http://web:8000/" in args and "127.0.0.1" not in args
+    assert "The 20x Playground is ready: https://quiet-fig-abc123-8000.app.github.dev\n" in out
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-14")
+def test_in_the_visitor_container_the_probe_is_local_and_names_no_host(tmp_path: Path) -> None:
+    _site_ready(tmp_path, "CODESPACE_NAME=quiet-fig-abc123\n", {})
+    assert (tmp_path / "curl.args").read_text(encoding="utf-8").strip() == "-s -f -o /dev/null --max-time 3 http://127.0.0.1:8000/"
 
 
 def _write_identity(tmp_path: Path, shared: str) -> tuple[subprocess.CompletedProcess[str], Path]:

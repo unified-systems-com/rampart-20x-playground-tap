@@ -34,6 +34,8 @@ This opens your own private instance of the playground in a GitHub Codespace. Wh
 
 This opens the same playground with a Debian dev box beside the app. The dev box has ssh, git, the GitHub CLI and Docker access to the running instance. The button selects the configuration named "Rampart 20x Playground - maintainer"; from GitHub's own menu it is Code, Codespaces, New with options.
 
+The editor is not the playground here either. It opens on the same short page as the visitor Codespace, and its terminal prints "The 20x Playground is ready:" with the link. Open the site from the Ports panel and sign in as in option 1.
+
 Connect your own shell or agent from your machine:
 
 ```
