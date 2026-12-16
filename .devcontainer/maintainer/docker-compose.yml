@@ -24,3 +24,7 @@ services:
     environment:
       CODESPACES: "${CODESPACES:-}"
       CODESPACE_NAME: "${CODESPACE_NAME:-}"
+      # For site-ready.sh, which this configuration's postAttachCommand runs here: the site is the `web`
+      # container, not this one, and the identity file is the one postStartCommand writes in the checkout.
+      TAP_SITE_PROBE_URL: "http://web:8000/"
+      TAP_CODESPACE_IDENTITY: /workspace/.devcontainer/codespace-identity.env

@@ -75,6 +75,8 @@ services:
       # Who fires stage 3 of the queue start (tap#1488): this stack has no host gate, so the entrypoint fires it
       # before boot. Required from the tap release carrying tap#1488; there is no default.
       TAP_QUEUE_STAGE3_TRIGGER: entrypoint
+      # The workflow queue's pool size (tap Q128a, George 2026-12-14): tap's entrypoint refuses to start without it.
+      TAP_WORKFLOW_POOL: "4"
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
       TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data

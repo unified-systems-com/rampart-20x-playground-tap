@@ -6,7 +6,19 @@
 
 ## Try it
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/unified-systems-com/rampart-20x-playground-tap)
+There are three ways to run the playground. Pick one:
+
+| | Option | Choose it to | You need | Start |
+| --- | --- | --- | --- | --- |
+| **1** | [**Visitor Codespace**](#1-visitor-codespace) | Look around in a browser | A GitHub account | [![Open the visitor Codespace](https://github.com/codespaces/badge.svg)](https://codespaces.new/unified-systems-com/rampart-20x-playground-tap) |
+| **2** | [**Developer Codespace**](#2-developer-codespace) | Reach it over ssh, yourself or with an agent | A GitHub account and the [GitHub CLI](https://cli.github.com) | [![Open the developer Codespace](https://github.com/codespaces/badge.svg)](https://codespaces.new/unified-systems-com/rampart-20x-playground-tap?devcontainer_path=.devcontainer%2Fmaintainer%2Fdevcontainer.json) |
+| **3** | [**Your own machine**](#3-your-own-machine) | Run it without GitHub | Docker or rootless Podman | [`deploy/compose.yml`](deploy/compose.yml) |
+
+The two Codespace buttons look the same and open different things. The visitor Codespace has no ssh server, and a Codespace cannot be switched from one to the other after it is created.
+
+### 1. Visitor Codespace
+
+[![Open the visitor Codespace](https://github.com/codespaces/badge.svg)](https://codespaces.new/unified-systems-com/rampart-20x-playground-tap)
 
 This opens your own private instance of the playground in a GitHub Codespace. What you see first is a code editor, not the playground. To get to the playground:
 
@@ -14,15 +26,27 @@ This opens your own private instance of the playground in a GitHub Codespace. Wh
 2. Open the editor's Ports panel and click the globe beside "Rampart 20x Playground". The site opens in a new tab; before it has started, that address shows an error, so wait a minute and reload. The terminal also prints "The 20x Playground is ready:" with the link.
 3. Sign in with the GitHub account that opened the Codespace: choose "Get my code" and enter the code on GitHub. When GitHub says the device is connected, go back to the playground tab; it signs you in by itself. The playground pages are under `/playground`.
 
-**Connect your own agent or shell.** Choose the maintainer configuration when you create the Codespace (Code, Codespaces, New with options, then the configuration named "Rampart 20x Playground - maintainer"). It adds a Debian dev box beside the app with ssh, git, the GitHub CLI and Docker access to the running instance. Then, from your machine:
+`gh codespace ssh` does not work here. For a shell, use the developer Codespace.
+
+### 2. Developer Codespace
+
+[![Open the developer Codespace](https://github.com/codespaces/badge.svg)](https://codespaces.new/unified-systems-com/rampart-20x-playground-tap?devcontainer_path=.devcontainer%2Fmaintainer%2Fdevcontainer.json)
+
+This opens the same playground with a Debian dev box beside the app. The dev box has ssh, git, the GitHub CLI and Docker access to the running instance. The button selects the configuration named "Rampart 20x Playground - maintainer"; from GitHub's own menu it is Code, Codespaces, New with options.
+
+The editor is not the playground here either. It opens on the same short page as the visitor Codespace, and its terminal prints "The 20x Playground is ready:" with the link. Open the site from the Ports panel and sign in as in option 1.
+
+Connect your own shell or agent from your machine:
 
 ```
 gh codespace ssh -c <name> -- bash -lc 'cd /workspace && git pull && docker ps'
 ```
 
-Use `bash -lc` so the command gets the Codespace's GitHub credential for `git push` and `gh`. The repository is at `/workspace`; the app containers are `web` and `db`, reached with `docker exec`.
+Use `bash -lc` so the command gets the Codespace's GitHub credential for `git push` and `gh`. The repository is at `/workspace`; the app containers are `web` and `db`, reached with `docker exec`. `gh codespace list` shows the name.
 
-**Run it on your own machine.** You need Docker, or rootless Podman, on an amd64 or arm64 machine, and no checkout. Download [`deploy/compose.yml`](deploy/compose.yml) and run:
+### 3. Your own machine
+
+You need Docker, or rootless Podman, on an amd64 or arm64 machine, and no checkout. Download [`deploy/compose.yml`](deploy/compose.yml) and run:
 
 ```
 docker compose -f compose.yml up -d            # or: podman compose -f compose.yml up -d
@@ -77,7 +101,7 @@ Everything domain-specific in TAP is a plugin, so a method, a collector, a page 
 
 The deployment is a mock: accounts, resources, people and laptops are invented, and a keystone node in the graph says so. The vulnerabilities and findings are real, and static. They were generated from the CycloneDX SBOM, with vulnerability data, that TAP's own build produced for a published `tap-web` container image, and from a snapshot of the code-scanning and Dependabot alerts on TAP's repository. They are attached to components of the mock deployment so the methods have something to evaluate. Nothing is collected live from a real system.
 
-## Run it locally
+## Run it from source
 
 You need git, Docker (Docker Desktop, or Docker Engine with the Compose v2 plugin) and Python 3 on the host. The instance runs in containers; nothing is installed on the host.
 

@@ -22,6 +22,7 @@
   },
   "initializeCommand": "cd .devcontainer && touch tap-codespace.env codespace-identity.env && chmod 666 tap-codespace.env codespace-identity.env",
   "postStartCommand": "sh /workspace/.devcontainer/codespace-identity.sh /workspace/.devcontainer/codespace-identity.env",
+  "postAttachCommand": "sh /workspace/.devcontainer/site-ready.sh",
   "forwardPorts": [
     8000
   ],
@@ -34,5 +35,12 @@
   "hostRequirements": {
     "cpus": 4,
     "memory": "16gb"
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        ".devcontainer/welcome/README.md"
+      ]
+    }
   }
 }
