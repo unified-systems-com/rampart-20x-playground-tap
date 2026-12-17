@@ -91,12 +91,12 @@ stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "f32f011fb254b1764a3ad2628b37f4eb936a2e3e34b96fefa67c6c7d982d733a"
+sha256 = "0037ac56d1c0735d3207dbd122199a8e898bbdb49ae6b9fdef8a07a01432cd62"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "8c0c3763400165e0289921b570cd35f56c34791a44a64ef256586cd3b8d74094"
+sha256 = "674a7a3f22faeef638db3386fc6a65371ca4a26c16d99f362fe37aeeb0150164"
 
 [[boot.records]]
 name = "ci"
