@@ -79,8 +79,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.14.2",
-          "commit": "1aa82e77ce2a1f74caac903698c519799b4e1732"
+          "rev": "v0.16.3",
+          "commit": "79425a88065233ee59d305855a640897ee86bac1"
         },
         "note": "Installed before aws_core and github_core: aws_core 0.10.5 and github_core 0.15.5 both require computing-core-tap >=0.13.1,<0.14, and each entry is installed on its own."
       },
@@ -90,8 +90,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/aws-core-tap",
-          "rev": "v0.10.9",
-          "commit": "3d365df3c7c7786092030a77fa3e79071cefe43b"
+          "rev": "v0.11.1",
+          "commit": "cd25f2aa59c2f9d4eaabbdeba2f3b8ba2382fe82"
         },
         "note": "From 0.10.4 the boto3 collector is configurable and aws_core's run_configuration bundle deletes the old not-configurable configuration; this record runs no aws_core collector, seeds no aws_core configuration and does not seed that bundle."
       },
@@ -111,8 +111,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.9.6",
-          "commit": "22bdf8c1af9339df14bfa6417ea8ae77f05217d0"
+          "rev": "v0.9.9",
+          "commit": "5c576f80f4ecfcdc981f0e856b2bb57c7f6aa0fb"
         }
       },
       {
@@ -132,8 +132,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.6",
-          "commit": "faec9aa7f5a95f4d36c6966740848af4630eeaa1"
+          "rev": "v0.15.7",
+          "commit": "2c1453fa408eafc12b362d8a336379ab7857593e"
         },
         "note": "Installed after identity_core, computing_core, git_core, compliance_core and sigstore_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.15.5 requires identity-core-tap, git-core-tap, compliance-core-tap, computing-core-tap and sigstore-core-tap). From 0.15.3 both collectors are configurable and its seeds delete the old not-configurable configurations; this record runs no github_core collector and seeds no github_core configuration."
       },
@@ -153,8 +153,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.5.12",
-          "commit": "4c9d803a9d91b56ec74fc43b873914d2e9955f00"
+          "rev": "v0.5.15",
+          "commit": "fc7b2d8b3c945dc2a383484ee852c4d6e934dea2"
         },
         "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-\u2026-9ce290fb5872 and 01a222e8-\u2026-9ce12412daaf), which 0.5.2 still seeds."
       },
@@ -164,8 +164,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/stackarmor-vdr-tap",
-          "rev": "v0.9.7",
-          "commit": "4e904645cd7f311ef827f2f6fa2ecbb29fef5313"
+          "rev": "v0.9.9",
+          "commit": "2e60ae88e653ad6b684ceb3c3924762982b1d22a"
         },
         "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr (it requires fedramp-20x-vdr-tap >=0.5.2,<0.6), computing_core and compliance_core; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
       },
@@ -175,8 +175,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/coalfire-vdr-tap",
-          "rev": "v0.1.1",
-          "commit": "1c5e936b7fe8a8d35604005d42ce170f04f15892"
+          "rev": "v0.1.2",
+          "commit": "bd9bd0832702e25b4c9688fddf31dde68cd54de4"
         },
         "note": "Coalfire's PAIN rating method for FedRAMP VDR, beside the stackArmor method. Installed after fedramp_20x_vdr, computing_core and compliance_core, which it requires (fedramp-20x-vdr-tap >=0.5.7,<0.6). A public repository: no install credential."
       },
@@ -186,8 +186,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/vuln-mosaic-tap",
-          "rev": "v0.14.0",
-          "commit": "14fdd83414291aaca4a3fbc391dbf2b74458a6ec"
+          "rev": "v0.14.2",
+          "commit": "fd473767db9efa4afaf1052683b13ba524204848"
         },
         "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them. From 0.11.0 it keeps its stores in core's plugin data directory, declared durability \"state\", so the stack needs a plugin data volume at TAP_PLUGIN_DATA_ROOT (core's development compose has one; this repository's two compose files declare one)."
       },
@@ -219,8 +219,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/rampart-20x-playground-tap",
-          "rev": "v0.9.5",
-          "commit": "e5547c14b0953ad8575d8df863cb3e14e812b5c4"
+          "rev": "v0.9.7",
+          "commit": "327c529b3c7404c85c0a05c3551fd5dcfa9e3e4f"
         },
         "note": "Self entry: pinned to its own release v0.9.5 by tag and by commit, like every other plugin. The commit is the release commit, the one that set the version and that the tag v0.9.5 is cut on; this record names it from the commit after, because a record cannot carry the commit that introduces it. The record reaches the Codespace by a mount from the workspace, not from the installed package; a release moves both fields."
       }
