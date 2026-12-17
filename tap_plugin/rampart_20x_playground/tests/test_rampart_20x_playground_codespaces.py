@@ -472,3 +472,10 @@ def test_the_docs_give_the_one_command_and_say_where_mcp_is_not_supported() -> N
     # Every capability the listed tools declare is a scope of the documented client.
     for scope in ("grid.read", "grid.discover", "grid.read_history", "plugins.read", "health.read"):
         assert f"--scope {scope}" in readme
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-20")
+@pytest.mark.parametrize("read", [_compose, _deploy], ids=["codespace", "deploy"])
+def test_the_proxy_count_is_declared_as_a_literal_zero(read) -> None:
+    declared = re.findall(r"^\s+TAP_TRUSTED_PROXY_COUNT: (.+)$", read(), re.M)
+    assert declared == ['"0"'], "one declaration, the literal 0: never from the environment, never another number"

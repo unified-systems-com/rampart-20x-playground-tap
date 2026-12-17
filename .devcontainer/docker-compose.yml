@@ -77,6 +77,13 @@ services:
       TAP_QUEUE_STAGE3_TRIGGER: entrypoint
       # The workflow queue's pool size (tap Q128a, George 2026-12-14): tap's entrypoint refuses to start without it.
       TAP_WORKFLOW_POOL: "4"
+      # How many proxies in front of TAP add an X-Forwarded-For entry it may believe (tap 0.8.0,
+      # req-tap-serving-proxy-6). 0, stated here as well as by the entrypoint's Codespace derivation (owner ruling
+      # 2026-12-17, Q203; measured in a Codespace, tap#2029): the browser link adds one entry, but a
+      # `gh codespace ports forward` tunnel, VS Code's forwarded port and a request from inside the Codespace add
+      # none, and TAP refuses a request whose declared proxy sent fewer entries than the count. With 0 every road
+      # signs in, and all visitors share one sign-in rate-limit bucket, which suits a one-user Codespace.
+      TAP_TRUSTED_PROXY_COUNT: "0"
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
       TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data

@@ -60,6 +60,10 @@ services:
       TAP_QUEUE_STAGE3_TRIGGER: entrypoint
       # The workflow queue's pool size (tap Q128a, George 2026-12-14): tap's entrypoint refuses to start without it.
       TAP_WORKFLOW_POOL: "4"
+      # How many proxies in front of TAP add an X-Forwarded-For entry it may believe (tap 0.8.0,
+      # req-tap-serving-proxy-6): required, no default, and the entrypoint refuses to start without it. None here:
+      # the browser reaches the published port directly, so the client address is the connecting one.
+      TAP_TRUSTED_PROXY_COUNT: "0"
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
       TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data
