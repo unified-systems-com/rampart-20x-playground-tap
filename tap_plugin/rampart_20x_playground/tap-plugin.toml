@@ -91,7 +91,7 @@ stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "ed726d0bc81dcbcf90527a4fae33efc236854d6f1491f94717d7bfe025140b16"
+sha256 = "f32f011fb254b1764a3ad2628b37f4eb936a2e3e34b96fefa67c6c7d982d733a"
 
 [[boot.records]]
 name = "codespace"
@@ -101,4 +101,4 @@ sha256 = "8c0c3763400165e0289921b570cd35f56c34791a44a64ef256586cd3b8d74094"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "6d6a91561587987e91eab54cbcfd54112f3824f72e11460b984eb0032a4f32b3"
+sha256 = "09cfd13152a2704747f79af031cdb85f8c1c5f392bd5ca4b7003928dfbc4e800"
