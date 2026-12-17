@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.9.7"  # x-release-please-version
-requires_tap = ">=0.7.1"  # the fleet floor (tap#1760): the boot records carry the declared identity block (tap#1759), and every release they install (identity_core 0.2.1, administrivia 0.4.2, dcom 0.2.1, computing_core 0.13.1, aws_core 0.10.5, git_core 0.2.1, compliance_core 0.9.3, sigstore_core 0.7.0, github_core 0.15.5, fedramp_20x_ksi 0.5.9, fedramp_20x_vdr 0.5.2, stackarmor_vdr 0.9.1, vuln_mosaic 0.11.1) requires tap 0.7.1; 0.6.4 brought the run report (tap#1447), and 0.6.0 reset every migration chain (none here) and refuses GRIFT headers below the record floors (spine 2, batch 2). This plugin ships no migrations and no collectors.
+requires_tap = ">=0.8.0"  # the fleet floor (tap#1760): the boot records carry the declared identity block (tap#1759), and every release they install (identity_core 0.2.1, administrivia 0.4.2, dcom 0.2.1, computing_core 0.13.1, aws_core 0.10.5, git_core 0.2.1, compliance_core 0.9.3, sigstore_core 0.7.0, github_core 0.15.5, fedramp_20x_ksi 0.5.9, fedramp_20x_vdr 0.5.2, stackarmor_vdr 0.9.1, vuln_mosaic 0.11.1) requires tap 0.7.1; 0.6.4 brought the run report (tap#1447), and 0.6.0 reset every migration chain (none here) and refuses GRIFT headers below the record floors (spine 2, batch 2). This plugin ships no migrations and no collectors.
 slug = "rampart_20x_playground"
 name = "TAP Rampart 20x Playground"
 description = "A data-only instance plugin: the keystone, mocked GovCloud inventory and findings, and the pages that show a deployment design, an inventory, vulnerabilities and VDR reports."
@@ -91,14 +91,14 @@ stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "5f25ae3ca73835a993df1cf895663bdb3eaf20cc4592b35c4284f689bf94de52"
+sha256 = "ed726d0bc81dcbcf90527a4fae33efc236854d6f1491f94717d7bfe025140b16"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "1d363b2acaa53f627ea600f0094f5ddc557ecac89281fb44c914def5b2cdabb3"
+sha256 = "8c0c3763400165e0289921b570cd35f56c34791a44a64ef256586cd3b8d74094"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "d5c6b769731103f9eeca8a408095f849dcdceca23879bbe1593b13ee233a681d"
+sha256 = "6d6a91561587987e91eab54cbcfd54112f3824f72e11460b984eb0032a4f32b3"
