@@ -93,3 +93,19 @@ def test_the_exposures_configuration_is_fedramp_20x_vdrs() -> None:
     assert [(e["edge_type"], e["to_key"]) for e in configures] == [
         ("CONFIGURES", {"entity_type": "collector", "key": {"collector_registry": "fedramp_20x_vdr:vdr_exposures"}})
     ]
+
+
+@pytest.mark.spec("req-rampart-20x-playground-boot-9")
+@pytest.mark.parametrize("name", ["demo", "codespace"])
+def test_the_method_plugins_are_seeded_by_named_bundle_never_whole(name: str) -> None:
+    """A step naming no bundle seeds every bundle the plugin declares, so a later release's new bundle would ride in."""
+    seeds = [s for s in _record(name)["population"]["steps"] if s["type"] == "seed-plugin"]
+    named = {
+        plugin: [s.get("bundle") for s in seeds if s["plugin"] == plugin] for plugin in ("stackarmor_vdr", "coalfire_vdr")
+    }
+    # The bundles stackarmor_vdr v0.9.9 and coalfire_vdr v0.1.2 declare, in manifest order: the set seeded before.
+    assert named == {
+        "stackarmor_vdr": ["archetypes", "method_policy"],
+        "coalfire_vdr": ["calibration", "effect_levels"],
+    }
+    assert all(s["enabled"] is True for s in seeds if s["plugin"] in named)

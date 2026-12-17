@@ -258,14 +258,30 @@
       {
         "type": "seed-plugin",
         "plugin": "stackarmor_vdr",
+        "bundle": "archetypes",
         "enabled": true,
-        "note": "Own GRIFT: the sixteen archetypes the program stamps point at."
+        "note": "Own GRIFT: the sixteen archetypes the program stamps point at. Named, not the whole plugin: a step that names no bundle seeds every bundle the plugin declares, so a bundle a later release adds would be seeded unasked."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "stackarmor_vdr",
+        "bundle": "method_policy",
+        "enabled": true,
+        "note": "Own GRIFT: the method policy the StackArmor evaluation reads. Named, not the whole plugin: a step that names no bundle seeds every bundle the plugin declares, so a bundle a later release adds would be seeded unasked."
       },
       {
         "type": "seed-plugin",
         "plugin": "coalfire_vdr",
+        "bundle": "calibration",
         "enabled": true,
-        "note": "Own GRIFT: the calibration cells and the effect-level rows the Coalfire rating reads."
+        "note": "Own GRIFT: the calibration cells the Coalfire rating reads. Named, not the whole plugin: a step that names no bundle seeds every bundle the plugin declares, so a bundle a later release adds would be seeded unasked."
+      },
+      {
+        "type": "seed-plugin",
+        "plugin": "coalfire_vdr",
+        "bundle": "effect_levels",
+        "enabled": true,
+        "note": "Own GRIFT: the effect-level rows the Coalfire rating reads. Named, not the whole plugin: a step that names no bundle seeds every bundle the plugin declares, so a bundle a later release adds would be seeded unasked."
       },
       {
         "type": "seed-plugin",
