@@ -360,10 +360,12 @@
       "settings": {
         "default_n_rating": "N4",
         "unstated_agency_scope": "more_than_one",
-        "cvss_fallback_sources": []
+        "cvss_fallback_sources": [
+          "CSAF:https://alas.aws.amazon.com"
+        ]
       },
       "enabled": true,
-      "note": "coalfire_vdr's coalfire_eval action is configurable, so no plugin seed creates its configuration: this entry does. N4 is the owner's choice for the playground (2026-12-11): the whitepaper's N3 fits an effect on one agency, and no offering here is single-tenant. The coalfire_eval_schedule bundle runs it hourly at minute 20, and the Coalfire page's Searches read it. No secret: the action reads only the grid. cvss_fallback_sources is required from coalfire_vdr 0.2.0 and has no default; [] names no other issuer's CVSS 3.x rating, which is how the method rated before the setting existed, so a vulnerability whose own vector is not 3.0 or 3.1 still takes the level for a missing input."
+      "note": "coalfire_vdr's coalfire_eval action is configurable, so no plugin seed creates its configuration: this entry does. N4 is the owner's choice for the playground (2026-12-11): the whitepaper's N3 fits an effect on one agency, and no offering here is single-tenant. The coalfire_eval_schedule bundle runs it hourly at minute 20, and the Coalfire page's Searches read it. No secret: the action reads only the grid. cvss_fallback_sources is required from coalfire_vdr 0.2.0 and has no default; it names Amazon's ALAS advisories (owner ruling 2026-12-18), so a vulnerability whose own vector is not 3.0 or 3.1 is scored from ALAS's CVSS 3.x rating of the same CVE where the grid holds one, and takes the level for a missing input where it does not."
     },
     {
       "entity_id": "01a2686d-eb2f-770a-9929-a08463c6afd6",
@@ -373,10 +375,12 @@
       "settings": {
         "default_n_rating": "N3",
         "unstated_agency_scope": "one",
-        "cvss_fallback_sources": []
+        "cvss_fallback_sources": [
+          "CSAF:https://alas.aws.amazon.com"
+        ]
       },
       "enabled": true,
-      "note": "Read only by the Coalfire page's examples table, which computes on read. It is never scheduled and never run, so no stored evaluation carries it and the last-run-wins rule never mixes it with the playground's configuration. cvss_fallback_sources is required from coalfire_vdr 0.2.0 and has no default; [] names no other issuer's CVSS 3.x rating, which is how the method rated before the setting existed, so a vulnerability whose own vector is not 3.0 or 3.1 still takes the level for a missing input."
+      "note": "Read only by the Coalfire page's examples table, which computes on read. It is never scheduled and never run, so no stored evaluation carries it and the last-run-wins rule never mixes it with the playground's configuration. cvss_fallback_sources is required from coalfire_vdr 0.2.0 and has no default; it names Amazon's ALAS advisories (owner ruling 2026-12-18), so a vulnerability whose own vector is not 3.0 or 3.1 is scored from ALAS's CVSS 3.x rating of the same CVE where the grid holds one, and takes the level for a missing input where it does not."
     },
     {
       "entity_id": "01a23a6c-42ca-7ffe-9b3e-396ab3d7d64c",

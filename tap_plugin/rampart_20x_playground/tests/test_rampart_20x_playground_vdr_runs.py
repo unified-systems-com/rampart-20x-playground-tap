@@ -76,11 +76,11 @@ def test_one_exploitability_configuration_states_both_thresholds_and_stackarmor_
 
 @pytest.mark.spec("req-rampart-20x-playground-boot-8")
 @pytest.mark.parametrize("name", ["demo", "codespace"])
-def test_both_coalfire_configurations_state_the_fallback_sources_and_name_none(name: str) -> None:
+def test_both_coalfire_configurations_state_the_fallback_sources_and_name_alas(name: str) -> None:
     """coalfire_vdr 0.2.0 requires `cvss_fallback_sources` with no default; a record without it is refused at boot."""
     coalfire = [c for c in _record(name)["configurations"] if c.get("action") == "coalfire_vdr:coalfire_eval"]
     assert len(coalfire) == 2  # the playground's and the whitepaper's
-    assert all(c["settings"]["cvss_fallback_sources"] == [] for c in coalfire)
+    assert all(c["settings"]["cvss_fallback_sources"] == ["CSAF:https://alas.aws.amazon.com"] for c in coalfire)
 
 
 @pytest.mark.spec("req-rampart-20x-playground-boot-8")
