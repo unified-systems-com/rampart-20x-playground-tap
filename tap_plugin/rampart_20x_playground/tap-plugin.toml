@@ -13,7 +13,7 @@ depends_on = [
     { slug = "identity_core", min_version = "0.2.1", note = "0.2.1 is its release on the tap 0.7.1 floor (tap#1760). The mock inventory seeds identity_core__human and the HELD_BY_HUMAN edge from a local account or GitHub account to the person who holds it. The teams bundle seeds four identity_core__team nodes, thirteen more identity_core__human nodes and the BELONGS_TO_TEAM__identity_core and LEADS_TEAM__identity_core edges, first shipped in v0.1.5, and four ANSWERS_FOR_DIMENSION__identity_core edges from each team to the team.responsible dimension node, first shipped in v0.1.6; the team.responsible stamp on entities in the other bundles is the entity id of one of those teams." },
     { slug = "dcom", min_version = "0.2.1", note = "0.2.1 is its release on the tap 0.7.1 floor (tap#1760). Every mock inventory entity carries the dcom dimension value design; the dimension nodes come from the dcom plugin." },
     { slug = "compliance_core", min_version = "0.9.3", note = "0.9.3 is its release on the tap 0.7.1 floor (tap#1760); 0.9.1 was its tap 0.6.4 release (the run report). The Overview's Coverage panel is a compliance_core report panel (v0.8.10). The security-alerts bundle seeds compliance_core__compliance_finding (one per alert) and the CARRIES_COMPLIANCE_FINDING edge that places each finding on its repository; the mock inventory seeds one compliance_core__compliance_boundary (git-serious) and the SCOPED_TO_COMPLIANCE_BOUNDARY edge from the account to it. The Overview's task bubble uses the module Search runners findings-reached-count and findings-reached-list (compliance_core, searches/reach.py; Gryphon cannot sum two routes). The Data classification page uses the module Search runner dimension-coverage (compliance_core, searches/dimension_coverage.py; Gryphon cannot group a labelless aggregate by entity type and dimension value), which needs a compliance_core release after v0.8.4. The classification mapping and inventory coverage Searches use the module Search runners dimension-mapping-summary, dimension-mapping-entities and dimension-mapping-totals and search-snapshot-series (compliance_core, searches/dimension_mapping.py), with grouped mode and exclude_groups; the coverage_snapshot collector of fedramp_20x_vdr subclasses compliance_core's SearchSnapshotCollector. The totals and series runners and grouped mode ship by v0.8.9. The Overview's coverage widget uses the module Search runner dimension-mapping-totals-set (v0.8.11)." },
-    { slug = "fedramp_20x_vdr", min_version = "0.5.2", note = "0.5.2 is its release on the tap 0.7.1 floor (tap#1760), and still seeds both configurations named below; 0.5.0 was its tap 0.6.4 release (the run report). The classification mapping and VDR MAX bundles seed Schedules whose SCHEDULED_TARGET edges name the not-configurable run configurations fedramp_20x_vdr seeds for its coverage_snapshot (01a222e8-7608-72a1-98b1-9ce290fb5872) and vdr_max (01a222e8-7608-72a1-98b1-9ce12412daaf) collectors; the schedule-grift-targets guard needs those configurations seeded. v0.2.0 is the first release that seeds them. From v0.1.4 the collector records both summary Searches (classification mapping and responsibility coverage) as compliance_search_snapshot nodes." },
+    { slug = "fedramp_20x_vdr", min_version = "0.6.0", note = "0.6.0 removed the vdr_max collector and its configuration, made the scheme input of vdr-summary required, and added the kev_epss_exploitability action and the analysis records (George Q198 to Q202): the reporting page's Deadlines Search names scheme stackarmor, the demo and codespace records declare the action's one configuration, and no bundle here targets a vdr_max configuration any more. The classification mapping bundle seeds a Schedule whose SCHEDULED_TARGET edge names the not-configurable run configuration fedramp_20x_vdr seeds for its coverage_snapshot collector (01a222e8-7608-72a1-98b1-9ce290fb5872), and the exposures Schedule names the one for vdr_exposures (01a2282e-be66-76e7-a86e-938abc79e0cb); the schedule-grift-targets guard needs those configurations seeded. The collector records both summary Searches (classification mapping and responsibility coverage) as compliance_search_snapshot nodes." },
 ]
 
 # Pure configuration: no crypto, no native deps (spec-fips.md, req-tap-plugin-manifest-v0-fips).
@@ -70,10 +70,6 @@ coalfire_finding_page = "grift/coalfire-finding-page.grift.json"
 # The hourly Coalfire evaluation Schedule (minute 20). It targets the coalfire_eval configuration the demo and codespace
 # records declare; demo and codespace only.
 coalfire_eval_schedule = "grift/coalfire-eval-schedule.grift.json"
-# The VDR max page needs only fedramp_20x_vdr (a declared dependency), so the ci record seeds it.
-vdr_max_page = "grift/vdr-max-page.grift.json"
-# Nests the VDR MAX page under the VDR Implementations page: demo only, because that page is not seeded in ci.
-vdr_max_nav = "grift/vdr-max-nav.grift.json"
 # The hourly vuln_mosaic refresh Schedule. vuln_mosaic 0.9.0 and later seed no configuration and no schedule, so the demo and
 # codespace records declare the refresh configuration this Schedule targets; demo only, like vuln_mosaic itself (the ci
 # record installs no vuln_mosaic and does not seed this bundle).
@@ -85,20 +81,24 @@ vdr_exposures_schedule = "grift/vdr-exposures-schedule.grift.json"
 # The hourly StackArmor evaluation Schedule (minute 10). It targets the stackarmor_eval configuration the demo and codespace
 # records declare; demo and codespace only (the ci record installs no stackarmor_vdr and does not seed it).
 stackarmor_eval_schedule = "grift/stackarmor-eval-schedule.grift.json"
+# The hourly likely-exploitability Schedule (minute 0, between the exposures run at :50 and the StackArmor run at :10). It
+# targets the kev_epss_exploitability configuration the demo and codespace records declare; demo and codespace only (the ci
+# record declares no such configuration and does not seed it).
+kev_epss_exploitability_schedule = "grift/kev-epss-exploitability-schedule.grift.json"
 
 # In-package boot records (req-boot-bootstrap-records-in-package). Digests are the canonical sha256 of
 # each record; refresh with the core tooling, never hand-edit.
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "0037ac56d1c0735d3207dbd122199a8e898bbdb49ae6b9fdef8a07a01432cd62"
+sha256 = "febf6471827e55678feca30041ab263b6647879d21e198e215a67e1ff159652c"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "674a7a3f22faeef638db3386fc6a65371ca4a26c16d99f362fe37aeeb0150164"
+sha256 = "067556dfc4d94c9c0b4fd54808d7742bdf918cca92b8c92a8fa20ce6a2811b4c"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "09cfd13152a2704747f79af031cdb85f8c1c5f392bd5ca4b7003928dfbc4e800"
+sha256 = "b47133afd74d46a5f63dad392d7588fda87bfce4f1664c668b5392ce856eabab"

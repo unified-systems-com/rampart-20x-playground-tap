@@ -160,13 +160,20 @@ requires), `compliance_core`, `fedramp_20x_ksi` (v0.5.9), `fedramp_20x_vdr`, `st
 and `ksi_schedule` bundles of `fedramp_20x_ksi` (the KSI catalog collector, hourly at minute 17) and this
 plugin, whose `vuln_mosaic_schedule` bundle runs the vuln_mosaic refresh hourly at minute 41; those plugins'
 pages, regions and KSI seed stay out until a page mounts them. After the last seed step the demo and codespace
-records fire three collectors in order: `fedramp_20x_vdr:vdr_exposures` (configuration `01a2282e-…`, which
-`fedramp_20x_vdr`'s `run_configuration` bundle seeds), so the evaluators have open exposures to read;
-`fedramp_20x_vdr:vdr_max`; and `stackarmor_vdr:stackarmor_eval` (configuration `01a22858-…`, which the records
-declare). This plugin's `vdr_exposures_schedule` bundle runs VDR Exposures hourly at minute 50 and its
-`stackarmor_eval_schedule` bundle runs the StackArmor evaluations hourly at minute 10, each a Schedule whose
+records fire two collectors in order: `fedramp_20x_vdr:vdr_exposures` (configuration `01a2282e-…`, which
+`fedramp_20x_vdr`'s `run_configuration` bundle seeds), so the evaluator has open exposures to read; and
+`stackarmor_vdr:stackarmor_eval` (configuration `01a22858-…`, which the records declare). Between the two, hourly,
+runs `fedramp_20x_vdr:kev_epss_exploitability` (configuration `01a28767-…`, which the records declare with
+`epss_irv` 0.20 and `epss_non_irv` 0.55): it records each open exposure's likely exploitability from KEV and
+EPSS. It is an action, and a boot record has no step that runs an action, so it is not fired at boot; until its
+first scheduled run an exposure's likely exploitability is not analyzed, which every reader takes as the worst
+case. This plugin's `vdr_exposures_schedule` bundle runs VDR Exposures hourly at minute 50, its
+`kev_epss_exploitability_schedule` bundle runs the exploitability action at minute 0 and its
+`stackarmor_eval_schedule` bundle runs the StackArmor evaluations at minute 10, each a Schedule whose
 `SCHEDULED_TARGET` names that configuration; like the vuln_mosaic schedule, the `ci` record fires nothing and
-seeds neither. From this plugin's v0.9.1 `fedramp_20x_ksi` is at v0.5.5, whose KSI catalog collector's pinned
+seeds none of the three. From `fedramp_20x_vdr` v0.6.0 there is no `vdr_max` collector, configuration, page or
+schedule (the owner, Q198 to Q202): a method writes PAIN only, and reachability and exploitability are analysis
+records. From this plugin's v0.9.1 `fedramp_20x_ksi` is at v0.5.5, whose KSI catalog collector's pinned
 schema follows FedRAMP's `force_by_class` release of the consolidated rules (v0.5.3 failed it with
 `SCHEMA_DRIFT`). From this plugin's v0.9.0 every pin is a
 release that runs on tap 0.6.4 (the run report, tap#1447). From the fleet pass on tap 0.7.1 (tap#1760) every pin
@@ -207,7 +214,7 @@ Okta, Duo and Teleport are not in either record.
 | req-rampart-20x-playground-boot-5 | Installed In Dependency Order | Proposed | In `demo`, every entry comes after the sibling plugins its distribution requires (for example `compliance_core` and `git_core` before `github_core`). | Each entry is installed on its own, so an unmet sibling dependency aborts pre-boot. Proved by booting the record. |
 | req-rampart-20x-playground-boot-6 | Vuln Mosaic In The Demo | Proposed | `demo` installs `vuln_mosaic` at v0.11.1 pinned by its peeled commit, declares its `vuln_mosaic:refresh` configuration (`cvss_overwrite_sources: []`) and seeds this plugin's `vuln_mosaic_schedule` bundle, whose Schedule (hourly, minute 41) targets that configuration; the manifest's `depends_on` and the `ci` record do not name it. | Ruled 2026-10-21. Settings and wanted ids are operator files and are not declared by the record. v0.9.0 of this plugin: vuln_mosaic 0.9.0 and later seed no configuration and no schedule. |
 | req-rampart-20x-playground-boot-7 | KSI Catalog Hourly | Proposed | `demo` pins `fedramp_20x_ksi` at v0.5.9 and seeds its `ksi_schedule` bundle before this plugin, and the record's description names its hourly schedules and their egress hosts without claiming more. | Ruled 2026-10-21. v0.9.1 of this plugin: v0.5.5 fixes the catalog's upstream drift (cares-config Q56). |
-| req-rampart-20x-playground-boot-8 | VDR Runs In The Demo | Proposed | After every seed step, `demo` and `codespace` fire `fedramp_20x_vdr:vdr_exposures` (configuration `01a2282e-be66-76e7-a86e-938abc79e0cb`, seeded by `fedramp_20x_vdr`'s `run_configuration` bundle), then `fedramp_20x_vdr:vdr_max`, then `stackarmor_vdr:stackarmor_eval` (configuration `01a22858-762f-7149-aab4-9e27434921ba`, declared by the record). This plugin's `vdr_exposures_schedule` bundle seeds an hourly Schedule at minute 50 and its `stackarmor_eval_schedule` bundle one at minute 10, each targeting that configuration by `SCHEDULED_TARGET`. The `ci` record fires nothing and seeds neither bundle. | Ruled 2026-12-03 (cares-config Q56, Q57a). Without the exposures fire the evaluators found 0 open exposures on a fresh boot. |
+| req-rampart-20x-playground-boot-8 | VDR Runs In The Demo | Proposed | After every seed step, `demo` and `codespace` fire `fedramp_20x_vdr:vdr_exposures` (configuration `01a2282e-be66-76e7-a86e-938abc79e0cb`, seeded by `fedramp_20x_vdr`'s `run_configuration` bundle), then `stackarmor_vdr:stackarmor_eval` (configuration `01a22858-762f-7149-aab4-9e27434921ba`, declared by the record), and fire no `vdr_max`. Both records declare exactly one configuration of the action `fedramp_20x_vdr:kev_epss_exploitability`, `01a28767-c1e3-7a7b-b3cc-b0dfd50681a3`, with settings `epss_irv` 0.20 and `epss_non_irv` 0.55 and nothing else; the `stackarmor_eval` configuration states neither threshold. The hourly order is exposures, exploitability, StackArmor: this plugin's `vdr_exposures_schedule` bundle seeds an hourly Schedule at minute 50, its `kev_epss_exploitability_schedule` bundle one at minute 0 and its `stackarmor_eval_schedule` bundle one at minute 10, each targeting that configuration by `SCHEDULED_TARGET`. The exploitability action is not fired at boot, because a boot record has no step that runs an action. The `ci` record fires nothing and seeds none of the three bundles. No record, bundle or manifest entry names `vdr_max`. | Ruled 2026-12-03 (cares-config Q56, Q57a). Without the exposures fire the evaluators found 0 open exposures on a fresh boot. The `vdr_max` fire, page and schedule were removed with `fedramp_20x_vdr` v0.6.0 (the owner, Q198 to Q202, 2026-12-18); the two thresholds are the values the StackArmor configuration carried before. |
 | req-rampart-20x-playground-boot-9 | Method Plugins Seeded By Named Bundle | Proposed | In `demo` and `codespace`, every seed step for `stackarmor_vdr` and `coalfire_vdr` names its bundle: `archetypes` then `method_policy`, and `calibration` then `effect_levels`. No step seeds either plugin whole. | A step that names no bundle seeds every bundle the plugin declares and core cannot exclude one, so a bundle a later release adds, such as an opt-in page bundle, would be seeded unasked. The four names are the bundles `stackarmor_vdr` v0.9.9 and `coalfire_vdr` v0.1.2 declare, in manifest order, so what is seeded is unchanged (#212). |
 
 ### Keystone
@@ -888,7 +895,7 @@ Two `panel` nodes of the `report` type of `compliance_core` (`req-compliance-cor
 
 | section | item | source Search | state |
 | --- | --- | --- | --- |
-| Deadlines | `Evaluation Overdue`, `Remediation Overdue`, `Acceptance Reached`, `Detection Time Unobserved`, each a count | the counts row of `vdr-summary` (`playground — report deadlines`), the same row VDR MAX reads; one Search, four fields (George, 2026-10-25) | runner in `fedramp_20x_vdr`; Search node is new |
+| Deadlines | `Evaluation Overdue`, `Remediation Overdue`, `Acceptance Reached`, `Detection Time Unobserved`, each a count | the counts row of `vdr-summary` (`playground — report deadlines`) for scheme `stackarmor`, which the Search states because `fedramp_20x_vdr` v0.6.0 requires a scheme and has no default; one Search, four fields (George, 2026-10-25) | runner in `fedramp_20x_vdr`; Search node is new |
 | Coverage Gaps | `Entries Without A Team`, `Unmapped Classification Entries`, `Incorrect Classification Entries` | the two totals Searches | in `req-rampart-20x-playground-inventory-coverage` |
 | Teams | a list of teams with entries owned, open findings and past due | `playground — report teams` | Backlog (`req-rampart-20x-playground-reporting-teams`) |
 | Data Freshness | `Last Vulnerability Data Refresh` (the time of the newest vulnerability scan: the newest `observed_at` of a `compliance_core__compliance_scan_run`; null, so `Not observed`, until a producer writes scan runs), `Last Coverage Snapshot` | `playground — report last refresh`, `playground — report last snapshot` | new |

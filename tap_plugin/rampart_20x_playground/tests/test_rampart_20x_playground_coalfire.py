@@ -213,13 +213,12 @@ class TestPage:
         assert self._search_of("playground-coalfire-missing")["input_schema"]["properties"]["view"]["default"] == "by_missing"
 
     @pytest.mark.spec("req-rampart-20x-playground-page-coalfire-4")
-    def test_it_nests_under_vdr_implementations_between_stackarmor_and_vdr_max(self) -> None:
+    def test_it_nests_under_vdr_implementations_after_stackarmor(self) -> None:
         (page,) = _of(self.batch, "page")
         (section,) = _of(_batch("vdr-implementations.grift.json"), "page")
         assert _edges(self.batch, "NESTS_UNDER") == [(page["entity"]["entity_id"], section["entity"]["entity_id"])]
         (stackarmor,) = _of(_batch("stackarmor-page.grift.json"), "page")
-        (vdr_max,) = _of(_batch("vdr-max-page.grift.json"), "page")
-        assert stackarmor["node"]["nav_weight"] > page["node"]["nav_weight"] > vdr_max["node"]["nav_weight"]
+        assert stackarmor["node"]["nav_weight"] > page["node"]["nav_weight"] > 0
 
     @pytest.mark.spec("req-rampart-20x-playground-page-coalfire-5")
     def test_the_whitepaper_is_linked_and_only_two_panels_are_prose(self) -> None:

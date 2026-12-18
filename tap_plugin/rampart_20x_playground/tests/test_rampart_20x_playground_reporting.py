@@ -252,7 +252,7 @@ def test_floors_and_pins_name_the_report_panel_and_deadline_releases() -> None:
 
 
 def test_the_deadlines_read_one_summary_row_and_say_they_are_a_bound() -> None:
-    """One `vdr-summary` Search (view `counts`, the same row VDR MAX reads) feeds all four Deadlines figures, so the four
+    """One `vdr-summary` Search (view `counts`, scheme `stackarmor`) feeds all four Deadlines figures, so the four
     counts come from one run of the runner and match the lists they summarise (`req-fedramp-20x-vdr-summary-1`). The
     remediation and acceptance labels say they are a bound (`req-fedramp-20x-vdr-deadlines-4`); the Search says so too."""
     summaries = [n for n in _of("search") if n["node"]["definition"].get("runner_key") == SUMMARY]
@@ -260,6 +260,8 @@ def test_the_deadlines_read_one_summary_row_and_say_they_are_a_bound() -> None:
     node = summary["node"]
     assert node["name"] == DEADLINES_SEARCH and node["search_type"] == "module" and node["root"] == "node"
     assert node["input_schema"]["properties"]["view"]["default"] == "counts"
+    # fedramp_20x_vdr 0.6.0 requires the scheme and has no default: the page reads the StackArmor evaluations.
+    assert node["input_schema"]["properties"]["scheme"] == {"type": "string", "default": "stackarmor"}
     assert "worst-case bound" in node["description"]
     assert not [n for n in _of("search") if "vdr-deadlines" in json.dumps(n["node"]["definition"])]  # no list-returning runner
     internal = _panel(INTERNAL)
@@ -270,10 +272,6 @@ def test_the_deadlines_read_one_summary_row_and_say_they_are_a_bound() -> None:
     for item in section["items"]:
         if item["field"] != "detection_unobserved":
             assert "Worst-Case Bound" in item["label"], item["label"]
-    # the same runner and view as the VDR MAX counts card, so one definition of each count
-    vdr_max = [n["node"] for n in _batch("vdr-max-page.grift.json")["nodes"] if n["entity"]["entity_type"] == "search"
-               and n["node"]["definition"].get("runner_key") == SUMMARY and n["node"]["input_schema"]["properties"]["view"]["default"] == "counts"]
-    assert vdr_max, "VDR MAX reads the same vdr-summary counts row"
 
 
 def test_report_searches_count_in_the_query_and_the_page_does_no_arithmetic() -> None:

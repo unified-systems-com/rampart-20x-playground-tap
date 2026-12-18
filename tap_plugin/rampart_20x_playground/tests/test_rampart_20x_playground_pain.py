@@ -23,10 +23,11 @@ TABLE = "tap_web/panels/table_panel.html"
 TEXT = "tap_web/panels/text_panel.html"
 FINDINGS_KEY = "tap_plugin.stackarmor_vdr.searches.pain:stackarmor-pain"
 ASSETS_KEY = "tap_plugin.stackarmor_vdr.searches.pain:stackarmor-assets"
-# The inputs `stackarmor_vdr`'s INPUT_SCHEMA declares (searches/pain.py, v0.3.2).
+# The inputs `stackarmor_vdr`'s INPUT_SCHEMA declares (searches/pain.py, v0.10.0: the two EPSS thresholds and
+# `evaluation_scheme` are gone, because likely exploitability is fedramp_20x_vdr's since its v0.6.0).
 RUNNER_INPUTS = {
-    "impact_weights", "requirement_weights", "u1", "u2", "theta3", "epss_irv", "epss_non_irv", "multi_agency",
-    "fedramp_class", "scheme", "evaluation_scheme", "entity_id", "max_results",
+    "impact_weights", "requirement_weights", "u1", "u2", "theta3", "multi_agency",
+    "fedramp_class", "scheme", "entity_id", "vuln_id", "run_configuration_id", "max_results",
 }
 FINDING_FIELDS = {
     "finding_id", "row_key", "vuln_id", "component", "component_id", "container_id", "container", "owner_kind", "owner_id", "owner",
@@ -290,8 +291,9 @@ class TestBootRecords:
         manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
         # the bundles that need the private plugin: pain, and the stackarmor examples and page; and the vuln_mosaic
         # schedule, whose configuration only the demo and codespace records declare (vuln_mosaic is not installed here);
-        # and the VDR Exposures and StackArmor evaluation schedules, which follow the vuln_mosaic schedule (demo and
-        # codespace only: this record runs no collector, and stackarmor_vdr is not installed here)
-        assert bundles == [b for b in manifest["grift"] if b not in ("pain", "stackarmor_examples", "stackarmor_page", "stackarmor_finding_page", "vdr_implementations", "vdr_max_nav", "vuln_mosaic_schedule", "vdr_exposures_schedule", "stackarmor_eval_schedule",
+        # and the VDR Exposures, StackArmor evaluation and likely-exploitability schedules, which follow the vuln_mosaic
+        # schedule (demo and codespace only: this record runs no collector, declares no kev_epss_exploitability
+        # configuration, and stackarmor_vdr is not installed here)
+        assert bundles == [b for b in manifest["grift"] if b not in ("pain", "stackarmor_examples", "stackarmor_page", "stackarmor_finding_page", "vdr_implementations", "vuln_mosaic_schedule", "vdr_exposures_schedule", "stackarmor_eval_schedule", "kev_epss_exploitability_schedule",
                                                                  "coalfire_examples", "coalfire_sample_stamps", "coalfire_page", "coalfire_finding_page", "coalfire_eval_schedule")]
         assert "stackarmor_vdr" not in {d["slug"] for d in manifest["depends_on"]}
