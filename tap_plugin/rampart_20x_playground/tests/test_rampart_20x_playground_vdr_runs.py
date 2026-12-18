@@ -17,8 +17,10 @@ GRIFT = PACKAGE_ROOT / "grift"
 BOOT = PACKAGE_ROOT / "boot"
 EXPOSURES_CONFIGURATION = "01a2282e-be66-76e7-a86e-938abc79e0cb"  # fedramp_20x_vdr's, plugin-seeded
 STACKARMOR_CONFIGURATION = "01a22858-762f-7149-aab4-9e27434921ba"  # declared by the demo and codespace records
+KEV_EPSS_CONFIGURATION = "01a28767-c1e3-7a7b-b3cc-b0dfd50681a3"  # declared by the demo and codespace records
 SCHEDULES = {
     "vdr_exposures_schedule": ("vdr-exposures-schedule.grift.json", "50 * * * *", EXPOSURES_CONFIGURATION),
+    "kev_epss_exploitability_schedule": ("kev-epss-exploitability-schedule.grift.json", "0 * * * *", KEV_EPSS_CONFIGURATION),
     "stackarmor_eval_schedule": ("stackarmor-eval-schedule.grift.json", "10 * * * *", STACKARMOR_CONFIGURATION),
 }
 
@@ -33,12 +35,13 @@ def _manifest() -> dict:
 
 @pytest.mark.spec("req-rampart-20x-playground-boot-8")
 @pytest.mark.parametrize("name", ["demo", "codespace"])
-def test_the_fires_run_exposures_then_vdr_max_then_stackarmor_after_every_seed(name: str) -> None:
+def test_the_fires_run_exposures_then_stackarmor_after_every_seed(name: str) -> None:
+    """No `fedramp_20x_vdr:vdr_max` fire: v0.6.0 removed that collector. The likely-exploitability action between the
+    two is an action, which a boot record has no step to run, so its place in the order is its schedule's minute."""
     steps = _record(name)["population"]["steps"]
     fires = [(i, s) for i, s in enumerate(steps) if s["type"] == "fire-collector"]
     assert [(s["key"], s.get("configuration")) for _, s in fires] == [
         ("fedramp_20x_vdr:vdr_exposures", EXPOSURES_CONFIGURATION),
-        ("fedramp_20x_vdr:vdr_max", None),
         ("stackarmor_vdr:stackarmor_eval", STACKARMOR_CONFIGURATION),
     ]
     last_seed = max(i for i, s in enumerate(steps) if s["type"] == "seed-plugin")
@@ -57,6 +60,46 @@ def test_each_target_configuration_is_seeded_or_declared_by_the_record(name: str
     (declared,) = [c for c in record["configurations"] if c["entity_id"] == STACKARMOR_CONFIGURATION]
     assert declared["collector"] == "stackarmor_vdr:stackarmor_eval" and declared["enabled"] is True
     assert EXPOSURES_CONFIGURATION not in {c["entity_id"] for c in record["configurations"]}  # the plugin seeds it
+
+
+@pytest.mark.spec("req-rampart-20x-playground-boot-8")
+@pytest.mark.parametrize("name", ["demo", "codespace"])
+def test_one_exploitability_configuration_states_both_thresholds_and_stackarmor_states_neither(name: str) -> None:
+    record = _record(name)
+    declared = [c for c in record["configurations"] if c.get("action") == "fedramp_20x_vdr:kev_epss_exploitability"]
+    (kev_epss,) = declared  # the action allows one configuration per grid
+    assert kev_epss["entity_id"] == KEV_EPSS_CONFIGURATION and kev_epss["enabled"] is True
+    assert kev_epss["settings"] == {"epss_irv": 0.20, "epss_non_irv": 0.55}
+    (stackarmor,) = [c for c in record["configurations"] if c["entity_id"] == STACKARMOR_CONFIGURATION]
+    assert not {"epss_irv", "epss_non_irv"} & set(stackarmor["settings"])  # removed in stackarmor_vdr 0.10.0
+
+
+@pytest.mark.spec("req-rampart-20x-playground-boot-8")
+@pytest.mark.parametrize("name", ["demo", "codespace"])
+def test_both_coalfire_configurations_state_the_fallback_sources_and_name_alas(name: str) -> None:
+    """coalfire_vdr 0.2.0 requires `cvss_fallback_sources` with no default; a record without it is refused at boot."""
+    coalfire = [c for c in _record(name)["configurations"] if c.get("action") == "coalfire_vdr:coalfire_eval"]
+    assert len(coalfire) == 2  # the playground's and the whitepaper's
+    assert all(c["settings"]["cvss_fallback_sources"] == ["CSAF:https://alas.aws.amazon.com"] for c in coalfire)
+
+
+@pytest.mark.spec("req-rampart-20x-playground-boot-8")
+def test_the_hourly_order_is_exposures_then_exploitability_then_stackarmor() -> None:
+    """Minutes 50, 0 and 10: each run reads what the one before it wrote in the same hour's pass."""
+    minutes = {b: int(cron.split()[0]) for b, (_path, cron, _target) in SCHEDULES.items()}
+    after_exposures = {b: (m - minutes["vdr_exposures_schedule"]) % 60 for b, m in minutes.items()}
+    assert sorted(after_exposures, key=after_exposures.get) == [
+        "vdr_exposures_schedule", "kev_epss_exploitability_schedule", "stackarmor_eval_schedule",
+    ]
+
+
+@pytest.mark.spec("req-rampart-20x-playground-boot-8")
+@pytest.mark.parametrize("name", ["demo", "codespace", "ci"])
+def test_no_record_or_bundle_names_the_removed_vdr_max(name: str) -> None:
+    record = _record(name)
+    assert not [s for s in record["population"]["steps"] if "vdr_max" in (s.get("key", "") + s.get("bundle", ""))]
+    assert not [b for b in _manifest()["grift"] if "vdr_max" in b]
+    assert not list(GRIFT.glob("vdr-max*"))
 
 
 @pytest.mark.spec("req-rampart-20x-playground-boot-8")
@@ -103,7 +146,8 @@ def test_the_method_plugins_are_seeded_by_named_bundle_never_whole(name: str) ->
     named = {
         plugin: [s.get("bundle") for s in seeds if s["plugin"] == plugin] for plugin in ("stackarmor_vdr", "coalfire_vdr")
     }
-    # The bundles stackarmor_vdr v0.9.9 and coalfire_vdr v0.1.2 declare, in manifest order: the set seeded before.
+    # Each plugin's own data bundles, in manifest order. Both also declare an opt-in `pages` bundle (stackarmor_vdr
+    # v0.10.0, coalfire_vdr v0.2.0), which the playground does not seed: it has its own pages.
     assert named == {
         "stackarmor_vdr": ["archetypes", "method_policy"],
         "coalfire_vdr": ["calibration", "effect_levels"],

@@ -171,12 +171,12 @@ class TestPage:
         assert cols[0]["minWidth"] + sum(c["width"] for c in fixed) <= 1216  # fits a 1280 px window without scrolling
 
     @pytest.mark.spec("req-rampart-20x-playground-page-stackarmor-13")
-    def test_the_page_orders_before_vdr_max_in_the_section(self) -> None:
+    def test_the_page_orders_first_in_the_section(self) -> None:
         (page,) = [n for n in _of(self.nodes, "page")]
-        vdr = json.loads((GRIFT / "vdr-max-page.grift.json").read_text(encoding="utf-8"))["batches"][0]
-        (vdr_page,) = [n for n in vdr["nodes"] if n["entity"]["entity_type"] == "page"]
+        coalfire = json.loads((GRIFT / "coalfire-page.grift.json").read_text(encoding="utf-8"))["batches"][0]
+        (coalfire_page,) = [n for n in coalfire["nodes"] if n["entity"]["entity_type"] == "page"]
         # Higher nav_weight sorts first (spec-web-navigation, req-web-nav-page-weight).
-        assert page["node"]["nav_weight"] == 20 > vdr_page["node"]["nav_weight"] == 10
+        assert page["node"]["nav_weight"] == 20 > coalfire_page["node"]["nav_weight"]
 
     @pytest.mark.spec("req-rampart-20x-playground-page-stackarmor-3")
     def test_who_requires_what_leaves_out_the_memo_programs(self) -> None:
@@ -200,4 +200,4 @@ class TestPage:
         ci = json.loads((PACKAGE_ROOT / "boot" / "ci.boot.json").read_text(encoding="utf-8"))
         assert "stackarmor_vdr" not in [p["slug"] for p in ci["install"]["plugins"]]
         bundles = {s.get("bundle") for s in ci["population"]["steps"] if s.get("plugin") == "rampart_20x_playground"}
-        assert not {"stackarmor_examples", "stackarmor_page", "pain", "vdr_implementations", "vdr_max_nav", "stackarmor_finding_page"} & bundles
+        assert not {"stackarmor_examples", "stackarmor_page", "pain", "vdr_implementations", "stackarmor_finding_page"} & bundles

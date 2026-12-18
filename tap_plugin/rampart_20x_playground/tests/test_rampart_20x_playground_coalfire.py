@@ -47,6 +47,8 @@ def _configurations(record: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 PLAYGROUND = "Coalfire VDR evaluations"
 PAPER_CONFIG = "Coalfire whitepaper inputs (not for use)"
+#: Amazon's ALAS advisories, the one fallback issuer both configurations name (owner ruling 2026-12-18).
+ALAS_FALLBACK = ["CSAF:https://alas.aws.amazon.com"]
 
 
 class TestExamples:
@@ -120,8 +122,8 @@ class TestConfigurations:
     def test_both_are_declared_alike_in_both_records(self) -> None:
         demo, codespace = _configurations(_record("demo")), _configurations(_record("codespace"))
         assert demo == codespace and sorted(demo) == sorted([PLAYGROUND, PAPER_CONFIG])
-        assert demo[PLAYGROUND]["settings"] == {"default_n_rating": "N4", "unstated_agency_scope": "more_than_one"}
-        assert demo[PAPER_CONFIG]["settings"] == {"default_n_rating": "N3", "unstated_agency_scope": "one"}
+        assert demo[PLAYGROUND]["settings"] == {"default_n_rating": "N4", "unstated_agency_scope": "more_than_one", "cvss_fallback_sources": ALAS_FALLBACK}
+        assert demo[PAPER_CONFIG]["settings"] == {"default_n_rating": "N3", "unstated_agency_scope": "one", "cvss_fallback_sources": ALAS_FALLBACK}
         assert all(c["enabled"] is True and "secret" not in c and "secret_ref" not in c for c in demo.values())
 
     @pytest.mark.spec("req-rampart-20x-playground-coalfire-configurations-2")
@@ -213,13 +215,12 @@ class TestPage:
         assert self._search_of("playground-coalfire-missing")["input_schema"]["properties"]["view"]["default"] == "by_missing"
 
     @pytest.mark.spec("req-rampart-20x-playground-page-coalfire-4")
-    def test_it_nests_under_vdr_implementations_between_stackarmor_and_vdr_max(self) -> None:
+    def test_it_nests_under_vdr_implementations_after_stackarmor(self) -> None:
         (page,) = _of(self.batch, "page")
         (section,) = _of(_batch("vdr-implementations.grift.json"), "page")
         assert _edges(self.batch, "NESTS_UNDER") == [(page["entity"]["entity_id"], section["entity"]["entity_id"])]
         (stackarmor,) = _of(_batch("stackarmor-page.grift.json"), "page")
-        (vdr_max,) = _of(_batch("vdr-max-page.grift.json"), "page")
-        assert stackarmor["node"]["nav_weight"] > page["node"]["nav_weight"] > vdr_max["node"]["nav_weight"]
+        assert stackarmor["node"]["nav_weight"] > page["node"]["nav_weight"] > 0
 
     @pytest.mark.spec("req-rampart-20x-playground-page-coalfire-5")
     def test_the_whitepaper_is_linked_and_only_two_panels_are_prose(self) -> None:
