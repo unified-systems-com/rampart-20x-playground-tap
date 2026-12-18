@@ -101,7 +101,7 @@ sha256 = "2773ca1d5349de0c4bdb6be0b4832103b4f5168e1263b935201e48e027aef21c"
 [[boot.records]]
 name = "local"
 description = "The record the stack on someone's own machine boots (deploy/compose.yml): the codespace record plus the MCP plugin, its route switched on, and TAP's agent sign-in server with a signing key the installation mints."
-sha256 = "6112cf717a8bc21ef985b1526903fce2d16e61dfce1925a1f686669d07a851b3"
+sha256 = "7eea20bf8158d6df19bf5c7bfdda522b6439fd3f6f5e8c85647e4f308051e880"
 
 [[boot.records]]
 name = "ci"
