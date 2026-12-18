@@ -11,6 +11,8 @@ import re
 import uuid
 from pathlib import Path
 
+import pytest
+
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 GRIFT = PACKAGE_ROOT / "grift"
 
@@ -214,6 +216,31 @@ class TestInventorySoftware:
             category = SOFTWARE_CATEGORY.get(node["entity"]["entity_type"])
             assert dims.get("inventory") == category, node["entity"]["name"]
             assert dims["dcom"] == "design", node["entity"]["name"]
+
+    @pytest.mark.spec("req-rampart-20x-playground-inventory-packages")
+    def test_every_package_and_every_key_that_names_one_states_its_distro(self) -> None:
+        """computing_core v0.16.1 keys a package by (ecosystem, distro, name, version) and refuses a seed without
+        `distro`; the demo and codespace boots stopped on that until the seeds stated it."""
+        keyed = ("computing_core__package", "computing_core__source_package")
+        expected = {"apk": "wolfi", "pypi": "none", "npm": "none", "generic": "none"}
+        seen = 0
+        for path in sorted(GRIFT.glob("*.grift.json")):
+            for batch in json.loads(path.read_text(encoding="utf-8"))["batches"]:
+                for node in batch.get("nodes", []):
+                    if node["entity"]["entity_type"] in keyed:
+                        fields = node["node"]
+                        assert fields.get("distro") == expected[fields["ecosystem"]], (path.name, fields["name"])
+                        if fields["ecosystem"] == "apk" and fields.get("purl"):
+                            assert fields["purl"].startswith("pkg:apk/wolfi/"), fields["purl"]
+                            assert fields["distro_release"] == "wolfi-20230201", fields["name"]
+                        seen += 1
+                for edge in batch.get("edges", []):
+                    for side in ("from_key", "to_key"):
+                        key = edge["edge"].get(side)
+                        if key and key["entity_type"] in keyed:
+                            assert key["key"].get("distro") == expected[key["key"]["ecosystem"]], (path.name, key)
+                            seen += 1
+        assert seen == 343  # 262 nodes (252 in the software inventory, 5 and 5 in the two example bundles) and 81 keys
 
     def test_only_the_container_interior_is_on_the_overview(self) -> None:
         # `req-rampart-20x-playground-govcloud-layout-30`: the image host, its operating system, its packages and the two libraries the
