@@ -75,6 +75,15 @@ def test_one_exploitability_configuration_states_both_thresholds_and_stackarmor_
 
 
 @pytest.mark.spec("req-rampart-20x-playground-boot-8")
+@pytest.mark.parametrize("name", ["demo", "codespace"])
+def test_both_coalfire_configurations_state_the_fallback_sources_and_name_none(name: str) -> None:
+    """coalfire_vdr 0.2.0 requires `cvss_fallback_sources` with no default; a record without it is refused at boot."""
+    coalfire = [c for c in _record(name)["configurations"] if c.get("action") == "coalfire_vdr:coalfire_eval"]
+    assert len(coalfire) == 2  # the playground's and the whitepaper's
+    assert all(c["settings"]["cvss_fallback_sources"] == [] for c in coalfire)
+
+
+@pytest.mark.spec("req-rampart-20x-playground-boot-8")
 def test_the_hourly_order_is_exposures_then_exploitability_then_stackarmor() -> None:
     """Minutes 50, 0 and 10: each run reads what the one before it wrote in the same hour's pass."""
     minutes = {b: int(cron.split()[0]) for b, (_path, cron, _target) in SCHEDULES.items()}

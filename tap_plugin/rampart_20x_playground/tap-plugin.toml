@@ -91,12 +91,12 @@ kev_epss_exploitability_schedule = "grift/kev-epss-exploitability-schedule.grift
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "febf6471827e55678feca30041ab263b6647879d21e198e215a67e1ff159652c"
+sha256 = "4d3908313afc8795af0b997881fea95980bd584f194ac3bdbf5e8377bd584124"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "067556dfc4d94c9c0b4fd54808d7742bdf918cca92b8c92a8fa20ce6a2811b4c"
+sha256 = "d5d0841d88c5a3110d960c4da71c71ff03023d959940dfd54dbad1d3d3c13674"
 
 [[boot.records]]
 name = "ci"

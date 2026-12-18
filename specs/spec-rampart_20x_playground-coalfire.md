@@ -46,7 +46,7 @@ RID: `req-rampart-20x-playground-coalfire-configurations`
 
 Status: `Proposed`
 
-`coalfire_vdr`'s `coalfire_eval` action has two required settings and no default, so the demo and codespace records declare its configurations.
+`coalfire_vdr`'s `coalfire_eval` action has three required settings and no default, so the demo and codespace records declare its configurations. The third, `cvss_fallback_sources` (required from `coalfire_vdr` v0.2.0), is `[]` in both: no other issuer's CVSS 3.x rating is scored when a vulnerability's own vector is not 3.0 or 3.1, as before the setting existed.
 
 - **Coalfire VDR evaluations**: `default_n_rating` `N4`, `unstated_agency_scope` `more_than_one`. The playground's own. N4 is the owner's choice (2026-12-11): the whitepaper's N3 is the level for an effect on one agency, and no offering here is single-tenant. `grift/coalfire-eval-schedule.grift.json` runs it hourly at minute 20, and the page's Searches read it.
 - **Coalfire whitepaper inputs (not for use)**: `N3` and `one`. The whitepaper's own inputs, declared so the examples table can show the whitepaper's results. It is a reproduction of the whitepaper and not a setting to rate with. It is never scheduled and never run, so no stored evaluation carries it.

@@ -120,8 +120,8 @@ class TestConfigurations:
     def test_both_are_declared_alike_in_both_records(self) -> None:
         demo, codespace = _configurations(_record("demo")), _configurations(_record("codespace"))
         assert demo == codespace and sorted(demo) == sorted([PLAYGROUND, PAPER_CONFIG])
-        assert demo[PLAYGROUND]["settings"] == {"default_n_rating": "N4", "unstated_agency_scope": "more_than_one"}
-        assert demo[PAPER_CONFIG]["settings"] == {"default_n_rating": "N3", "unstated_agency_scope": "one"}
+        assert demo[PLAYGROUND]["settings"] == {"default_n_rating": "N4", "unstated_agency_scope": "more_than_one", "cvss_fallback_sources": []}
+        assert demo[PAPER_CONFIG]["settings"] == {"default_n_rating": "N3", "unstated_agency_scope": "one", "cvss_fallback_sources": []}
         assert all(c["enabled"] is True and "secret" not in c and "secret_ref" not in c for c in demo.values())
 
     @pytest.mark.spec("req-rampart-20x-playground-coalfire-configurations-2")
