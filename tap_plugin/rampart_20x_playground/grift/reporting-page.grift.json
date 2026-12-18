@@ -369,7 +369,7 @@
           },
           "node": {
             "name": "playground — report deadlines",
-            "description": "vdr-summary, the counts row for the Deadlines section: evaluation_overdue, remediation_overdue, acceptance_reached and detection_unobserved in one row. Remediation and acceptance are a worst-case bound: in v0 every finding is counted from first detection under the worst-case row and no evaluation is complete (req-fedramp-20x-vdr-deadlines-4).",
+            "description": "vdr-summary, the counts row for the Deadlines section, read for scheme stackarmor (the runner requires a scheme): evaluation_overdue, remediation_overdue, acceptance_reached and detection_unobserved in one row. Remediation and acceptance are a worst-case bound: in v0 every finding is counted from first detection under the worst-case row and no evaluation is complete (req-fedramp-20x-vdr-deadlines-4).",
             "search_type": "module",
             "root": "node",
             "definition": {
@@ -381,6 +381,10 @@
                 "view": {
                   "type": "string",
                   "default": "counts"
+                },
+                "scheme": {
+                  "type": "string",
+                  "default": "stackarmor"
                 }
               }
             }

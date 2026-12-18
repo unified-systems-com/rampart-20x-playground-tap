@@ -98,10 +98,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.5.15",
-          "commit": "fc7b2d8b3c945dc2a383484ee852c4d6e934dea2"
+          "rev": "v0.6.0",
+          "commit": "1827e1dd5798ef7098c893df06509f9ea012c5b0"
         },
-        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-…-9ce290fb5872 and 01a222e8-…-9ce12412daaf), which 0.5.2 still seeds."
+        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping bundle's hourly Schedule targets its not-configurable run configuration (01a222e8-…-9ce290fb5872), which its run_configuration bundle seeds. v0.6.0 removed the vdr_max collector and its configuration; likely exploitability and reachability are analysis records there."
       },
       {
         "slug": "rampart_20x_playground",
@@ -222,7 +222,7 @@
         "plugin": "fedramp_20x_vdr",
         "bundle": "run_configuration",
         "enabled": true,
-        "note": "fedramp_20x_vdr's not-configurable run configurations for vdr_max and coverage_snapshot, which the classification_mapping and vdr_max_page Schedules target (req-tap-cares-runconfig-seed-guard-3)."
+        "note": "fedramp_20x_vdr's not-configurable run configurations (coverage_snapshot and vdr_exposures); the classification_mapping Schedule targets the first (req-tap-cares-runconfig-seed-guard-3)."
       },
       {
         "type": "seed-plugin",
@@ -264,12 +264,6 @@
         "type": "seed-plugin",
         "plugin": "rampart_20x_playground",
         "bundle": "reporting_page",
-        "enabled": true
-      },
-      {
-        "type": "seed-plugin",
-        "plugin": "rampart_20x_playground",
-        "bundle": "vdr_max_page",
         "enabled": true
       }
     ]

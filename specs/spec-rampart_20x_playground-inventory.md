@@ -213,6 +213,7 @@ source holds none (`uv.lock` carries none).
 - No two rows share ecosystem, name and version.
 - Every row names its source, and no row says `sbom` before a generated SBOM is its source.
 - The web image's host has an `INSTALLS_PACKAGE` edge to each row.
+- Every seeded package and source package states `distro`, as `computing_core` v0.16.1 and later require for the key `(ecosystem, distro, name, version)`: an `apk` row carries the distribution its package URL names (`wolfi`, with the release `wolfi-20230201` as `distro_release` on a package), and every other row carries the declared token `none`. Every edge that names a package by key states the same `distro`. A seed without it is refused on import and the boot stops.
 
 ### Operating Systems
 ----

@@ -22,7 +22,7 @@ Status: `Proposed`
 
 `grift/coalfire-examples.grift.json` holds, for each of the whitepaper's examples A, B, C and D, and for D as reclassified: a fictional vulnerability (`CVE-2099-9001` to `CVE-2099-9005`) whose CVSS 3.1 vector is chosen to give the whitepaper's score, since the whitepaper prints scores and bands and no vectors; a fictional asset (a host) and component; an open finding (source `coalfire-paper`, key `paper-example-<k>`) that the component carries, that concerns the vulnerability and that was found on the asset; and the `coalfire_vdr` stamps on the asset that state the whitepaper's inputs. Example B has no stamp: it is the whitepaper's unclassified asset. The whitepaper's own result is written in each finding's `summary`.
 
-Unlike the StackArmor memo examples, these findings concern a vulnerability, because the method rates an open exposure and an exposure needs one. They therefore also appear wherever open vulnerability findings appear: the Vulnerabilities page, the StackArmor findings table (as unclassified assets), VDR MAX and the VDR reports. Every name says it is a whitepaper example, and every vulnerability title ends `(fictional)`.
+Unlike the StackArmor memo examples, these findings concern a vulnerability, because the method rates an open exposure and an exposure needs one. They therefore also appear wherever open vulnerability findings appear: the Vulnerabilities page, the StackArmor findings table (as unclassified assets) and the VDR reports. Every name says it is a whitepaper example, and every vulnerability title ends `(fictional)`.
 
 | Example | Criticality | Vector and stamp | Agencies | Whitepaper's result |
 | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ RID: `req-rampart-20x-playground-coalfire-configurations`
 
 Status: `Proposed`
 
-`coalfire_vdr`'s `coalfire_eval` action has two required settings and no default, so the demo and codespace records declare its configurations.
+`coalfire_vdr`'s `coalfire_eval` action has three required settings and no default, so the demo and codespace records declare its configurations. The third, `cvss_fallback_sources` (required from `coalfire_vdr` v0.2.0), is `["CSAF:https://alas.aws.amazon.com"]` in both (owner ruling 2026-12-18): when a vulnerability's own vector is not CVSS 3.0 or 3.1, Amazon's ALAS rating of the same CVE is scored where the grid holds one, and the exposure takes the level for a missing input where it does not.
 
 - **Coalfire VDR evaluations**: `default_n_rating` `N4`, `unstated_agency_scope` `more_than_one`. The playground's own. N4 is the owner's choice (2026-12-11): the whitepaper's N3 is the level for an effect on one agency, and no offering here is single-tenant. `grift/coalfire-eval-schedule.grift.json` runs it hourly at minute 20, and the page's Searches read it.
 - **Coalfire whitepaper inputs (not for use)**: `N3` and `one`. The whitepaper's own inputs, declared so the examples table can show the whitepaper's results. It is a reproduction of the whitepaper and not a setting to rate with. It is never scheduled and never run, so no stored evaluation carries it.
@@ -106,7 +106,7 @@ Each Search states its configuration and the FedRAMP class (`c`, the class the w
 | req-rampart-20x-playground-page-coalfire-1 | Page And Panels | Proposed | The page has slug `/playground/coalfire`, and every panel its layout names exists and is used by the page through `USES_PANEL`. | |
 | req-rampart-20x-playground-page-coalfire-2 | Panels Read Searches | Proposed | Each data panel is bound by one `USES_SEARCH` edge to a Search that names a `coalfire_vdr` runner, and no panel computes a figure itself. | Projects are data. |
 | req-rampart-20x-playground-page-coalfire-3 | Each Search Names Its Configuration | Proposed | Every Search's `input_schema` gives `configuration_id` a default that is one of the two declared configurations; only the examples Search names the whitepaper's, and it also limits its rows to `coalfire-paper`. | |
-| req-rampart-20x-playground-page-coalfire-4 | Beside StackArmor | Proposed | The page nests (`NESTS_UNDER`) under `/playground/vdr-implementations` and has `nav_weight` 15, so it sorts after StackArmor (20) and before VDR MAX (10). | |
+| req-rampart-20x-playground-page-coalfire-4 | Beside StackArmor | Proposed | The page nests (`NESTS_UNDER`) under `/playground/vdr-implementations` and has `nav_weight` 15, so it sorts after StackArmor (20). | |
 | req-rampart-20x-playground-page-coalfire-5 | The Whitepaper Is Linked | Proposed | The introduction carries the whitepaper's address, and the only prose on the page is the two text panels. | |
 | req-rampart-20x-playground-page-coalfire-6 | Rows Open The Walk-Through | Proposed | The examples and findings tables have a `row_url_template` that carries `finding_id`, `component_id`, `owner_id` and `configuration_id`, each a field of every row, so a row opens under the configuration it was rated with. | A row with no owner has no link. |
 

@@ -6,7 +6,7 @@
     "secret_key": "environment",
     "note": "Development and CI: TAP_GRID_ID and SECRET_KEY come from the environment, and no initializer runs (tap#1731)."
   },
-  "description": "rampart_20x_playground demo record: identity_core, administrivia, dcom, aws_core, computing_core, git_core, compliance_core, github_core, fedramp_20x_ksi, fedramp_20x_vdr, stackarmor_vdr, coalfire_vdr, vuln_mosaic and rampart_20x, plus this plugin, each pinned by the peeled commit SHA beside its tag, the plugin itself by its release tag (rampart_20x by its v0.1.0 release). Every source is a public repository, so the record needs no install credential. Seven hourly schedules run: the classification mapping snapshot and the VDR max evaluations (minute 0, both read the local grid only), the StackArmor evaluations (minute 10, reads the local grid only), the Coalfire evaluations (minute 20, reads the local grid only), the KSI catalog (minute 17, fetches from raw.githubusercontent.com), the vuln_mosaic refresh (minute 41, fetches public CVE data from github.com, www.cisa.gov and epss.empiricalsecurity.com) and the VDR Exposures run (minute 50, reads the local grid only). The deployment inventory is mock data; the findings are a captured snapshot of real scans of TAP itself. Okta, Duo, Teleport and highbar are deliberately absent. Login is by the local passkey that spawn-session.sh replays into the stack (req-tap-auth-passkey-dev-bootstrap), not by anything in this record.",
+  "description": "rampart_20x_playground demo record: identity_core, administrivia, dcom, aws_core, computing_core, git_core, compliance_core, github_core, fedramp_20x_ksi, fedramp_20x_vdr, stackarmor_vdr, coalfire_vdr, vuln_mosaic and rampart_20x, plus this plugin, each pinned by the peeled commit SHA beside its tag, the plugin itself by its release tag (rampart_20x by its v0.1.0 release). Every source is a public repository, so the record needs no install credential. Seven hourly schedules run: the classification mapping snapshot and the likely-exploitability run (minute 0, both read the local grid only), the StackArmor evaluations (minute 10, reads the local grid only), the Coalfire evaluations (minute 20, reads the local grid only), the KSI catalog (minute 17, fetches from raw.githubusercontent.com), the vuln_mosaic refresh (minute 41, fetches public CVE data from github.com, www.cisa.gov and epss.empiricalsecurity.com) and the VDR Exposures run (minute 50, reads the local grid only). The deployment inventory is mock data; the findings are a captured snapshot of real scans of TAP itself. Okta, Duo, Teleport and highbar are deliberately absent. Login is by the local passkey that spawn-session.sh replays into the stack (req-tap-auth-passkey-dev-bootstrap), not by anything in this record.",
   "install": {
     "plugins": [
       {
@@ -119,10 +119,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.5.15",
-          "commit": "fc7b2d8b3c945dc2a383484ee852c4d6e934dea2"
+          "rev": "v0.6.0",
+          "commit": "1827e1dd5798ef7098c893df06509f9ea012c5b0"
         },
-        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping and VDR MAX bundles' hourly Schedules target its two not-configurable run configurations (01a222e8-…-9ce290fb5872 and 01a222e8-…-9ce12412daaf), which 0.5.2 still seeds."
+        "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping bundle's hourly Schedule targets its not-configurable run configuration (01a222e8-…-9ce290fb5872), which its run_configuration bundle seeds. v0.6.0 removed the vdr_max collector and its configuration; likely exploitability and reachability are analysis records there."
       },
       {
         "slug": "stackarmor_vdr",
@@ -130,10 +130,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/stackarmor-vdr-tap",
-          "rev": "v0.9.9",
-          "commit": "2e60ae88e653ad6b684ceb3c3924762982b1d22a"
+          "rev": "v0.10.0",
+          "commit": "b3b0c3fdb1b6f505ba83e8675a7c9e8d661b56bd"
         },
-        "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr (it requires fedramp-20x-vdr-tap >=0.5.2,<0.6), computing_core and compliance_core; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
+        "note": "The PAIN method for FedRAMP VDR (the stackArmor method). Installed after fedramp_20x_vdr (v0.10.0 needs its v0.6.0 or later), computing_core and compliance_core; it seeds the sixteen archetype nodes the pain bundle's stamps point at."
       },
       {
         "slug": "coalfire_vdr",
@@ -141,10 +141,10 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/coalfire-vdr-tap",
-          "rev": "v0.1.2",
-          "commit": "bd9bd0832702e25b4c9688fddf31dde68cd54de4"
+          "rev": "v0.2.0",
+          "commit": "b5e8264fef832ff79551cdde0a95db15bc5fdb6a"
         },
-        "note": "Coalfire's PAIN rating method for FedRAMP VDR, beside the stackArmor method. Installed after fedramp_20x_vdr, computing_core and compliance_core, which it requires (fedramp-20x-vdr-tap >=0.5.7,<0.6). A public repository: no install credential."
+        "note": "Coalfire's PAIN rating method for FedRAMP VDR, beside the stackArmor method. Installed after fedramp_20x_vdr, computing_core and compliance_core, which it requires (v0.2.0 needs fedramp_20x_vdr v0.6.0 or later). A public repository: no install credential."
       },
       {
         "slug": "vuln_mosaic",
@@ -276,14 +276,7 @@
         "configuration": "01a2282e-be66-76e7-a86e-938abc79e0cb",
         "enabled": true,
         "run_mode": "full",
-        "note": "Derives the open VDR exposures from the playground's seeded findings and their reach, once, before the VDR max and StackArmor evaluators read them; without it both find 0 open exposures. The configuration is the exposures collector's not-configurable one, which fedramp_20x_vdr's run_configuration bundle seeds (the bare fedramp_20x_vdr step above). The vdr_exposures_schedule bundle runs it hourly at minute 50."
-      },
-      {
-        "type": "fire-collector",
-        "key": "fedramp_20x_vdr:vdr_max",
-        "enabled": true,
-        "run_mode": "full",
-        "note": "Gives every open vulnerability-linked finding its all-null VDR max evaluation, once, after the playground's findings are seeded, so the VDR max page has evaluations to show."
+        "note": "Derives the open VDR exposures from the playground's seeded findings and their reach, once, before the StackArmor evaluator reads them; without it the evaluator finds 0 open exposures. The configuration is the exposures collector's not-configurable one, which fedramp_20x_vdr's run_configuration bundle seeds (the bare fedramp_20x_vdr step above). The vdr_exposures_schedule bundle runs it hourly at minute 50."
       },
       {
         "type": "fire-collector",
@@ -291,7 +284,7 @@
         "configuration": "01a22858-762f-7149-aab4-9e27434921ba",
         "enabled": true,
         "run_mode": "full",
-        "note": "Scores every open VDR exposure with the stackArmor method, once, after the VDR max evaluations, with the configuration this record declares below. The stackarmor_eval_schedule bundle runs it hourly at minute 10."
+        "note": "Gives every open VDR exposure its stackArmor PAIN, once, after the exposures run, with the configuration this record declares below. Likely exploitability is not the method's since stackarmor_vdr 0.10.0: fedramp_20x_vdr's kev_epss_exploitability action records it, hourly at minute 0 (the kev_epss_exploitability_schedule bundle), and a boot record has no step that runs an action. The stackarmor_eval_schedule bundle runs it hourly at minute 10."
       }
     ]
   },
@@ -303,6 +296,18 @@
     }
   },
   "configurations": [
+    {
+      "entity_id": "01a28767-c1e3-7a7b-b3cc-b0dfd50681a3",
+      "action": "fedramp_20x_vdr:kev_epss_exploitability",
+      "name": "KEV and EPSS exploitability",
+      "description": "The two EPSS thresholds above which an open exposure is likely exploitable: 0.20 when it is reachable or not analyzed, 0.55 when it is not reachable.",
+      "settings": {
+        "epss_irv": 0.2,
+        "epss_non_irv": 0.55
+      },
+      "enabled": true,
+      "note": "fedramp_20x_vdr's kev_epss_exploitability action is configurable and seeds no configuration, so this entry declares it; both thresholds are required and have no default. 0.20 and 0.55 are the values the StackArmor configuration carried until stackarmor_vdr 0.10.0 moved the decision to this action. The action allows one configuration per grid. A boot record has no step that runs an action, so its first run is the kev_epss_exploitability_schedule bundle's, at the top of the hour; until then an exposure's likely exploitability is not analyzed and reads as the worst case. No secret: it reads only the grid."
+    },
     {
       "entity_id": "01a22858-762f-7149-aab4-9e27434921ba",
       "collector": "stackarmor_vdr:stackarmor_eval",
@@ -322,13 +327,11 @@
         "u1": 0.28,
         "u2": 0.56,
         "theta3": 0.933,
-        "epss_irv": 0.2,
-        "epss_non_irv": 0.55,
         "multi_agency": 1,
         "fedramp_class": "d"
       },
       "enabled": true,
-      "note": "stackarmor_vdr's stackarmor_eval method writer is configurable, so no plugin seed creates it (req-tap-cares-runconfig-seed-guard-2): this entry does, with every governed value stated (the StackArmor memo's parameters, as sent by the regscale session 2026-11-29). No secret: the method reads only the grid."
+      "note": "stackarmor_vdr's stackarmor_eval method writer is configurable, so no plugin seed creates it (req-tap-cares-runconfig-seed-guard-2): this entry does, with every governed value stated (the StackArmor memo's parameters, as sent by the regscale session 2026-11-29). The two EPSS thresholds left these settings with stackarmor_vdr 0.10.0 and are the kev_epss_exploitability configuration's above. No secret: the method reads only the grid."
     },
     {
       "entity_id": "01a2686d-eabb-70a1-9000-5ec4beb863e0",
@@ -337,10 +340,13 @@
       "description": "The playground's settings for Coalfire's method: an exposure the method cannot rate is N4, and an asset that states no agency scope counts as more than one agency.",
       "settings": {
         "default_n_rating": "N4",
-        "unstated_agency_scope": "more_than_one"
+        "unstated_agency_scope": "more_than_one",
+        "cvss_fallback_sources": [
+          "CSAF:https://alas.aws.amazon.com"
+        ]
       },
       "enabled": true,
-      "note": "coalfire_vdr's coalfire_eval action is configurable, so no plugin seed creates its configuration: this entry does. N4 is the owner's choice for the playground (2026-12-11): the whitepaper's N3 fits an effect on one agency, and no offering here is single-tenant. The coalfire_eval_schedule bundle runs it hourly at minute 20, and the Coalfire page's Searches read it. No secret: the action reads only the grid."
+      "note": "coalfire_vdr's coalfire_eval action is configurable, so no plugin seed creates its configuration: this entry does. N4 is the owner's choice for the playground (2026-12-11): the whitepaper's N3 fits an effect on one agency, and no offering here is single-tenant. The coalfire_eval_schedule bundle runs it hourly at minute 20, and the Coalfire page's Searches read it. No secret: the action reads only the grid. cvss_fallback_sources is required from coalfire_vdr 0.2.0 and has no default; it names Amazon's ALAS advisories (owner ruling 2026-12-18), so a vulnerability whose own vector is not 3.0 or 3.1 is scored from ALAS's CVSS 3.x rating of the same CVE where the grid holds one, and takes the level for a missing input where it does not."
     },
     {
       "entity_id": "01a2686d-eb2f-770a-9929-a08463c6afd6",
@@ -349,10 +355,13 @@
       "description": "The whitepaper's own inputs, shown to check the method against the whitepaper's worked examples: N3 when an input is missing, one agency when an asset states no scope. Not a setting to rate with; the playground rates at N4.",
       "settings": {
         "default_n_rating": "N3",
-        "unstated_agency_scope": "one"
+        "unstated_agency_scope": "one",
+        "cvss_fallback_sources": [
+          "CSAF:https://alas.aws.amazon.com"
+        ]
       },
       "enabled": true,
-      "note": "Read only by the Coalfire page's examples table, which computes on read. It is never scheduled and never run, so no stored evaluation carries it and the last-run-wins rule never mixes it with the playground's configuration."
+      "note": "Read only by the Coalfire page's examples table, which computes on read. It is never scheduled and never run, so no stored evaluation carries it and the last-run-wins rule never mixes it with the playground's configuration. cvss_fallback_sources is required from coalfire_vdr 0.2.0 and has no default; it names Amazon's ALAS advisories (owner ruling 2026-12-18), so a vulnerability whose own vector is not 3.0 or 3.1 is scored from ALAS's CVSS 3.x rating of the same CVE where the grid holds one, and takes the level for a missing input where it does not."
     },
     {
       "entity_id": "01a23a6c-42ca-7ffe-9b3e-396ab3d7d64c",

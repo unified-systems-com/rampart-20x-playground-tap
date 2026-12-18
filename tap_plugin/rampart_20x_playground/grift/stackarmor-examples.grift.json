@@ -45,6 +45,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "memo-example-1-component",
             "version": "1.0.0"
           }
@@ -153,6 +154,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "memo-example-2-component",
             "version": "1.0.0"
           }
@@ -261,6 +263,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "memo-example-3-component",
             "version": "1.0.0"
           }
@@ -369,6 +372,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "memo-example-4-component",
             "version": "1.0.0"
           }
@@ -477,6 +481,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "memo-example-5-component",
             "version": "1.0.0"
           }
