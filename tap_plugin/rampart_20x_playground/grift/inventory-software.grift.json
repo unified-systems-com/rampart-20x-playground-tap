@@ -132,6 +132,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "apk-tools",
             "version": "2.14.10-r16",
             "architecture": "aarch64",
@@ -166,6 +168,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "bash",
             "version": "5.3-r14",
             "architecture": "aarch64",
@@ -196,6 +200,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "binutils",
             "version": "2.47-r1",
             "architecture": "aarch64",
@@ -224,6 +230,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "build-base",
             "version": "1-r10",
             "architecture": "aarch64",
@@ -258,6 +266,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "busybox",
             "version": "1.38.0-r2",
             "architecture": "aarch64",
@@ -286,6 +296,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "ca-certificates-bundle",
             "version": "20260909-r1",
             "architecture": "aarch64",
@@ -324,6 +336,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "curl",
             "version": "8.23.0-r0",
             "architecture": "aarch64",
@@ -354,6 +368,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "cyrus-sasl-heimdal-libs",
             "version": "2.1.28-r58",
             "architecture": "aarch64",
@@ -396,6 +412,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "ecpg-18",
             "version": "18.6-r5",
             "architecture": "aarch64",
@@ -432,6 +450,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "gcc",
             "version": "16.2.0-r1",
             "architecture": "aarch64",
@@ -460,6 +480,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "gdbm",
             "version": "1.26-r7",
             "architecture": "aarch64",
@@ -488,6 +510,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "git",
             "version": "2.56.0-r0",
             "architecture": "aarch64",
@@ -519,6 +543,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "glibc-2.44",
             "version": "2.44-r6",
             "architecture": "aarch64",
@@ -559,6 +585,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "glibc-2.44-dev",
             "version": "2.44-r6",
             "architecture": "aarch64",
@@ -615,6 +643,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "glibc-2.44-locale-posix",
             "version": "2.44-r6",
             "architecture": "aarch64",
@@ -687,6 +717,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "gmp",
             "version": "6.3.0-r10",
             "architecture": "aarch64",
@@ -715,6 +747,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "heimdal-libs",
             "version": "7.8.0-r53",
             "architecture": "aarch64",
@@ -749,6 +783,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "icu78-data-full",
             "version": "78.3-r4",
             "architecture": "aarch64",
@@ -817,6 +853,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "isl",
             "version": "0.28-r4",
             "architecture": "aarch64",
@@ -844,6 +882,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "keyutils-libs",
             "version": "1.6.3-r41",
             "architecture": "aarch64",
@@ -878,6 +918,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "krb5-conf",
             "version": "1.0-r10",
             "architecture": "aarch64",
@@ -930,6 +972,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "krb5-libs",
             "version": "1.22.2-r4",
             "architecture": "aarch64",
@@ -982,6 +1026,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "ld-linux-2.44",
             "version": "2.44-r6",
             "architecture": "aarch64",
@@ -1030,6 +1076,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libLLVM",
             "version": "19.1.7-r8",
             "architecture": "aarch64",
@@ -1058,6 +1106,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libLLVM-22",
             "version": "22.1.8-r6",
             "architecture": "aarch64",
@@ -1095,6 +1145,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libatomic",
             "version": "16.2.0-r1",
             "architecture": "aarch64",
@@ -1123,6 +1175,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libbrotlicommon1",
             "version": "1.2.0-r5",
             "architecture": "aarch64",
@@ -1155,6 +1209,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libbrotlidec1",
             "version": "1.2.0-r5",
             "architecture": "aarch64",
@@ -1187,6 +1243,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libbrotlienc1",
             "version": "1.2.0-r5",
             "architecture": "aarch64",
@@ -1218,6 +1276,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libbz2-1",
             "version": "1.0.8-r25",
             "architecture": "aarch64",
@@ -1255,6 +1315,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libcom_err",
             "version": "1.47.4-r3",
             "architecture": "aarch64",
@@ -1289,6 +1351,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libcrypt1-2.44",
             "version": "2.44-r6",
             "architecture": "aarch64",
@@ -1326,6 +1390,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libcrypto3",
             "version": "3.6.4-r8",
             "architecture": "aarch64",
@@ -1358,6 +1424,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libcurl-openssl4",
             "version": "8.23.0-r0",
             "architecture": "aarch64",
@@ -1406,6 +1474,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libecpg-18",
             "version": "18.6-r5",
             "architecture": "aarch64",
@@ -1443,6 +1513,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libecpg-18-dev",
             "version": "18.6-r5",
             "architecture": "aarch64",
@@ -1499,6 +1571,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libedit",
             "version": "3.1-r20",
             "architecture": "aarch64",
@@ -1527,6 +1601,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libexpat1",
             "version": "2.9.0-r0",
             "architecture": "aarch64",
@@ -1559,6 +1635,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libffi",
             "version": "3.8.0-r2",
             "architecture": "aarch64",
@@ -1586,6 +1664,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libgcc",
             "version": "16.2.0-r1",
             "architecture": "aarch64",
@@ -1614,6 +1694,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libgomp",
             "version": "16.2.0-r1",
             "architecture": "aarch64",
@@ -1642,6 +1724,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libicu78",
             "version": "78.3-r4",
             "architecture": "aarch64",
@@ -1674,6 +1758,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libidn2",
             "version": "2.3.8-r10",
             "architecture": "aarch64",
@@ -1706,6 +1792,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libldap-2.6",
             "version": "2.6.14-r0",
             "architecture": "aarch64",
@@ -1743,6 +1831,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "liblz4-1",
             "version": "1.10.0-r11",
             "architecture": "aarch64",
@@ -1780,6 +1870,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libnghttp2-14",
             "version": "1.70.0-r5",
             "architecture": "aarch64",
@@ -1817,6 +1909,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libpcre2-8-0",
             "version": "10.49-r1",
             "architecture": "aarch64",
@@ -1865,6 +1959,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libpq-18",
             "version": "18.6-r4",
             "architecture": "aarch64",
@@ -1902,6 +1998,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libpsl",
             "version": "0.23.3-r2",
             "architecture": "aarch64",
@@ -1929,6 +2027,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libquadmath",
             "version": "16.2.0-r1",
             "architecture": "aarch64",
@@ -1957,6 +2057,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libselinux",
             "version": "3.11-r2",
             "architecture": "aarch64",
@@ -1985,6 +2087,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libsepol",
             "version": "3.11-r3",
             "architecture": "aarch64",
@@ -2013,6 +2117,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libssl3",
             "version": "3.6.4-r8",
             "architecture": "aarch64",
@@ -2045,6 +2151,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libstdc++",
             "version": "16.2.0-r1",
             "architecture": "aarch64",
@@ -2073,6 +2181,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libstdc++-dev",
             "version": "16.2.0-r1",
             "architecture": "aarch64",
@@ -2107,6 +2217,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libunistring",
             "version": "1.4.2-r4",
             "architecture": "aarch64",
@@ -2135,6 +2247,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libuuid",
             "version": "2.42.4-r0",
             "architecture": "aarch64",
@@ -2163,6 +2277,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libverto",
             "version": "0.3.2-r9",
             "architecture": "aarch64",
@@ -2191,6 +2307,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libxcrypt",
             "version": "4.5.2-r5",
             "architecture": "aarch64",
@@ -2218,6 +2336,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libxcrypt-dev",
             "version": "4.5.2-r5",
             "architecture": "aarch64",
@@ -2252,6 +2372,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libxml2",
             "version": "2.15.0-r0",
             "architecture": "aarch64",
@@ -2284,6 +2406,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libxml2-2.13-2",
             "version": "2.13.9-r1",
             "architecture": "aarch64",
@@ -2322,6 +2446,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "libzstd1",
             "version": "1.5.7-r10",
             "architecture": "aarch64",
@@ -2354,6 +2480,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "linux-headers",
             "version": "7.2.11-r0",
             "architecture": "aarch64",
@@ -2388,6 +2516,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "linux-pam",
             "version": "1.7.3-r0",
             "architecture": "aarch64",
@@ -2422,6 +2552,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "make",
             "version": "4.4.1-r15",
             "architecture": "aarch64",
@@ -2452,6 +2584,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "mpc",
             "version": "1.4.1-r1",
             "architecture": "aarch64",
@@ -2480,6 +2614,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "mpdecimal",
             "version": "4.0.1-r4",
             "architecture": "aarch64",
@@ -2508,6 +2644,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "mpfr",
             "version": "4.2.2-r3",
             "architecture": "aarch64",
@@ -2535,6 +2673,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "ncurses",
             "version": "6.6.20261010-r0",
             "architecture": "aarch64",
@@ -2563,6 +2703,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "ncurses-terminfo-base",
             "version": "6.6.20261010-r0",
             "architecture": "aarch64",
@@ -2601,6 +2743,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "nghttp3",
             "version": "1.18.0-r1",
             "architecture": "aarch64",
@@ -2633,6 +2777,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "ngtcp2",
             "version": "1.25.0-r5",
             "architecture": "aarch64",
@@ -2665,6 +2811,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "openssf-compiler-options",
             "version": "20250904-r11",
             "architecture": "aarch64",
@@ -2703,6 +2851,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "openssl",
             "version": "3.6.5-r2",
             "architecture": "aarch64",
@@ -2731,6 +2881,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "openssl-3.6",
             "version": "3.6.5-r1",
             "architecture": "aarch64",
@@ -2768,6 +2920,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "openssl-3.6-dev",
             "version": "3.6.5-r1",
             "architecture": "aarch64",
@@ -2824,6 +2978,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "openssl-4.0-libcrypto",
             "version": "4.0.2-r2",
             "architecture": "aarch64",
@@ -2880,6 +3036,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "openssl-4.0-libssl",
             "version": "4.0.2-r2",
             "architecture": "aarch64",
@@ -2935,6 +3093,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "openssl-dev",
             "version": "3.6.5-r2",
             "architecture": "aarch64",
@@ -2969,6 +3129,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "openssl-provider-legacy-allowed",
             "version": "4.0.2-r3",
             "architecture": "aarch64",
@@ -3011,6 +3173,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "pkgconf",
             "version": "3.0.8-r0",
             "architecture": "aarch64",
@@ -3039,6 +3203,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "posix-cc-wrappers",
             "version": "2-r10",
             "architecture": "aarch64",
@@ -3077,6 +3243,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "postgresql-18",
             "version": "18.6-r5",
             "architecture": "aarch64",
@@ -3114,6 +3282,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "postgresql-18-base",
             "version": "18.6-r5",
             "architecture": "aarch64",
@@ -3170,6 +3340,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "postgresql-18-client",
             "version": "18.6-r4",
             "architecture": "aarch64",
@@ -3226,6 +3398,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "postgresql-18-client-base",
             "version": "18.6-r4",
             "architecture": "aarch64",
@@ -3298,6 +3472,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "postgresql-18-dev",
             "version": "18.6-r4",
             "architecture": "aarch64",
@@ -3354,6 +3530,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "py3-pip-wheel",
             "version": "26.2.1-r4",
             "architecture": "aarch64",
@@ -3433,6 +3611,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "python-3.14",
             "version": "3.14.8_git20261001-r0",
             "architecture": "aarch64",
@@ -3482,6 +3662,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "python-3.14-base",
             "version": "3.14.8_git20261001-r0",
             "architecture": "aarch64",
@@ -3538,6 +3720,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "python-3.14-base-dev",
             "version": "3.14.8_git20261001-r0",
             "architecture": "aarch64",
@@ -3610,6 +3794,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "python-3.14-dev",
             "version": "3.14.8_git20261001-r0",
             "architecture": "aarch64",
@@ -3666,6 +3852,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "readline",
             "version": "8.3-r3",
             "architecture": "aarch64",
@@ -3694,6 +3882,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "rust-1.99",
             "version": "1.99.0-r1",
             "architecture": "aarch64",
@@ -3731,6 +3921,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "sqlite-libs",
             "version": "3.54.0-r0",
             "architecture": "aarch64",
@@ -3765,6 +3957,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "tzdata",
             "version": "2026e-r0",
             "architecture": "aarch64",
@@ -3793,6 +3987,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "wolfi-base",
             "version": "1-r7",
             "architecture": "aarch64",
@@ -3827,6 +4023,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "wolfi-baselayout",
             "version": "20230201-r30",
             "architecture": "aarch64",
@@ -3860,6 +4058,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "wolfi-keys",
             "version": "1-r13",
             "architecture": "aarch64",
@@ -3894,6 +4094,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "xz",
             "version": "5.8.4-r0",
             "architecture": "aarch64",
@@ -3922,6 +4124,8 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
+            "distro_release": "wolfi-20230201",
             "name": "zlib",
             "version": "1.3.2.1_rc20260601-r0",
             "architecture": "aarch64",
@@ -3950,6 +4154,7 @@
           },
           "node": {
             "ecosystem": "npm",
+            "distro": "none",
             "name": "cytoscape",
             "version": "3.34.3",
             "architecture": "",
@@ -3978,6 +4183,7 @@
           },
           "node": {
             "ecosystem": "npm",
+            "distro": "none",
             "name": "echarts",
             "version": "6.1.0",
             "architecture": "",
@@ -4006,6 +4212,7 @@
           },
           "node": {
             "ecosystem": "npm",
+            "distro": "none",
             "name": "htmx.org",
             "version": "2.0.11",
             "architecture": "",
@@ -4034,6 +4241,7 @@
           },
           "node": {
             "ecosystem": "npm",
+            "distro": "none",
             "name": "tabulator-tables",
             "version": "6.5.3",
             "architecture": "",
@@ -4068,6 +4276,7 @@
           },
           "node": {
             "ecosystem": "npm",
+            "distro": "none",
             "name": "tap-static-vendor",
             "version": "1.0.0",
             "architecture": "",
@@ -4106,6 +4315,7 @@
           },
           "node": {
             "ecosystem": "npm",
+            "distro": "none",
             "name": "tslib",
             "version": "2.3.0",
             "architecture": "",
@@ -4134,6 +4344,7 @@
           },
           "node": {
             "ecosystem": "npm",
+            "distro": "none",
             "name": "zrender",
             "version": "6.1.0",
             "architecture": "",
@@ -4161,6 +4372,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "annotated-types",
             "version": "0.8.0",
             "architecture": "",
@@ -4221,6 +4433,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "asgiref",
             "version": "3.12.1",
             "architecture": "",
@@ -4261,6 +4474,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "ast-serialize",
             "version": "0.8.0",
             "architecture": "",
@@ -4321,6 +4535,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "attrs",
             "version": "26.1.0",
             "architecture": "",
@@ -4361,6 +4576,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "black",
             "version": "26.5.1",
             "architecture": "",
@@ -4389,6 +4605,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "cbor2",
             "version": "6.1.4",
             "architecture": "",
@@ -4417,6 +4634,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "certifi",
             "version": "2026.7.22",
             "architecture": "",
@@ -4445,6 +4663,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "cffi",
             "version": "2.1.1",
             "architecture": "",
@@ -4485,6 +4704,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "charset-normalizer",
             "version": "3.4.9",
             "architecture": "",
@@ -4545,6 +4765,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "click",
             "version": "8.4.2",
             "architecture": "",
@@ -4584,6 +4805,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "colorama",
             "version": "0.4.6",
             "architecture": "",
@@ -4624,6 +4846,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "coverage",
             "version": "7.15.4",
             "architecture": "",
@@ -4664,6 +4887,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "croniter",
             "version": "6.2.4",
             "architecture": "",
@@ -4704,6 +4928,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "crontab",
             "version": "1.0.5",
             "architecture": "",
@@ -4744,6 +4969,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "cryptography",
             "version": "50.0.0",
             "architecture": "",
@@ -4774,6 +5000,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "dj-database-url",
             "version": "3.1.2",
             "architecture": "",
@@ -4850,6 +5077,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "django",
             "version": "6.0.8",
             "architecture": "",
@@ -4890,6 +5118,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "django-allauth",
             "version": "65.19.0",
             "architecture": "",
@@ -4950,6 +5179,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "django-ninja",
             "version": "1.6.2",
             "architecture": "",
@@ -5010,6 +5240,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "django-simple-history",
             "version": "3.13.0",
             "architecture": "",
@@ -5085,6 +5316,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "django-stubs",
             "version": "6.0.9",
             "architecture": "",
@@ -5145,6 +5377,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "django-stubs-ext",
             "version": "6.0.9",
             "architecture": "",
@@ -5221,6 +5454,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "execnet",
             "version": "2.1.2",
             "architecture": "",
@@ -5261,6 +5495,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "factory-boy",
             "version": "3.3.3",
             "architecture": "",
@@ -5321,6 +5556,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "faker",
             "version": "40.36.0",
             "architecture": "",
@@ -5361,6 +5597,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "gunicorn",
             "version": "26.2.0",
             "architecture": "",
@@ -5401,6 +5638,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "idna",
             "version": "3.18",
             "architecture": "",
@@ -5429,6 +5667,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "iniconfig",
             "version": "2.3.0",
             "architecture": "",
@@ -5469,6 +5708,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "jsonschema",
             "version": "4.26.0",
             "architecture": "",
@@ -5509,6 +5749,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "jsonschema-specifications",
             "version": "2025.9.1",
             "architecture": "",
@@ -5568,6 +5809,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "lark",
             "version": "1.3.1",
             "architecture": "",
@@ -5608,6 +5850,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "librt",
             "version": "0.15.0",
             "architecture": "",
@@ -5648,6 +5891,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "mypy",
             "version": "2.3.0",
             "architecture": "",
@@ -5688,6 +5932,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "mypy-extensions",
             "version": "1.1.0",
             "architecture": "",
@@ -5748,6 +5993,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "oauthlib",
             "version": "3.3.1",
             "architecture": "",
@@ -5788,6 +6034,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "packaging",
             "version": "26.3",
             "architecture": "",
@@ -5828,6 +6075,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pathspec",
             "version": "1.1.1",
             "architecture": "",
@@ -5868,6 +6116,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "platformdirs",
             "version": "4.11.2",
             "architecture": "",
@@ -5908,6 +6157,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pluggy",
             "version": "1.6.0",
             "architecture": "",
@@ -5948,6 +6198,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "psycopg",
             "version": "3.3.4",
             "architecture": "",
@@ -5987,6 +6238,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "psycopg-c",
             "version": "3.3.4",
             "architecture": "",
@@ -6047,6 +6299,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pyasn1",
             "version": "0.6.4",
             "architecture": "",
@@ -6075,6 +6328,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pyasn1-modules",
             "version": "0.4.2",
             "architecture": "",
@@ -6135,6 +6389,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pycparser",
             "version": "3.0",
             "architecture": "",
@@ -6175,6 +6430,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pydantic",
             "version": "2.13.4",
             "architecture": "",
@@ -6215,6 +6471,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pydantic-core",
             "version": "2.46.4",
             "architecture": "",
@@ -6275,6 +6532,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pygments",
             "version": "2.20.0",
             "architecture": "",
@@ -6315,6 +6573,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pyjwt",
             "version": "2.15.0",
             "architecture": "",
@@ -6355,6 +6614,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pyopenssl",
             "version": "26.4.0",
             "architecture": "",
@@ -6395,6 +6655,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pytest",
             "version": "9.1.1",
             "architecture": "",
@@ -6434,6 +6695,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pytest-django",
             "version": "4.14.0",
             "architecture": "",
@@ -6494,6 +6756,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pytest-split",
             "version": "0.11.0",
             "architecture": "",
@@ -6554,6 +6817,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pytest-xdist",
             "version": "3.8.0",
             "architecture": "",
@@ -6614,6 +6878,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "python-dateutil",
             "version": "2.9.0.post0",
             "architecture": "",
@@ -6648,6 +6913,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pytokens",
             "version": "0.4.1",
             "architecture": "",
@@ -6688,6 +6954,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "pyyaml",
             "version": "6.0.3",
             "architecture": "",
@@ -6728,6 +6995,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "referencing",
             "version": "0.37.0",
             "architecture": "",
@@ -6768,6 +7036,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "requests",
             "version": "2.34.2",
             "architecture": "",
@@ -6796,6 +7065,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "rpds-py",
             "version": "2026.6.3",
             "architecture": "",
@@ -6856,6 +7126,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "ruff",
             "version": "0.16.2",
             "architecture": "",
@@ -6895,6 +7166,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "six",
             "version": "1.17.0",
             "architecture": "",
@@ -6935,6 +7207,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "sqlparse",
             "version": "0.6.0",
             "architecture": "",
@@ -6963,6 +7236,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "steady-queue",
             "version": "0.2.0",
             "architecture": "",
@@ -7023,6 +7297,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "tap",
             "version": "0.3.0",
             "architecture": "",
@@ -7063,6 +7338,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "types-pyyaml",
             "version": "6.0.12.20260724",
             "architecture": "",
@@ -7123,6 +7399,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "typing-extensions",
             "version": "4.16.0",
             "architecture": "",
@@ -7183,6 +7460,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "typing-inspection",
             "version": "0.4.3",
             "architecture": "",
@@ -7243,6 +7521,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "tzdata",
             "version": "2026.3",
             "architecture": "",
@@ -7283,6 +7562,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "urllib3",
             "version": "2.8.0",
             "architecture": "",
@@ -7311,6 +7591,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "webauthn",
             "version": "3.0.0",
             "architecture": "",
@@ -7350,6 +7631,7 @@
           },
           "node": {
             "ecosystem": "pypi",
+            "distro": "none",
             "name": "whitenoise",
             "version": "6.12.0",
             "architecture": "",
@@ -7411,6 +7693,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "apk-tools",
             "version": "2.14.10-r16"
           }
@@ -7428,6 +7711,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "bash",
             "version": "5.3-r14"
           }
@@ -7445,6 +7729,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "binutils",
             "version": "2.47-r1"
           }
@@ -7462,6 +7747,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "brotli",
             "version": "1.2.0-r5"
           }
@@ -7479,6 +7765,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "build-base",
             "version": "1-r10"
           }
@@ -7496,6 +7783,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "busybox",
             "version": "1.38.0-r2"
           }
@@ -7513,6 +7801,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "bzip2",
             "version": "1.0.8-r25"
           }
@@ -7530,6 +7819,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "ca-certificates",
             "version": "20260909-r1"
           }
@@ -7547,6 +7837,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "curl",
             "version": "8.23.0-r0"
           }
@@ -7564,6 +7855,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "cyrus-sasl-heimdal",
             "version": "2.1.28-r58"
           }
@@ -7581,6 +7873,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "e2fsprogs",
             "version": "1.47.4-r3"
           }
@@ -7598,6 +7891,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "expat",
             "version": "2.9.0-r0"
           }
@@ -7615,6 +7909,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "gcc",
             "version": "16.2.0-r1"
           }
@@ -7632,6 +7927,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "gdbm",
             "version": "1.26-r7"
           }
@@ -7649,6 +7945,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "git",
             "version": "2.56.0-r0"
           }
@@ -7666,6 +7963,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "glibc-2.44",
             "version": "2.44-r6"
           }
@@ -7683,6 +7981,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "gmp",
             "version": "6.3.0-r10"
           }
@@ -7700,6 +7999,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "heimdal",
             "version": "7.8.0-r53"
           }
@@ -7717,6 +8017,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "icu",
             "version": "78.3-r4"
           }
@@ -7734,6 +8035,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "isl",
             "version": "0.28-r4"
           }
@@ -7751,6 +8053,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "keyutils",
             "version": "1.6.3-r41"
           }
@@ -7768,6 +8071,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "krb5",
             "version": "1.22.2-r4"
           }
@@ -7785,6 +8089,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "krb5-conf",
             "version": "1.0-r10"
           }
@@ -7802,6 +8107,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libedit",
             "version": "3.1-r20"
           }
@@ -7819,6 +8125,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libffi",
             "version": "3.8.0-r2"
           }
@@ -7836,6 +8143,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libidn2",
             "version": "2.3.8-r10"
           }
@@ -7853,6 +8161,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libpsl",
             "version": "0.23.3-r2"
           }
@@ -7870,6 +8179,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libselinux",
             "version": "3.11-r2"
           }
@@ -7887,6 +8197,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libsepol",
             "version": "3.11-r3"
           }
@@ -7904,6 +8215,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libunistring",
             "version": "1.4.2-r4"
           }
@@ -7921,6 +8233,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libverto",
             "version": "0.3.2-r9"
           }
@@ -7938,6 +8251,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libxcrypt",
             "version": "4.5.2-r5"
           }
@@ -7955,6 +8269,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libxml2",
             "version": "2.15.0-r0"
           }
@@ -7972,6 +8287,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "libxml2-2.13",
             "version": "2.13.9-r1"
           }
@@ -7989,6 +8305,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "linux-headers",
             "version": "7.2.11-r0"
           }
@@ -8006,6 +8323,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "linux-pam",
             "version": "1.7.3-r0"
           }
@@ -8023,6 +8341,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "llvm",
             "version": "19.1.7-r8"
           }
@@ -8040,6 +8359,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "llvm-22",
             "version": "22.1.8-r6"
           }
@@ -8057,6 +8377,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "lz4",
             "version": "1.10.0-r11"
           }
@@ -8074,6 +8395,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "make",
             "version": "4.4.1-r15"
           }
@@ -8091,6 +8413,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "mpc",
             "version": "1.4.1-r1"
           }
@@ -8108,6 +8431,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "mpdecimal",
             "version": "4.0.1-r4"
           }
@@ -8125,6 +8449,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "mpfr",
             "version": "4.2.2-r3"
           }
@@ -8142,6 +8467,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "ncurses",
             "version": "6.6.20261010-r0"
           }
@@ -8159,6 +8485,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "nghttp2",
             "version": "1.70.0-r5"
           }
@@ -8176,6 +8503,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "nghttp3",
             "version": "1.18.0-r1"
           }
@@ -8193,6 +8521,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "ngtcp2",
             "version": "1.25.0-r5"
           }
@@ -8210,6 +8539,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "openldap-2.6",
             "version": "2.6.14-r0"
           }
@@ -8227,6 +8557,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "openssf-compiler-options",
             "version": "20250904-r11"
           }
@@ -8244,6 +8575,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "openssl",
             "version": "3.6.4-r8"
           }
@@ -8261,6 +8593,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "openssl",
             "version": "3.6.5-r2"
           }
@@ -8278,6 +8611,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "openssl-3.6",
             "version": "3.6.5-r1"
           }
@@ -8295,6 +8629,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "openssl-4.0",
             "version": "4.0.2-r2"
           }
@@ -8312,6 +8647,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "openssl-provider-legacy-allowed",
             "version": "4.0.2-r3"
           }
@@ -8329,6 +8665,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "pcre2",
             "version": "10.49-r1"
           }
@@ -8346,6 +8683,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "pkgconf",
             "version": "3.0.8-r0"
           }
@@ -8363,6 +8701,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "posix-cc-wrappers",
             "version": "2-r10"
           }
@@ -8380,6 +8719,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "postgresql-18",
             "version": "18.6-r4"
           }
@@ -8397,6 +8737,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "postgresql-18",
             "version": "18.6-r5"
           }
@@ -8414,6 +8755,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "py3-pip",
             "version": "26.2.1-r4"
           }
@@ -8431,6 +8773,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "python-3.14",
             "version": "3.14.8_git20261001-r0"
           }
@@ -8448,6 +8791,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "readline",
             "version": "8.3-r3"
           }
@@ -8465,6 +8809,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "rust-1.99",
             "version": "1.99.0-r1"
           }
@@ -8482,6 +8827,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "sqlite",
             "version": "3.54.0-r0"
           }
@@ -8499,6 +8845,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "tzdata",
             "version": "2026e-r0"
           }
@@ -8516,6 +8863,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "util-linux",
             "version": "2.42.4-r0"
           }
@@ -8533,6 +8881,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "wolfi-base",
             "version": "1-r7"
           }
@@ -8550,6 +8899,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "wolfi-baselayout",
             "version": "20230201-r30"
           }
@@ -8567,6 +8917,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "wolfi-keys",
             "version": "1-r13"
           }
@@ -8584,6 +8935,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "xz",
             "version": "5.8.4-r0"
           }
@@ -8601,6 +8953,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "zlib",
             "version": "1.3.2.1_rc20260601-r0"
           }
@@ -8618,6 +8971,7 @@
           },
           "node": {
             "ecosystem": "apk",
+            "distro": "wolfi",
             "name": "zstd",
             "version": "1.5.7-r10"
           }

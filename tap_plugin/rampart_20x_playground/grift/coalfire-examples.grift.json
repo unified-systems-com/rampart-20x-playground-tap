@@ -81,6 +81,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "paper-example-a-component",
             "version": "1.0.0"
           }
@@ -200,6 +201,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "paper-example-b-component",
             "version": "1.0.0"
           }
@@ -271,6 +273,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "paper-example-c-component",
             "version": "1.0.0"
           }
@@ -374,6 +377,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "paper-example-d-component",
             "version": "1.0.0"
           }
@@ -477,6 +481,7 @@
           },
           "node": {
             "ecosystem": "generic",
+            "distro": "none",
             "name": "paper-example-d-reclassified-component",
             "version": "1.0.0"
           }
