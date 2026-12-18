@@ -1,0 +1,51 @@
+# Publish the playground's local product image (spec-rampart_20x_playground-codespaces.md,
+# req-rampart-20x-playground-codespaces-19): tap-web with the `local` record's whole environment
+# baked in, the `codespace` record plus the MCP plugin, for the stack on someone's own machine. MCP
+# is not shipped in the Codespace (owner, 2026-12-14).
+#
+# WORKAROUND(unified-systems-com/tap#2050): this is a workflow of its own, and not a second job in
+# `publish-image.yml`, because core's reusable `bake-product-image.yml` names its per-architecture
+# digest artifacts without anything from the call. Two calls in one run share the names, and one
+# call's tagging job then reads the other's digest and refuses to tag (it did, on 664bd55: the
+# local image was not published). A run of its own has its own artifacts. When tap#2050 is fixed
+# this can become a job in `publish-image.yml` again.
+#
+# A THIN CALLER, with the same triggers and guards as `publish-image.yml`: a push to the default
+# branch that changes the record or this file, and by hand; never on a pull request.
+#
+# Moving to a newer tap: change the `uses:` commit and `tap-web` digest together, here and in
+# `publish-image.yml`, to the same release.
+name: publish-image-local
+on:
+  push:
+    branches: [main]
+    paths:
+      - tap_plugin/rampart_20x_playground/boot/local.boot.json
+      - .github/workflows/publish-image-local.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-image-local
+  cancel-in-progress: false
+jobs:
+  product-image-local:
+    # The called workflow refuses any ref but the default branch; this says so here as well, so a
+    # dispatch from another branch skips before anything is granted.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    # The same tap release as publish-image.yml. The local record needs the first release that carries minted
+    # secrets, boot-declared API routes and the agent sign-in settings (tap#1903).
+    uses: unified-systems-com/tap/.github/workflows/bake-product-image.yml@a2ed6c6a1fb2dd623dc4b9db98be9eb0a1095b67
+    # REQUIRED on this job: a called workflow's jobs get no more than the caller grants.
+    # `packages: write` pushes the image; `id-token` and `attestations` sign its provenance.
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    with:
+      record: tap_plugin/rampart_20x_playground/boot/local.boot.json
+      profile: local
+      # tap v0.8.0, by digest (docker buildx imagetools inspect ghcr.io/unified-systems-com/tap-web:0.8.0)
+      tap-web: ghcr.io/unified-systems-com/tap-web@sha256:df3a2e91680a0f22ac9d38f9535c6b647179a3869c739511c8b6be011053a3e6
+      image: ghcr.io/unified-systems-com/rampart-20x-playground-web-local
