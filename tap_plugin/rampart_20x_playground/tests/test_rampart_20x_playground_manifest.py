@@ -130,7 +130,7 @@ class TestBootRecords:
 
     def test_the_records_are_declared(self) -> None:
         names = {entry["name"] for entry in _raw_manifest()["boot"]["records"]}
-        assert names == {"ci", "demo", "codespace"}
+        assert names == {"ci", "demo", "codespace", "local"}
 
     def test_ci_installs_the_dependency_closure_and_itself(self) -> None:
         """sigstore_core is not a vocabulary dependency of this plugin: github_core v0.14.1 requires it at install,

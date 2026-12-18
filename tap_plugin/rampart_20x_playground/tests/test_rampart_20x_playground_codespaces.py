@@ -362,3 +362,89 @@ def test_the_playground_runs_locally_from_one_file() -> None:
     assert re.search(r"^\s+TAP_BASE_URL: http://localhost:\$\{PORT:-8000\}$", deploy, flags=re.M)
     assert re.search(r"/app/logs:[^\n]*mode=1777", deploy) and "uid=" not in deploy
     assert "CODESPACE" not in deploy  # not a Codespace: the initializer's road, not the derivation
+
+
+LOCAL_RECORD = PACKAGE_ROOT / "boot" / "local.boot.json"
+# What the local record adds to the codespace record; everything else in the two is the same.
+MCP_SECTIONS = ("ai", "api", "secrets")
+
+
+def _local() -> dict:
+    return json.loads(LOCAL_RECORD.read_text(encoding="utf-8"))
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
+def test_the_local_record_switches_mcp_on_with_nothing_placed_by_hand() -> None:
+    from ._pins import assert_pinned
+
+    record = _local()
+    assert_pinned(record, "mcp")
+    slugs = [p["slug"] for p in record["install"]["plugins"]]
+    assert slugs.index("mcp") < slugs.index("rampart_20x_playground")
+    assert set(record["ai"]["bounds"]) == {
+        "requests_per_window", "window_seconds", "concurrent_calls", "statement_timeout_ms",
+    }
+    server = record["auth"]["agent_oauth"]
+    assert server["enabled"] is True
+    assert server["access_token_lifetime_seconds"] > 0 and server["refresh_token_lifetime_seconds"] > 0
+    # The key is the installation's own: minted, so no record, image or person holds it.
+    (key,) = [s for s in record["secrets"] if s["kind"] == "oidc_signing_key"]
+    assert (key["scope"], key["key"], key["source"]) == ("auth", server["signing_key_secret"], "mint")
+    assert record["identity"] == {**record["identity"], "grid_id": "mint", "secret_key": "mint"}
+    (route,) = [c for c in record["configurations"] if c.get("receiver") == "mcp"]
+    assert route["enabled"] is True and route["settings"]["allowed_origins"] == []
+    # The exact list: a tool added to the record, a write tool above all, fails here until it is added on purpose.
+    assert route["settings"]["tools"] == [
+        "grid.schema.describe",
+        "grid.query.help",
+        "grid.query",
+        "grid.search.list",
+        "grid.search.describe",
+        "grid.search.run",
+        "grid.history.timeline",
+        "cares.run.inspect",
+        "plugins.list",
+        "health.report",
+    ]
+    assert record["api"] == {"routes": ["mcp"]}
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
+def test_the_codespace_and_demo_records_ship_no_mcp() -> None:
+    for record in (_record(), _demo()):
+        assert "mcp" not in [p["slug"] for p in record["install"]["plugins"]]
+        assert not set(MCP_SECTIONS) & set(record)
+        assert "agent_oauth" not in record.get("auth", {})
+        assert not [c for c in record.get("configurations", []) if c.get("receiver") == "mcp"]
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
+def test_the_local_record_is_the_codespace_record_plus_mcp() -> None:
+    local, codespace = _local(), _record()
+    for section in MCP_SECTIONS:
+        del local[section]
+    del local["auth"]["agent_oauth"]
+    local["install"]["plugins"] = [p for p in local["install"]["plugins"] if p["slug"] != "mcp"]
+    local["configurations"] = [c for c in local["configurations"] if c.get("receiver") != "mcp"]
+    assert local.pop("description") != codespace.pop("description")
+    assert local == codespace
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
+def test_the_local_record_ships_with_its_digest_and_is_baked_to_its_own_image() -> None:
+    manifest = tomllib.loads((PACKAGE_ROOT / "tap-plugin.toml").read_text(encoding="utf-8"))
+    entry = next(r for r in manifest["boot"]["records"] if r["name"] == "local")
+    digest = hashlib.sha256(json.dumps(_local(), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    assert entry["sha256"] == digest
+    publish = (REPO / ".github" / "workflows" / "publish-image.yml").read_text(encoding="utf-8")
+    jobs = publish[publish.index("\njobs:\n"):]
+    local_job = jobs[jobs.index("  product-image-local:"):]
+    codespace_job = jobs[: jobs.index("  product-image-local:")]
+    assert re.search(r"^\s+record: tap_plugin/rampart_20x_playground/boot/local\.boot\.json$", local_job, flags=re.MULTILINE)
+    assert re.search(r"^\s+profile: local$", local_job, flags=re.MULTILINE)
+    assert re.search(r"^\s+image: ghcr\.io/unified-systems-com/rampart-20x-playground-web-local$", local_job, flags=re.MULTILINE)
+    assert re.search(r"^\s+image: ghcr\.io/unified-systems-com/rampart-20x-playground-web$", codespace_job, flags=re.MULTILINE)
+    # Both images are built on one tap release: the same workflow commit and the same base digest.
+    pins = lambda job: (re.findall(r"bake-product-image\.yml@([0-9a-f]{40})", job), re.findall(r"tap-web@sha256:([0-9a-f]{64})", job))
+    assert pins(local_job) == pins(codespace_job) and all(len(found) == 1 for found in pins(local_job))
+    assert "boot/local.boot.json" in publish[: publish.index("\njobs:\n")]  # a change to the record publishes

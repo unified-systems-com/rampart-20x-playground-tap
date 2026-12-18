@@ -180,7 +180,8 @@ release that runs on tap 0.6.4 (the run report, tap#1447). From the fleet pass o
 is that plugin's release on the 0.7.1 floor (`fedramp_20x_ksi` v0.5.9, `vuln_mosaic` v0.11.1, `sigstore_core`
 v0.7.0 and the rest), every record declares its installation identity (tap#1759: `environment` in `ci` and
 `demo`, `mint` in `codespace`, whose published image runs tap's initializer), and the manifest's `requires_tap`
-is `>=0.7.1`. `vuln_mosaic` 0.11 keeps its stores in core's plugin data directory as `"state"`, so a stack
+was `>=0.7.1`. It is `>=0.8.0` from the `local` record, which needs minted secrets, boot-declared API routes and
+the agent sign-in settings (tap#1903). `vuln_mosaic` 0.11 keeps its stores in core's plugin data directory as `"state"`, so a stack
 that installs it needs a plugin data volume.
 `vuln_mosaic` 0.9.0 and later seed no run configuration and no schedule, so the demo and codespace records
 declare its refresh configuration in their `configurations` section (`cvss_overwrite_sources: []`, which
