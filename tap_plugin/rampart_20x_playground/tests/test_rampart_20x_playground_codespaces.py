@@ -436,10 +436,19 @@ def test_the_local_record_ships_with_its_digest_and_is_baked_to_its_own_image() 
     entry = next(r for r in manifest["boot"]["records"] if r["name"] == "local")
     digest = hashlib.sha256(json.dumps(_local(), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     assert entry["sha256"] == digest
-    publish = (REPO / ".github" / "workflows" / "publish-image.yml").read_text(encoding="utf-8")
-    jobs = publish[publish.index("\njobs:\n"):]
-    local_job = jobs[jobs.index("  product-image-local:"):]
-    codespace_job = jobs[: jobs.index("  product-image-local:")]
+    workflows = REPO / ".github" / "workflows"
+    publish, publish_local = ((workflows / name).read_text(encoding="utf-8") for name in ("publish-image.yml", "publish-image-local.yml"))
+    split = lambda text: (text[: text.index("\njobs:\n")], text[text.index("\njobs:\n"):])
+    (codespace_on, codespace_job), (local_on, local_job) = split(publish), split(publish_local)
+    # One bake call per workflow: two calls in one run share core's digest artifact names (tap#2050).
+    assert codespace_job.count("bake-product-image.yml@") == 1 and local_job.count("bake-product-image.yml@") == 1
+    assert "WORKAROUND(unified-systems-com/tap#2050)" in local_on
+    # The same triggers and guards: the default branch only, on a push or by hand, never a pull request.
+    for on in (codespace_on, local_on):
+        assert re.search(r"^  push:\n    branches: \[main\]$", on, flags=re.MULTILINE) and "  workflow_dispatch:" in on
+        assert "pull_request" not in on.split("\nname: ")[1]
+    guard = "if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
+    assert guard in codespace_job and guard in local_job
     assert re.search(r"^\s+record: tap_plugin/rampart_20x_playground/boot/local\.boot\.json$", local_job, flags=re.MULTILINE)
     assert re.search(r"^\s+profile: local$", local_job, flags=re.MULTILINE)
     assert re.search(r"^\s+image: ghcr\.io/unified-systems-com/rampart-20x-playground-web-local$", local_job, flags=re.MULTILINE)
@@ -447,4 +456,6 @@ def test_the_local_record_ships_with_its_digest_and_is_baked_to_its_own_image() 
     # Both images are built on one tap release: the same workflow commit and the same base digest.
     pins = lambda job: (re.findall(r"bake-product-image\.yml@([0-9a-f]{40})", job), re.findall(r"tap-web@sha256:([0-9a-f]{64})", job))
     assert pins(local_job) == pins(codespace_job) and all(len(found) == 1 for found in pins(local_job))
-    assert "boot/local.boot.json" in publish[: publish.index("\njobs:\n")]  # a change to the record publishes
+    # A change to a record publishes that record's image and not the other's.
+    assert "boot/local.boot.json" in local_on and "publish-image-local.yml" in local_on and "boot/local.boot.json" not in codespace_on
+    assert "boot/codespace.boot.json" in codespace_on and "boot/codespace.boot.json" not in local_on
