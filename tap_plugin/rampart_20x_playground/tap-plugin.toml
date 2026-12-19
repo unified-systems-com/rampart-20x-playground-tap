@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.9.7"  # x-release-please-version
-requires_tap = ">=0.8.0"  # 0.8.0 is the first release with minted secrets, boot-declared API routes and the agent sign-in settings on the boot ladder (tap#1903), which the `local` record uses; 0.7.1 was the fleet floor (tap#1760): the boot records carry the declared identity block (tap#1759), and every release they install (identity_core 0.2.1, administrivia 0.4.2, dcom 0.2.1, computing_core 0.13.1, aws_core 0.10.5, git_core 0.2.1, compliance_core 0.9.3, sigstore_core 0.7.0, github_core 0.15.5, fedramp_20x_ksi 0.5.9, fedramp_20x_vdr 0.5.2, stackarmor_vdr 0.9.1, vuln_mosaic 0.11.1) requires tap 0.7.1; 0.6.4 brought the run report (tap#1447), and 0.6.0 reset every migration chain (none here) and refuses GRIFT headers below the record floors (spine 2, batch 2). This plugin ships no migrations and no collectors.
+requires_tap = ">=0.9.0"  # 0.8.0 is the first release with minted secrets, boot-declared API routes and the agent sign-in settings on the boot ladder (tap#1903), which the `local` record uses; 0.7.1 was the fleet floor (tap#1760): the boot records carry the declared identity block (tap#1759), and every release they install (identity_core 0.2.1, administrivia 0.4.2, dcom 0.2.1, computing_core 0.13.1, aws_core 0.10.5, git_core 0.2.1, compliance_core 0.9.3, sigstore_core 0.7.0, github_core 0.15.5, fedramp_20x_ksi 0.5.9, fedramp_20x_vdr 0.5.2, stackarmor_vdr 0.9.1, vuln_mosaic 0.11.1) requires tap 0.7.1; 0.6.4 brought the run report (tap#1447), and 0.6.0 reset every migration chain (none here) and refuses GRIFT headers below the record floors (spine 2, batch 2). This plugin ships no migrations and no collectors.
 slug = "rampart_20x_playground"
 name = "TAP Rampart 20x Playground"
 description = "A data-only instance plugin: the keystone, mocked GovCloud inventory and findings, and the pages that show a deployment design, an inventory, vulnerabilities and VDR reports."
@@ -91,19 +91,19 @@ kev_epss_exploitability_schedule = "grift/kev-epss-exploitability-schedule.grift
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "4cd1340ad9ec3523d651b533df8d147ad9008d4878e5324e365667a1632e2e77"
+sha256 = "ed69e437a764f2b0e67d664fa71728582d87a829b1bca13b2df13358151efc49"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "2773ca1d5349de0c4bdb6be0b4832103b4f5168e1263b935201e48e027aef21c"
+sha256 = "446dbe3791c08b35ae0bc2378b88269ee254faff521232cb8fa971d530e7190e"
 
 [[boot.records]]
 name = "local"
 description = "The record the stack on someone's own machine boots (deploy/compose.yml): the codespace record plus the MCP plugin, its route switched on, and TAP's agent sign-in server with a signing key the installation mints."
-sha256 = "7eea20bf8158d6df19bf5c7bfdda522b6439fd3f6f5e8c85647e4f308051e880"
+sha256 = "4957d6bfecf58825999f5c1be9cbbb33dfc1a9c62a3a25447437ac72bd7781ce"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "b47133afd74d46a5f63dad392d7588fda87bfce4f1664c668b5392ce856eabab"
+sha256 = "c1dd808b0f1d4ca01c76811385650152b0c1e56fff111c4f12d743a7550008ae"
