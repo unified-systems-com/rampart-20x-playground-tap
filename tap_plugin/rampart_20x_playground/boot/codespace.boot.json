@@ -63,8 +63,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.16.3",
-          "commit": "79425a88065233ee59d305855a640897ee86bac1"
+          "rev": "v0.16.4",
+          "commit": "868c90eac8454e69ef581cc2bd13a591c95d99a6"
         },
         "note": "Installed before aws_core and github_core: aws_core 0.10.5 and github_core 0.15.5 both require computing-core-tap >=0.13.1,<0.14, and each entry is installed on its own."
       },
@@ -74,8 +74,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/aws-core-tap",
-          "rev": "v0.11.1",
-          "commit": "cd25f2aa59c2f9d4eaabbdeba2f3b8ba2382fe82"
+          "rev": "v0.11.3",
+          "commit": "f3caa425322f5af6f07372d325fab8ddf58086ff"
         },
         "note": "From 0.10.4 the boto3 collector is configurable and aws_core's run_configuration bundle deletes the old not-configurable configuration; this record runs no aws_core collector, seeds no aws_core configuration and does not seed that bundle."
       },
@@ -95,8 +95,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.9.9",
-          "commit": "5c576f80f4ecfcdc981f0e856b2bb57c7f6aa0fb"
+          "rev": "v0.9.10",
+          "commit": "2c9d58abe344577b0c50f9d4058258207943791e"
         }
       },
       {
@@ -137,8 +137,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.6.0",
-          "commit": "1827e1dd5798ef7098c893df06509f9ea012c5b0"
+          "rev": "v0.6.4",
+          "commit": "927999c8ab7ef90b21ebb9e3235425b5e4ccf8c9"
         },
         "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping bundle's hourly Schedule targets its not-configurable run configuration (01a222e8-…-9ce290fb5872), which its run_configuration bundle seeds. v0.6.0 removed the vdr_max collector and its configuration; likely exploitability and reachability are analysis records there."
       },
@@ -170,8 +170,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/vuln-mosaic-tap",
-          "rev": "v0.14.2",
-          "commit": "fd473767db9efa4afaf1052683b13ba524204848"
+          "rev": "v0.14.4",
+          "commit": "0e2eb667162b8583421b43dff4c5a51224208a6d"
         },
         "note": "From 0.9.0 its refresh collector is configurable and the plugin seeds no run configuration and no schedule: this record's `configurations` entry and this plugin's vuln_mosaic_schedule bundle replace them. From 0.11.0 it keeps its stores in core's plugin data directory, declared durability \"state\", so the stack needs a plugin data volume at TAP_PLUGIN_DATA_ROOT (core's development compose has one; this repository's two compose files declare one)."
       },
