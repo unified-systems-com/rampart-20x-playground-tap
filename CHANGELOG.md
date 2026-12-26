@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.10.0](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.7...v0.10.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* a grid that holds evaluations must be reloaded; fedramp_20x_vdr's migration 0008 refuses a populated evaluations table.
+
+### Features
+
+* MCP ships in a `local` record and image, on tap 0.8.0; the Codespace record carries none of it ([#209](https://github.com/unified-systems-com/rampart-20x-playground-tap/issues/209)) ([664bd55](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/664bd554cc557be88b0c3dea27de441b631e5259))
+* VDR MAX is gone; likely exploitability comes from fedramp_20x_vdr's kev_epss_exploitability action ([#215](https://github.com/unified-systems-com/rampart-20x-playground-tap/issues/215)) ([45bba7e](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/45bba7e9e614474283b2910b5e1ce4443215f6af))
+
+
+### Bug Fixes
+
+* every seeded package states its distro, so the demo and codespace records boot again ([#217](https://github.com/unified-systems-com/rampart-20x-playground-tap/issues/217)) ([cf6014b](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/cf6014be2e2cb7aad4c1e33b88589000d80d7282))
+* the demo and codespace records seed stackarmor_vdr and coalfire_vdr by named bundle ([#213](https://github.com/unified-systems-com/rampart-20x-playground-tap/issues/213)) ([ce5f72a](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/ce5f72a045443b244d4278925a291f2189e9573f))
+* the developer Codespace says where the site is, on the same page and in the terminal ([b40c2b2](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/b40c2b26024d18c65451bee1e03a138959b10bde))
+* the developer Codespace says where the site is, on the same page and in the terminal ([3bfb467](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/3bfb4673ea062d33f767202e2f40a45d37e12510))
+* the local product image is published by its own workflow, so it publishes at all ([#219](https://github.com/unified-systems-com/rampart-20x-playground-tap/issues/219)) ([cd16e29](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/cd16e29e101c9704b46aabd3945b2b242362b846))
+
+
+### Documentation
+
+* the README gives the three ways to run the playground up front, each with its own heading ([48a5e4b](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/48a5e4be4709c3a768d406c78795ddaf689b8445))
+* the README gives the three ways to run the playground up front, each with its own heading ([3ccf786](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/3ccf786e7ba6702c974a934c9eeac1216e45f6b0))
+* the README's session-from-source section is headed "Run it from source" ([d3cd818](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/d3cd81886253b3a47e7196fb9a899adf7afbb729))
+* the README's session-from-source section is headed "Run it from source" ([a0f42fb](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/a0f42fb0593b02af4ee50f104d4654d8be9fe08a))
+
 ## [0.9.7](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.6...v0.9.7) (2026-12-13)
 
 
