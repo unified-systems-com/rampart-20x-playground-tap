@@ -5,6 +5,7 @@
     "type_versions": {
       "APPLICATION_FLOW_DESTINATION__computing_core": 1,
       "APPLICATION_FLOW_SOURCE__computing_core": 1,
+      "CONTAINS_FILE__computing_core": 1,
       "LOADS_LIBRARY__computing_core": 1,
       "RUNS_CONTAINER__aws_core": 1,
       "RUNS_IMAGE__computing_core": 1,
@@ -703,6 +704,22 @@
             "from_entity_id": "01a13be3-0373-79d4-9ae8-be13c2e3bfd5",
             "to_entity_id": "01a13be3-0373-7940-9fa5-a9ce49eccd49",
             "edge_type": "USES_KEY__computing_core",
+            "properties": {}
+          }
+        },
+        {
+          "entity": {
+            "entity_id": "01a2d363-4491-7506-96f5-68f513b7144a",
+            "entity_type": "edge",
+            "name": "01a1c4c8-3a0c-7582-b96a-f3a59a68c81a --[CONTAINS_FILE__computing_core]--> 01a13be3-0373-7940-9fa5-a9ce49eccd49",
+            "dimensions": {
+              "dcom": "design"
+            }
+          },
+          "edge": {
+            "from_entity_id": "01a1c4c8-3a0c-7582-b96a-f3a59a68c81a",
+            "to_entity_id": "01a13be3-0373-7940-9fa5-a9ce49eccd49",
+            "edge_type": "CONTAINS_FILE__computing_core",
             "properties": {}
           }
         }

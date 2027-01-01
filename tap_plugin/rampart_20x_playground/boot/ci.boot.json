@@ -7,6 +7,7 @@
   },
   "description": "rampart_20x_playground CI record (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in. The install set is the depends_on closure (github_core, which needs git_core, identity_core and compliance_core; aws_core; computing_core; dcom) plus this plugin, because the bundles write github_core, compliance_core, aws_core, computing_core and identity_core types and carry the dcom dimension. The consumer substitutes the checkout under test for the self entry, so the CHECKOUT runs. Population seeds this plugin's own GRIFT, which proves every bundle parses and imports against a real grid. DELIBERATELY EXCLUDED: every other plugin, all credentials, all required_secrets and any step that reaches the network beyond the pinned installs, so a fork can run this lane and it cannot flake on a third party.",
   "install": {
+    "offline": false,
     "plugins": [
       {
         "slug": "identity_core",
@@ -14,8 +15,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/identity-core-tap",
-          "rev": "v0.2.1",
-          "commit": "c9ff3babf2f1d5dcb5bc5aa0d477540580589ef8"
+          "rev": "v0.3.0",
+          "commit": "8f77a10c19c89c20b67cb742fa6606713b4a4cb2"
         }
       },
       {
@@ -24,8 +25,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/dcom-tap",
-          "rev": "v0.2.1",
-          "commit": "3e81744a4e1c91cf4627cb4b37a8c233d671e848"
+          "rev": "v0.3.0",
+          "commit": "4fc17759cdae447dde3157219fad061bede1a3ba"
         }
       },
       {
@@ -34,8 +35,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/computing-core-tap",
-          "rev": "v0.16.3",
-          "commit": "79425a88065233ee59d305855a640897ee86bac1"
+          "rev": "v0.18.0",
+          "commit": "66f81fe532b991ac6ebaa2c79b1322156a923574"
         },
         "note": "Installed before aws_core and github_core: aws_core 0.10.5 and github_core 0.15.5 both require computing-core-tap >=0.13.1,<0.14, and each entry is installed on its own."
       },
@@ -45,8 +46,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/aws-core-tap",
-          "rev": "v0.11.1",
-          "commit": "cd25f2aa59c2f9d4eaabbdeba2f3b8ba2382fe82"
+          "rev": "v0.12.1",
+          "commit": "0be6469794a1465c59404e71a2c816367b74d14d"
         },
         "note": "From 0.10.4 the boto3 collector is configurable and aws_core's run_configuration bundle deletes the old not-configurable configuration; this record runs no aws_core collector, seeds no aws_core configuration and does not seed that bundle."
       },
@@ -56,8 +57,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/git-core-tap",
-          "rev": "v0.2.1",
-          "commit": "fffdfbaaaa0776b2d0471867471b3563d9f59eba"
+          "rev": "v0.3.0",
+          "commit": "d84650037a68e6d547689f0b8be2d182ca70c258"
         }
       },
       {
@@ -66,8 +67,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/compliance-core-tap",
-          "rev": "v0.9.9",
-          "commit": "5c576f80f4ecfcdc981f0e856b2bb57c7f6aa0fb"
+          "rev": "v0.10.1",
+          "commit": "dacddb07156083e1d987dca3d04d70eeabc5818e"
         }
       },
       {
@@ -76,8 +77,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/sigstore-core-tap",
-          "rev": "v0.7.0",
-          "commit": "44fdadd5d8e8348a8d3c85ab49c3497c05539f30"
+          "rev": "v0.8.0",
+          "commit": "151781cd14a5108b630e0e69cab004558abb412d"
         },
         "note": "Installed after identity_core and before github_core: sigstore_core 0.7.0 requires identity-core-tap >=0.2.1, github_core 0.15.5 requires sigstore-core-tap >=0.7.0,<0.8, and each entry is installed on its own, so a sibling it requires must already be present."
       },
@@ -87,8 +88,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/github-core-tap",
-          "rev": "v0.15.7",
-          "commit": "2c1453fa408eafc12b362d8a336379ab7857593e"
+          "rev": "v0.16.0",
+          "commit": "42bbeb02ea87b633847697635419b0fe20308f84"
         },
         "note": "Installed after identity_core, computing_core, git_core, compliance_core and sigstore_core: each entry is installed on its own, so a sibling distribution it depends on must already be present (github_core 0.15.5 requires identity-core-tap, git-core-tap, compliance-core-tap, computing-core-tap and sigstore-core-tap). From 0.15.3 both collectors are configurable and its seeds delete the old not-configurable configurations; this record runs no github_core collector and seeds no github_core configuration."
       },
@@ -98,8 +99,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/fedramp-20x-vdr-tap",
-          "rev": "v0.6.0",
-          "commit": "1827e1dd5798ef7098c893df06509f9ea012c5b0"
+          "rev": "v0.9.2",
+          "commit": "8f210f20d0977724c85b208cbe2eafd98d190330"
         },
         "note": "Installed after compliance_core: the coverage_snapshot collector subclasses compliance_core's SearchSnapshotCollector, and the classification mapping bundle's hourly Schedule targets its not-configurable run configuration (01a222e8-…-9ce290fb5872), which its run_configuration bundle seeds. v0.6.0 removed the vdr_max collector and its configuration; likely exploitability and reachability are analysis records there."
       },
