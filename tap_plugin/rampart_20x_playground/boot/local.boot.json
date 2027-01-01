@@ -220,8 +220,8 @@
         "source": {
           "type": "git",
           "url": "https://github.com/unified-systems-com/rampart-20x-playground-tap",
-          "rev": "v0.9.7",
-          "commit": "327c529b3c7404c85c0a05c3551fd5dcfa9e3e4f"
+          "rev": "v0.10.0",
+          "commit": "b9bc76d78c550bac52e71f698509cd47ec8d67f0"
         },
         "note": "Self entry: pinned to its own release v0.9.5 by tag and by commit, like every other plugin. The commit is the release commit, the one that set the version and that the tag v0.9.5 is cut on; this record names it from the commit after, because a record cannot carry the commit that introduces it. The record reaches the Codespace by a mount from the workspace, not from the installed package; a release moves both fields."
       }
