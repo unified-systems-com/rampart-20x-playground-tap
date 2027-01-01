@@ -191,6 +191,30 @@ class TestInventoryEntities:
         by_type = {n["entity"]["entity_type"]: n["node"] for n in _nodes("inventory-entities.grift.json")}
         assert by_type["computing_core__public_key"]["algorithm"] == by_type["computing_core__private_key"]["algorithm"]
 
+    def test_every_file_names_the_container_it_sits_in(self) -> None:
+        """computing_core v0.18.0 identifies a file by its container and path, so a file states
+        ``contained_in`` as the reference of a seeded node, and a CONTAINS_FILE edge joins the two."""
+        flow = "application-flow.grift.json"
+        by_reference = {}
+        for node in _nodes(flow):
+            if node["entity"]["entity_type"] == "aws_core__aws_ecs_container":
+                key = {"container_arn": node["node"]["container_arn"]}
+                reference = json.dumps({"key": key, "type": "aws_core__aws_ecs_container"}, separators=(",", ":"))
+                by_reference[reference] = node["entity"]["entity_id"]
+        contains = {
+            (edge["edge"]["from_entity_id"], edge["edge"]["to_entity_id"])
+            for edge in _edges(flow)
+            if edge["edge"]["edge_type"] == "CONTAINS_FILE__computing_core"
+        }
+        files = [
+            n for n in _nodes("inventory-entities.grift.json") if n["entity"]["entity_type"] == "computing_core__file"
+        ]
+        assert files
+        for node in files:
+            container = by_reference.get(node["node"].get("contained_in", ""))
+            assert container, f"{node['entity']['name']}: contained_in names no seeded container"
+            assert (container, node["entity"]["entity_id"]) in contains, node["entity"]["name"]
+
 
 class TestInventorySoftware:
     """`req-rampart-20x-playground-inventory-software`, `-packages`, `-libraries`, `-os`, `-crypto`."""

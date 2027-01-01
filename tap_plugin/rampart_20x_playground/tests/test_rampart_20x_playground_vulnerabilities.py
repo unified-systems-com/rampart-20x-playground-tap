@@ -592,11 +592,30 @@ class TestVulnerabilityPages:
         (config,) = [c for c in demo["configurations"] if c.get("collector") == "vuln_mosaic:refresh"]
         # Fill-only, as before: nothing is overwritten, so one source is ranked (vuln_mosaic refuses a lower-ranked
         # source it may not overwrite), and four CSAF VEX documents are fetched at once from one publisher (the owner, 2026-12-12).
+        # vuln_mosaic 0.16 keeps the whole refresh policy in the configuration (version 6) and defaults none of it.
+        # `sources` and the three grid fields restate what leaving them out of settings.json used to mean.
+        off = {"enabled": False, "max_age_days": 3}
         assert config["settings"] == {
+            "sources": {
+                "cvelist": {"enabled": True, "max_age_days": 3, "mode": "wanted"},
+                "kev": {"enabled": True, "max_age_days": 3},
+                "epss": {"enabled": True, "max_age_days": 3},
+                "nvd": off,
+                "osv": {**off, "ecosystems": []},
+                "ghsa": off,
+                "csaf_vex": off,
+                "ubuntu_cve_tracker": {**off, "releases": []},
+                "debian_security_tracker": {**off, "releases": []},
+            },
+            "grid_enabled": True,
+            "grid_vulnerability_types": ["compliance_core__compliance_vulnerability"],
+            "grid_enrich_enabled": True,
             "cvss_overwrite_sources": [],
             "cvss_source_precedence": ["CNA"],
             "csaf_vex_max_concurrent_requests": 4,
         }
+        # tap 0.10 requires both on a collector configuration; false and 0 retire nothing, as before.
+        assert config["reconcile_authority"] is False and config["reconcile_budget"] == 0
         assert "secret" not in config
         schedule = json.loads((PACKAGE_ROOT / "grift" / "vuln-mosaic-schedule.grift.json").read_text(encoding="utf-8"))
         (batch,) = schedule["batches"]

@@ -150,6 +150,7 @@
             }
           },
           "node": {
+            "contained_in": "{\"key\":{\"container_arn\":\"arn:aws-us-gov:ecs:us-gov-west-1:100000000001:container/git-serious/web-a/6f1c2d3e-4a5b-4c6d-8e7f-0a1b2c3d4e5f\"},\"type\":\"aws_core__aws_ecs_container\"}",
             "file_path": "/etc/ssl/certs/git-serious.pem",
             "file_type": "certificate",
             "name": "container tls certificate"
