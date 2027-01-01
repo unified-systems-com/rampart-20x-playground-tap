@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.1](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.10.0...v0.10.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* the records install this plugin's v0.10.0 ([fe499a0](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/fe499a0806425b89cb67d2a09b21176f21a4f94c))
+* the records install this plugin's v0.10.0 ([b1a1544](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/b1a15440c5b0d8a8a990cdb7ec1576984f4f2f1f))
+
 ## [0.10.0](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.9.7...v0.10.0) (2027-01-01)
 
 
