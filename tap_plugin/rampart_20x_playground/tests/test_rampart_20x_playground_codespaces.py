@@ -48,14 +48,15 @@ VISITOR_IDENTITY = "sh /opt/playground/codespace-identity.sh /run/tap-codespace-
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-1")
-@pytest.mark.parametrize("read", [_compose, _deploy], ids=["codespace", "deploy"])
-def test_published_images_only(read) -> None:
+@pytest.mark.parametrize(("read", "product"), [(_compose, "rampart-20x-playground-web"), (_deploy, "rampart-20x-playground-web-local")], ids=["codespace", "deploy"])
+def test_published_images_only(read, product: str) -> None:
     compose = read()
     images = _images(compose)
     # Immutable: a digest and nothing else (a tag is movable, and tag@digest does not parse in Codespaces).
     assert len(images) == 2, images
     assert re.fullmatch(r"ghcr\.io/unified-systems-com/tap-db@sha256:[0-9a-f]{64}", images[0]), images
-    assert re.fullmatch(r"ghcr\.io/unified-systems-com/rampart-20x-playground-web@sha256:[0-9a-f]{64}", images[1]), images
+    # Each file runs its own record's product image: the Codespace the `codespace` record's, the local stack the `local` one's.
+    assert re.fullmatch(rf"ghcr\.io/unified-systems-com/{product}@sha256:[0-9a-f]{{64}}", images[1]), images
     assert not re.search(r"^\s+build:", compose, flags=re.M)
     assert not re.search(r"-\s*\.\.?/?:/app\b|:/app\s*$", compose, flags=re.M)  # no checkout mounted over /app
     # A product image refuses to start under a mount over the environment it ships.
@@ -63,8 +64,11 @@ def test_published_images_only(read) -> None:
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-1")
-def test_both_compose_files_pin_the_same_images() -> None:
-    assert _images(_compose()) == _images(_deploy())
+def test_both_compose_files_pin_the_same_tap_db_and_their_own_product_image() -> None:
+    (codespace_db, codespace_web), (deploy_db, deploy_web) = _images(_compose()), _images(_deploy())
+    assert codespace_db == deploy_db
+    # A product image carries one record and refuses to start against another, so the two differ (owner ruling Q510).
+    assert codespace_web != deploy_web
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-2")
@@ -80,7 +84,8 @@ def test_the_record_ships_with_its_digest_and_is_baked_and_selected() -> None:
     compose, deploy = _compose(), _deploy()
     assert "codespace.boot.json" not in compose and "codespace.boot.json" not in deploy
     assert re.search(r"TAP_CODESPACE_BOOT_PROFILE:\s*codespace\b", compose) and re.search(r"TAP_BOOT_PROFILE:\s*codespace\b", compose)
-    assert re.search(r"TAP_BOOT_PROFILE:\s*codespace\b", deploy)
+    # The local stack runs the `local` record's image, which refuses any other profile.
+    assert re.search(r"TAP_BOOT_PROFILE:\s*local\b", deploy) and "TAP_BOOT_PROFILE: codespace" not in deploy
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-3")
@@ -362,6 +367,12 @@ def test_the_playground_runs_locally_from_one_file() -> None:
     assert re.search(r"^\s+TAP_BASE_URL: http://localhost:\$\{PORT:-8000\}$", deploy, flags=re.M)
     assert re.search(r"/app/logs:[^\n]*mode=1777", deploy) and "uid=" not in deploy
     assert "CODESPACE" not in deploy  # not a Codespace: the initializer's road, not the derivation
+    # Nothing to set (owner ruling Q510): the only value read from the environment is the optional port, the first
+    # admin comes from the printed link, and no owner is named because the `local` record has no provider to need one.
+    assert set(re.findall(r"\$\{([A-Z_]+)", deploy)) == {"PORT"}
+    assert re.search(r"^\s+TAP_FIRST_ADMIN_LINK: print$", deploy, flags=re.MULTILINE) and "TAP_AUTH_INSTANCE_OWNER" not in deploy
+    # Nothing is in front of the stack, and tap has no default for the count (tap req-tap-serving-proxy-6).
+    assert re.search(r'^\s+TAP_TRUSTED_PROXY_COUNT: "0"$', deploy, flags=re.MULTILINE)
 
 
 LOCAL_RECORD = PACKAGE_ROOT / "boot" / "local.boot.json"

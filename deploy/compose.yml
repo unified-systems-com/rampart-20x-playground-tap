@@ -4,7 +4,9 @@
 #     docker compose -f compose.yml up -d        # or: podman compose -f compose.yml up -d
 #
 # then open the one-time admin enrolment link the web container prints (`docker compose -f compose.yml logs web`) to
-# register a passkey. The site is at http://localhost:8000 (PORT=... changes it). Why each line is here is in
+# register a passkey; that passkey is the sign-in, and there is nothing to set and no GitHub account to connect. The
+# site is at http://localhost:8000 (PORT=... changes it), and TAP's read tools for an agent are at /api/mcp/. Why each
+# line is here is in
 # specs/spec-rampart_20x_playground-codespaces.md (req-rampart-20x-playground-codespaces-17).
 #
 # The database password below is a bootstrap value: on the first start tap's initializer mints this installation's
@@ -12,8 +14,8 @@
 name: rampart-20x-playground
 services:
   db:
-    # tap v0.7.1 (`tap-db:0.7.1`), by digest; it moves with the tap release `web` is built on.
-    image: ghcr.io/unified-systems-com/tap-db@sha256:2660e9ce7e67f9b41f92077e0acd19d903ec7ef8ca5d07eecf829089be5f5ea1
+    # tap v0.10.1 (`tap-db:0.10.1`), by digest; it moves with the tap release `web` is built on.
+    image: ghcr.io/unified-systems-com/tap-db@sha256:4a0993c0894f744cb94c365096e38c4e6d4555f3ac96aef9bcc16a6ff5ee13f3
     command: [postgres, -c, max_connections=150, -c, max_locks_per_transaction=512]
     environment:
       POSTGRES_DB: tap
@@ -27,8 +29,12 @@ services:
       timeout: 5s
       retries: 30
   web:
-    # The playground's product image, the same digest as .devcontainer/docker-compose.yml.
-    image: ghcr.io/unified-systems-com/rampart-20x-playground-web@sha256:4ac51faef90f16953e11bf6c32840218b4c20663ad98bed0df2c45d0906eb3d8
+    # The product image publish-image-local.yml built from main at 48bce47 on tap v0.10.1, by digest: the `local`
+    # record's image, which carries the MCP plugin and no GitHub sign-in. The Codespace runs the `codespace` record's
+    # image (.devcontainer/docker-compose.yml); the two files pin the same tap-db. A change to the local record
+    # publishes a new image; move this digest to it in the next change
+    # (`docker buildx imagetools inspect ghcr.io/unified-systems-com/rampart-20x-playground-web-local:sha-<commit>`).
+    image: ghcr.io/unified-systems-com/rampart-20x-playground-web-local@sha256:56de4c56599be3e9198ded77a3def317d67b697994c281031c7beb1e867940d2
     depends_on:
       db:
         condition: service_healthy
@@ -57,6 +63,9 @@ services:
       TAP_QUEUE_STAGE3_TRIGGER: entrypoint
       # The workflow queue's pool size (tap Q128a, George 2026-12-14): tap's entrypoint refuses to start without it.
       TAP_WORKFLOW_POOL: "4"
+      # How many proxies in front of TAP each add an X-Forwarded-For entry (tap req-tap-serving-proxy-6): none here,
+      # the port is bound to loopback. Required from tap v0.8.0; there is no default.
+      TAP_TRUSTED_PROXY_COUNT: "0"
       DATABASE_URL: postgres://tap:bootstrap-replaced-at-first-start@db:5432/tap
       TAP_INSTALLATION_DIR: /var/lib/tap/installation
       TAP_PLUGIN_DATA_ROOT: /var/lib/tap/plugin-data
@@ -69,7 +78,7 @@ services:
       ALLOWED_HOSTS: localhost,127.0.0.1
       TAP_SERVE_PROFILE: development
       DEBUG: "false"
-      TAP_BOOT_PROFILE: codespace
+      TAP_BOOT_PROFILE: local
       TAP_BOOT_INSTALL__SNAPSHOT_BEFORE_MIGRATE: "false"
       TAP_BOOT_INSTALL__SCHEMA_FROM_MODELS: "true"
 volumes:
