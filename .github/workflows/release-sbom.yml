@@ -24,7 +24,7 @@ jobs:
       contents: read
       id-token: write
       attestations: write
-    # tap v0.10.0-rc.3, the manifest floor (as ci.yml)
-    uses: unified-systems-com/tap/.github/workflows/plugin-release-sbom.yml@c94e0b23f2d5d594fd775935253b5d00574cae27 # v0.10.0-rc.3
+    # tap v0.10.1, the manifest floor (as ci.yml)
+    uses: unified-systems-com/tap/.github/workflows/plugin-release-sbom.yml@c71ae91588523b21bfba9a838782ae9f25169fab # v0.10.1
     with:
       plugin_slug: rampart_20x_playground
