@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.3](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.10.2...v0.10.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* the local record signs in by passkey link and boots on tap 0.10 ([48bce47](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/48bce47addc299c52029dddee666f0ed637878eb))
+* the local record signs in by passkey link and boots on tap 0.10 ([92270bf](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/92270bf3313fc665e6b79182804936097d15e70a))
+
 ## [0.10.2](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.10.1...v0.10.2) (2027-01-02)
 
 
