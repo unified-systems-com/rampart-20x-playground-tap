@@ -91,19 +91,19 @@ kev_epss_exploitability_schedule = "grift/kev-epss-exploitability-schedule.grift
 [[boot.records]]
 name = "demo"
 description = "The stack shown on screen: the composed plugin set, each pinned by commit, plus this plugin's seed bundles."
-sha256 = "54a47594a252f184e0639f61dbb23d6b953e6ec34462742a08003ca477ced7fd"
+sha256 = "57efbcf9e374696422bf7c44abed3d1527d099cfec29dcf391bd0a1afb7c7c7d"
 
 [[boot.records]]
 name = "codespace"
 description = "The record a GitHub Codespace launched from this repository boots: the demo record's plugins and population with GitHub device-flow sign-in for the account that opened it (profile_kind deploy)."
-sha256 = "1c035c2081742e6e9df1a7b7649a8b667e72f22ccbd1756d3f7f13aa2cc225bb"
+sha256 = "785c22fbcdd30d07ed470bcb37767246a617e9d558822f16133e09a39376e19f"
 
 [[boot.records]]
 name = "local"
 description = "The record the stack on someone's own machine boots (deploy/compose.yml): the codespace record plus the MCP plugin, its route switched on, and TAP's agent sign-in server with a signing key the installation mints."
-sha256 = "6905d4e23d2e7d16b6aa9fc954c688751f28ef928588fcdea381ad7deeb02ce5"
+sha256 = "e958d87fc77bde07eb939f9c6e922bf2422232259a7c7cb5d000f82bdb6d42f6"
 
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in, offline and credential-free. The consumer flips self to editable."
-sha256 = "02154d43e86be26f8db9d69a0c5bb32fb45a0c6b727ae07a0b743e923622d814"
+sha256 = "13fce5ea450ae5e327a933676629f912f06661e61b461e37e1d19fd17aef7d65"
