@@ -370,9 +370,9 @@ def test_the_playground_runs_locally_from_one_file() -> None:
     # Nothing to set (owner ruling Q510): the only value read from the environment is the optional port, the first
     # admin comes from the printed link, and no owner is named because the `local` record has no provider to need one.
     assert set(re.findall(r"\$\{([A-Z_]+)", deploy)) == {"PORT"}
-    assert re.search(r"^\s+TAP_FIRST_ADMIN_LINK: print$", deploy, flags=re.M) and "TAP_AUTH_INSTANCE_OWNER" not in deploy
+    assert re.search(r"^\s+TAP_FIRST_ADMIN_LINK: print$", deploy, flags=re.MULTILINE) and "TAP_AUTH_INSTANCE_OWNER" not in deploy
     # Nothing is in front of the stack, and tap has no default for the count (tap req-tap-serving-proxy-6).
-    assert re.search(r'^\s+TAP_TRUSTED_PROXY_COUNT: "0"$', deploy, flags=re.M)
+    assert re.search(r'^\s+TAP_TRUSTED_PROXY_COUNT: "0"$', deploy, flags=re.MULTILINE)
 
 
 LOCAL_RECORD = PACKAGE_ROOT / "boot" / "local.boot.json"
