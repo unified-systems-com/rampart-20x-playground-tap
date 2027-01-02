@@ -365,7 +365,8 @@ def test_the_playground_runs_locally_from_one_file() -> None:
 
 
 LOCAL_RECORD = PACKAGE_ROOT / "boot" / "local.boot.json"
-# What the local record adds to the codespace record; everything else in the two is the same.
+# What the local record adds to the codespace record. It also carries no sign-in provider (owner ruling Q510);
+# everything else in the two is the same.
 MCP_SECTIONS = ("ai", "api", "secrets")
 
 
@@ -389,7 +390,7 @@ def test_the_local_record_switches_mcp_on_with_nothing_placed_by_hand() -> None:
     assert server["access_token_lifetime_seconds"] > 0 and server["refresh_token_lifetime_seconds"] > 0
     # The key is the installation's own: minted, so no record, image or person holds it.
     (key,) = [s for s in record["secrets"] if s["kind"] == "oidc_signing_key"]
-    assert (key["scope"], key["key"], key["source"]) == ("auth", server["signing_key_secret"], "mint")
+    assert (key["scope"], key["key"], key["source"]) == ("auth", server["signing_key_ref"], "mint")
     assert record["identity"] == {**record["identity"], "grid_id": "mint", "secret_key": "mint"}
     (route,) = [c for c in record["configurations"] if c.get("receiver") == "mcp"]
     assert route["enabled"] is True and route["settings"]["allowed_origins"] == []
@@ -410,6 +411,17 @@ def test_the_local_record_switches_mcp_on_with_nothing_placed_by_hand() -> None:
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
+def test_the_local_record_signs_in_by_passkey_link_only() -> None:
+    """No provider, no password and no owner to supply: the first admin enrols through the printed one-time link."""
+    auth = _local()["auth"]
+    assert auth["providers"] == [] and auth["local_password_enabled"] is False
+    assert auth.get("passkeys_enabled", True) is True and "only_provider" not in auth
+    # No admin exists until the link is used, so the last-admin invariant must not stop the first boot.
+    assert auth["allow_admin_lockout"] is True and "initial_admins" not in auth
+    assert "owner_only" not in json.dumps(auth["providers"]) and "signing_key_secret" not in json.dumps(auth)
+
+
+@pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
 def test_the_codespace_and_demo_records_ship_no_mcp() -> None:
     for record in (_record(), _demo()):
         assert "mcp" not in [p["slug"] for p in record["install"]["plugins"]]
@@ -419,11 +431,15 @@ def test_the_codespace_and_demo_records_ship_no_mcp() -> None:
 
 
 @pytest.mark.spec("req-rampart-20x-playground-codespaces-19")
-def test_the_local_record_is_the_codespace_record_plus_mcp() -> None:
+def test_the_local_record_is_the_codespace_record_plus_mcp_and_minus_the_github_provider() -> None:
     local, codespace = _local(), _record()
     for section in MCP_SECTIONS:
         del local[section]
     del local["auth"]["agent_oauth"]
+    # Sign-in is the one other difference: the codespace record admits the Codespace's owner through GitHub, and
+    # the local record declares no provider, because nothing on someone's own machine supplies an owner.
+    assert local["auth"].pop("providers") == [] and len(codespace["auth"].pop("providers")) == 1
+    assert local["auth"].pop("description") != codespace["auth"].pop("description")
     local["install"]["plugins"] = [p for p in local["install"]["plugins"] if p["slug"] != "mcp"]
     local["configurations"] = [c for c in local["configurations"] if c.get("receiver") != "mcp"]
     assert local.pop("description") != codespace.pop("description")

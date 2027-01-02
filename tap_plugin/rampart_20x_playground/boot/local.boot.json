@@ -6,22 +6,10 @@
     "secret_key": "mint",
     "note": "The published product image, in a Codespace (.devcontainer/docker-compose.yml) or from deploy/compose.yml: the initializer mints the grid id and secret key on the first start and keeps them in the installation volume (TAP_INSTALLATION_DIR), and neither compose file sets TAP_GRID_ID or SECRET_KEY, so 'environment' would have nothing to read (tap#1731)."
   },
-  "description": "rampart_20x_playground local record: the codespace record's plugins, population and sign-in, plus the MCP plugin switched on, for the stack someone runs on their own machine from deploy/compose.yml. The installation mints the agent sign-in server's signing key on its first start, so nothing is placed by hand. A Codespace does not boot this record: MCP is not shipped there (Issue# 200 - rampart-20x-playground-tap).",
+  "description": "rampart_20x_playground local record: the codespace record's plugins and population, with the MCP plugin switched on and no GitHub sign-in (the first admin enrols a passkey through the printed one-time link), for the stack someone runs on their own machine from deploy/compose.yml. The installation mints the agent sign-in server's signing key on its first start, so nothing is placed by hand. A Codespace does not boot this record: MCP is not shipped there (Issue# 200 - rampart-20x-playground-tap).",
   "auth": {
-    "description": "One provider, device flow, admitting exactly one account. The redirect flow cannot serve this deployment at all \u2014 a Codespace's hostname is generated per instance, so a callback URL would need wildcard matching against a GitHub-owned domain shared with every Codespace user (GitHub advises against it) AND a client_secret shipped in a public template, where it is not a secret. Device flow has no callback and needs no secret, so the only credential here is a PUBLIC client_id that may be committed. KNOWN GAP, recorded rather than papered over: this admits the owner but grants them no ROLE. `initial_admins` / `initial_grants` are keyed on a VERIFIED EMAIL, and nothing can know the visitor's address in advance \u2014 the Codespace token is repository-scoped, so `/user` may not be readable and the public `/users/<login>` returns an email only when the visitor has published one. Deriving it would therefore fail silently for most people. Observed live 2026-09-21: an admitted account got 403 on `/` with its session cookie and 302 without, i.e. authenticated with no role. The right fix is a grant keyed on the same numeric identity `owner_only` already matches, which is a code change and its own issue \u2014 not an email guess wired in here. `allow_admin_lockout` is true for that reason: with no resolvable admin address, the last-admin invariant would otherwise abort the boot of a demo that is working as designed.",
-    "providers": [
-      {
-        "id": "demo-github",
-        "type": "github_oauth",
-        "display_name": "GitHub",
-        "description": "GitHub OAuth App Ov23ctxWGaTmdJUM6ItQ (\"20x Playground\", owned by the unified-systems-com organization, Device Flow enabled), so the consent screen and the device page name the playground. The client_id is PUBLIC by design and carries no secret \u2014 see the auth section description. ExternalIdentity is keyed on the NUMERIC subject. The device-code endpoint answered for this id on 2026-11-13; a sign-in with it in a real Codespace is not yet confirmed.",
-        "device_flow": true,
-        "client_id": "Ov23ctxWGaTmdJUM6ItQ",
-        "owner_only": true,
-        "auto_provision": true,
-        "critical_for_boot": false
-      }
-    ],
+    "description": "No sign-in provider. This record is for the stack someone runs on their own machine from deploy/compose.yml, with nothing to set: the first admin enrols a passkey through the one-time link the web container prints at its first start, and signs in with that passkey afterwards. The codespace record's GitHub provider admits only the account that opened the Codespace (`owner_only`), and a Codespace derives that account at start; on someone's own machine nothing supplies an owner, and tap refuses to boot a record that declares `owner_only` with no owner to enforce it against, so the provider is not carried here (owner ruling Q510, 2027-01-02: \"510 b we want the no-code approach here.\"). `local_password_enabled` stays false. `allow_admin_lockout` is true because no admin exists until the enrolment link is used, and the last-admin invariant would otherwise abort the first boot.",
+    "providers": [],
     "local_password_enabled": false,
     "allow_admin_lockout": true,
     "agent_oauth": {
@@ -29,7 +17,7 @@
       "enabled": true,
       "access_token_lifetime_seconds": 3600,
       "refresh_token_lifetime_seconds": 2592000,
-      "signing_key_secret": "agent-oauth"
+      "signing_key_ref": "agent-oauth"
     }
   },
   "secrets": [
