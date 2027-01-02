@@ -25,9 +25,9 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    # Pinned to tap v0.10.0-rc.3 (c94e0b23), the manifest floor: tap 0.10 boots fresh grids only and requires
+    # Pinned to tap v0.10.1 (c71ae915), the manifest floor: tap 0.10 boots fresh grids only and requires
     # `install.offline` in boot records (tap#1760). release-sbom, nightly and publish-image move with it.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@c94e0b23f2d5d594fd775935253b5d00574cae27 # v0.10.0-rc.3
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@c71ae91588523b21bfba9a838782ae9f25169fab # v0.10.1
     with:
       plugin_slug: rampart_20x_playground
       # aws_core takes longer to boot than the shared workflow's 25-minute default allows
