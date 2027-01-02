@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.4](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.10.3...v0.10.4) (2027-01-02)
+
+
+### Bug Fixes
+
+* spell out re.MULTILINE in the new compose assertions ([735ce65](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/735ce653fefc06d34981fb2f9b38685afa624b5d))
+* the compose files run the images built on tap 0.10.1 ([3c52405](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/3c5240571dddbe3dc32f9f3150ecf69bac2f70ff))
+* the compose files run the images built on tap 0.10.1 ([23c7666](https://github.com/unified-systems-com/rampart-20x-playground-tap/commit/23c7666e6d04a4f4257edc7a55bafbf52cb8ed77))
+
 ## [0.10.3](https://github.com/unified-systems-com/rampart-20x-playground-tap/compare/v0.10.2...v0.10.3) (2027-01-02)
 
 
